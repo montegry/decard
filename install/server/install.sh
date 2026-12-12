@@ -41,7 +41,11 @@ for d in server game_core simulator data; do
   rm -rf "$APP_DIR/$d"
   cp -r "$SRC_DIR/$d" "$APP_DIR/"
 done
-mkdir -p "$APP_DIR/db" "$APP_DIR/data/audit" "$APP_DIR/data/matches"
+for f in VERSION log_support.py collect_server_diagnostics.py; do
+  [ -f "$SRC_DIR/$f" ] || { echo "Не найдено: $SRC_DIR/$f" >&2; exit 1; }
+  cp "$SRC_DIR/$f" "$APP_DIR/"
+done
+mkdir -p "$APP_DIR/db" "$APP_DIR/data/audit" "$APP_DIR/data/matches" "$APP_DIR/logs"
 
 # --- venv и зависимости ---
 "$PY" -m venv "$APP_DIR/.venv"

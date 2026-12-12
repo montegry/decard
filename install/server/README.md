@@ -18,9 +18,9 @@ git clone <URL-репозитория> decard && cd decard
 
 Из релизного архива:
 ```bash
-scp dist/decard-server-1.0.0.tar.gz user@server:~/
+scp dist/decard-server-1.0.1.tar.gz user@server:~/
 ssh user@server
-tar xzf decard-server-1.0.0.tar.gz && cd decard-server
+tar xzf decard-server-1.0.1.tar.gz && cd decard-server
 ```
 
 ## Установка
@@ -57,8 +57,20 @@ journalctl -u decard -f
 - Аудит: `/opt/decard/data/audit/`.
 - Снапшоты незавершённых матчей: `/opt/decard/data/matches/`.
 - Обновление: повторно запустить установщик из нового кода, затем
-  `systemctl restart decard`. Каталоги `db`, `audit` и `matches` сохраняются.
-- Логи: `journalctl -u decard -n 200`.
+  `systemctl restart decard`. Каталоги `db`, `audit`, `matches` и `logs` сохраняются.
+- Файловые журналы: `/opt/decard/logs/server.log` и до пяти ротированных копий.
+- Журнал systemd: `journalctl -u decard -n 200`.
+
+## Диагностический архив
+
+```bash
+cd ~
+sudo /opt/decard/.venv/bin/python /opt/decard/collect_server_diagnostics.py
+```
+
+Скрипт создаст `decard-server-diagnostics-YYYYMMDD-HHMMSS.zip` в текущем каталоге и при запуске через sudo назначит архив вызвавшему пользователю. В ZIP входят `logs/server.log*`, VERSION, сведения об ОС/Python, unit-файл, `systemctl status` и последние 1000 строк journal. БД, audit, matches, конфиги и переменные окружения не включаются.
+
+Передайте ZIP разработчику вместе с примерным временем ошибки, шагами воспроизведения и логином игрока. Пароль не нужен. Журналы могут содержать IP-адреса, логины и локальные пути.
 
 ### Переход со старой службы AgentCards
 

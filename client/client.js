@@ -2,6 +2,58 @@
    реконнект по token + last_seq (ADR-0005). Сервер: python -m server.app */
 "use strict";
 
+// Диагностика альфы: ошибки страницы и сети уходят только в локальный агент.
+// Пароли, токены, колоды и содержимое WS-сообщений сюда не передаются.
+const CLIENT_LOG_QUEUE = [];
+let clientLogTimer = null;
+let clientLogFlush = null;
+function cleanLogText(value, limit = 4000) {
+  return String(value == null ? "" : value).slice(0, limit)
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [СКРЫТО]")
+    .replace(/(password|passwd|token|authorization)(\s*[:=]\s*)(\"[^\"]*\"|'[^']*'|[^\s,;]+)/gi,
+      "$1$2[СКРЫТО]")
+    .replace(/\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,})/g,
+      "[СЕКРЕТ СКРЫТ]");
+}
+function clientLog(level, source, message, error = null) {
+  let stack = "";
+  if (error && error.stack) stack = cleanLogText(error.stack, 8000);
+  else if (error) {
+    try { stack = cleanLogText(JSON.stringify(error), 4000); }
+    catch (e) { stack = cleanLogText(error, 1000); }
+  }
+  CLIENT_LOG_QUEUE.push({ level, source: cleanLogText(source, 200),
+    message: cleanLogText(message), stack });
+  if (CLIENT_LOG_QUEUE.length > 100) CLIENT_LOG_QUEUE.shift();
+  clearTimeout(clientLogTimer);
+  clientLogTimer = setTimeout(flushClientLogs, 1200);
+}
+function flushClientLogs() {
+  if (clientLogFlush) return clientLogFlush;
+  if (!CLIENT_LOG_QUEUE.length) return Promise.resolve();
+  const entries = CLIENT_LOG_QUEUE.splice(0, 50);
+  clientLogFlush = fetch("/api/client-log", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ entries })
+  }).catch(() => {}).finally(() => {
+    clientLogFlush = null;
+    if (CLIENT_LOG_QUEUE.length) flushClientLogs();
+  });
+  return clientLogFlush;
+}
+window.addEventListener("error", (event) => {
+  clientLog("error", "window", event.message, event.error || {
+    file: event.filename, line: event.lineno, column: event.colno });
+});
+window.addEventListener("unhandledrejection", (event) => {
+  clientLog("error", "promise", "Необработанный отказ Promise", event.reason);
+});
+const originalConsoleError = console.error.bind(console);
+console.error = (...args) => {
+  clientLog("error", "console", args.map(String).join(" "));
+  originalConsoleError(...args);
+};
+
 // WS: автоподбор порта. Стартовый — из ?ws= (запоминается), иначе
 // сохранённый, иначе 8765. Если welcome не пришёл за 3 сек — порт чужой
 // (streamlit и т.п.) или сервер переехал: перебираем кандидатов.
@@ -522,6 +574,10 @@ function setQueueUI(on) {
 
 // ---------------------------------------------------------------- сообщения
 function onMessage(ev) {
+  try { handleMessage(ev); }
+  catch (error) { clientLog("error", "protocol", "Ошибка обработки ответа сервера", error); }
+}
+function handleMessage(ev) {
   if (ev.target && ws && ev.target !== ws) return;  // игнорируем старый сокет
   const msg = JSON.parse(ev.data);
   switch (msg.type) {
@@ -535,6 +591,7 @@ function onMessage(ev) {
       send({ type: "hello", player_id: session.playerId, token: session.token });
       break;
     case "auth_error": {
+      clientLog("warning", "auth", `Ошибка входа: ${cleanLogText(msg.code, 100)}`);
       authBusy = false;
       // Смена сервера: аккаунт есть на другом сервере. Если пароль ещё в
       // памяти вкладки, пробуем войти автоматически; постоянно его не храним.
@@ -608,6 +665,7 @@ function onMessage(ev) {
       break;
     }
     case "intent_rejected":
+      clientLog("info", "game", `Действие отклонено: ${cleanLogText(msg.code, 100)}`);
       $("hint").textContent = `отклонено: ${msg.message}`;
       if (msg.code === "stale_seq" && match)
         send({ type: "rejoin", match_id: match.id, last_seq: match.seq });
@@ -636,6 +694,7 @@ function onMessage(ev) {
       break;
     }
     case "error":
+      clientLog("warning", "server", `Ошибка сервера: ${cleanLogText(msg.code, 100)}`);
       if (msg.code === "no_session") { showAuth("нужен вход в аккаунт"); break; }
       $("hint").textContent = `ошибка: ${msg.message}`;
       // в лобби hint не виден — показываем причину (напр., отклонённая колода)
@@ -697,23 +756,38 @@ function connect() {
   clearTimeout(reconnectTimer);
   if (!session && !pendingAuth) return;
   wsGreeted = false;
-  const socket = new WebSocket(wsUrl());
+  const target = wsUrl();
+  const safeTarget = cleanLogText(target.replace(/[?].*$/, ""), 300);
+  let socket;
+  try { socket = new WebSocket(target); }
+  catch (error) {
+    clientLog("error", "websocket", `Не удалось открыть ${safeTarget}`, error);
+    reconnectTimer = setTimeout(connect, 3000);
+    return;
+  }
   ws = socket;
   socket.onopen = () => {
     if (socket !== ws) return;
+    clientLog("info", "websocket", `Соединение открыто: ${safeTarget}`);
     if (pendingAuth) send(pendingAuth);
     else if (session)
       send({ type: "hello", player_id: session.playerId, token: session.token });
     // Нет welcome: возможно, порт занят чужой программой или сервер переехал.
     setTimeout(() => {
       if (socket === ws && !wsGreeted && (session || pendingAuth)) {
+        clientLog("warning", "websocket", `Нет welcome от ${safeTarget}`);
         try { socket.close(); } catch (e) {}
       }
     }, 3000);
   };
   socket.onmessage = onMessage;
-  socket.onclose = () => {
+  socket.onerror = () => {
+    clientLog("warning", "websocket", `Ошибка соединения: ${safeTarget}`);
+  };
+  socket.onclose = (event) => {
     if (socket !== ws) return;
+    clientLog("warning", "websocket",
+      `Соединение закрыто: ${safeTarget}; code=${event.code}; reason=${cleanLogText(event.reason, 300)}`);
     $("conn").textContent = "offline"; $("conn").classList.remove("on");
     setQueueUI(false);
     if (!wsGreeted && !localStorage.getItem("agentcards_server")
@@ -991,6 +1065,26 @@ async function sendWithDeck(type) {
   }
 }
 
+async function collectDiagnostics() {
+  const buttons = [$("btnDiagnostics"), $("btnAuthDiagnostics")].filter(Boolean);
+  const output = $("lobby").hidden ? $("authMsg") : $("lobbyMsg");
+  buttons.forEach(button => { button.disabled = true; });
+  output.textContent = "Собираю журналы в ZIP…";
+  try {
+    await flushClientLogs();
+    const response = await fetch("/api/diagnostics", { method: "POST" });
+    const data = await response.json();
+    if (!response.ok || !data.archive) throw new Error(data.error || "агент не отвечает");
+    output.textContent = `Архив создан: ${data.archive}. Передайте этот ZIP разработчику.`;
+    clientLog("info", "diagnostics", "Диагностический ZIP создан");
+  } catch (error) {
+    clientLog("error", "diagnostics", "Не удалось создать диагностический ZIP", error);
+    output.textContent = `Не удалось собрать логи: ${cleanLogText(error.message, 300)}`;
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
 // ---------------------------------------------------------------- старт
 async function init() {
   const cat = await fetch("../data/card_catalog.json").then(r => r.json())
@@ -1024,6 +1118,8 @@ async function init() {
 
   $("authLoginTab").onclick = () => setAuthMode("login");
   $("authRegisterTab").onclick = () => setAuthMode("register");
+  $("btnDiagnostics").onclick = collectDiagnostics;
+  $("btnAuthDiagnostics").onclick = collectDiagnostics;
   $("authForm").onsubmit = (e) => {
     e.preventDefault();
     if (authBusy) return;

@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import functools
+import logging
 import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -20,6 +21,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+
+from client_diagnostics import (create_client_diagnostics,  # noqa: E402
+                                setup_client_logging, write_browser_logs)
+
+logger = logging.getLogger("decard.client")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -63,6 +69,29 @@ class Handler(SimpleHTTPRequestHandler):
                             "aliases": sum(1 for m in mapped
                                            if m["via"] == "alias")})
             except Exception as e:
+                logger.exception("environment_rescan_failed")
+                self._json({"error": str(e)}, 500)
+            return
+        if self.path.startswith("/api/client-log"):
+            try:
+                import json
+                length = int(self.headers.get("Content-Length", "0"))
+                if length <= 0 or length > 256 * 1024:
+                    raise ValueError("Недопустимый размер запроса")
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                count = write_browser_logs(logger, payload)
+                self._json({"ok": True, "accepted": count})
+            except Exception as e:
+                logger.warning("browser_log_rejected error=%s", e)
+                self._json({"error": "invalid log payload"}, 400)
+            return
+        if self.path.startswith("/api/diagnostics"):
+            try:
+                archive = create_client_diagnostics(ROOT)
+                logger.info("diagnostics_archive_created file=%s", archive)
+                self._json({"archive": str(archive), "bytes": archive.stat().st_size})
+            except Exception as e:
+                logger.exception("diagnostics_archive_failed")
                 self._json({"error": str(e)}, 500)
             return
         self._json({"error": "unknown endpoint"}, 404)
@@ -314,6 +343,9 @@ def main() -> None:
     ap.add_argument("--no-env", action="store_true",
                     help="дефолтные колоды вместо колоды из окружения")
     args = ap.parse_args()
+    global logger
+    logger = setup_client_logging(ROOT)
+    logger.info("dev_client_starting port=%d ws_port=%d", args.port, args.ws_port)
 
     args.ws_port = pick_ws_port(args.ws_port)
     if args.ws_port != 8765:

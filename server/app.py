@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import itertools
 import json
+import logging
 import random
 import sqlite3
 import time
@@ -17,11 +18,13 @@ import websockets
 from websockets.protocol import State
 
 from game_core.cards import Catalog
+from log_support import configure_logging
 
 from . import accounts, bot, deckcheck, protocol, ratings
 from .match import Match, Reject
 
 ROOT = Path(__file__).resolve().parent.parent
+logger = logging.getLogger("decard.server")
 MATCHMAKING_WINDOW_START = 100.0
 MATCHMAKING_WINDOW_STEP = 50.0
 MATCHMAKING_WINDOW_MAX = 400.0
@@ -80,8 +83,8 @@ class Server:
                 m = Match.restore(self.deck_catalog, snap,
                                   audit_dir=self.audit_dir)
                 self.matches[m.match_id] = m
-            except Exception as e:  # битый снапшот не роняет сервер
-                print(f"снапшот {f.name} пропущен: {e}")
+            except Exception:  # битый снапшот не роняет сервер
+                logger.exception("snapshot_restore_failed file=%s", f.name)
 
     def _persist(self, match: Match) -> None:
         if self.matches_dir is None:
@@ -135,26 +138,39 @@ class Server:
 
     # ---------------------------------------------------------------- сообщения
     async def handle(self, ws) -> None:
+        remote = getattr(ws, "remote_address", None)
+        logger.info("client_connected remote=%s", remote)
         try:
             async for raw in ws:
                 try:
                     msg = json.loads(raw)
                 except json.JSONDecodeError:
+                    logger.warning("bad_json remote=%s", remote)
                     await self._send(ws, {"type": "error", "code": "bad_json",
                                           "message": "сообщение не JSON"})
                     continue
                 try:
                     await self._dispatch(ws, msg)
                 except Reject as e:
+                    logger.info("intent_rejected code=%s remote=%s", e.code, remote)
                     await self._send(ws, {"type": "intent_rejected",
                                           "code": e.code, "message": e.message})
                 except protocol.ProtocolError as e:
+                    logger.warning("protocol_error code=%s remote=%s", e.code, remote)
                     await self._send(ws, {"type": "error",
                                           "code": e.code, "message": e.message})
         except websockets.ConnectionClosed:
-            pass
+            logger.info("client_connection_closed remote=%s", remote)
+        except Exception:
+            logger.exception("unhandled_connection_error remote=%s", remote)
+            try:
+                await self._send(ws, {"type": "error", "code": "internal_error",
+                                      "message": "внутренняя ошибка сервера"})
+            except Exception:
+                pass
         finally:
             self._disconnect(ws)
+            logger.info("client_disconnected remote=%s", remote)
 
     async def _dispatch(self, ws, msg: dict) -> None:
         mtype = msg.get("type")
@@ -185,6 +201,7 @@ class Server:
                 await self._send(ws, {"type": "error", "code": "bad_type",
                                       "message": f"неизвестный type: {mtype!r}"})
         except accounts.AuthError as e:
+            logger.warning("auth_error code=%s", e.code)
             await self._send(ws, {"type": "auth_error",
                                   "code": e.code, "message": e.message})
 
@@ -192,6 +209,7 @@ class Server:
         """Регистрация/вход до создания игровой сессии."""
         fn = accounts.register if register else accounts.login
         player_id, token = fn(self._db, msg.get("login"), msg.get("password"))
+        logger.info("auth_success player=%s register=%s", player_id, register)
         await self._send(ws, {"type": "auth_success",
                               "player_id": player_id, "token": token})
 
@@ -420,8 +438,16 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--env-decks", action="store_true",
                     help="колоды из коллекции окружения (W3.5, scanner)")
+    ap.add_argument("--log-dir", default=str(ROOT / "logs"))
+    ap.add_argument("--log-level", default="INFO",
+                    choices=("DEBUG", "INFO", "WARNING", "ERROR"))
     args = ap.parse_args()
 
+    global logger
+    logger = configure_logging(
+        "decard.server", args.log_dir, "server.log",
+        level=getattr(logging, args.log_level))
+    logger.info("server_starting host=%s port=%s", args.host, args.port)
     catalog = Catalog.load(args.catalog)
     deck_builder = None
     if args.env_decks:
@@ -431,8 +457,7 @@ def main() -> None:
         deck_builder = make_env_deck_builder(store, catalog)
         catalog = deck_builder.catalog  # + нейтральные карты 9000+
         n = len(store.load())
-        print(f"env-decks: коллекция {n} инструментов"
-              + (" (пустая — будут дефолтные колоды)" if not n else ""))
+        logger.info("env_decks collection=%d", n)
 
     server = Server(catalog, db_path=args.db,
                     audit_dir=args.audit_dir, matches_dir=args.matches_dir,
@@ -440,10 +465,19 @@ def main() -> None:
 
     async def run():
         async with websockets.serve(server.handle, args.host, args.port):
+            logger.info("server_listening host=%s port=%s", args.host, args.port)
             await server.matchmaking_loop()
 
-    print(f"Decard server ws://{args.host}:{args.port}")
-    asyncio.run(run())
+    try:
+        asyncio.run(run())
+    except KeyboardInterrupt:
+        logger.info("server_stopped_by_user")
+    except Exception:
+        logger.exception("server_fatal_error")
+        raise
+    finally:
+        server.close()
+        logger.info("server_stopped")
 
 
 if __name__ == "__main__":

@@ -62,6 +62,9 @@ foreach ($d in $dirs) {
     Copy-Item -Recurse -Force $src $AppDir
 }
 Copy-Item -Force (Join-Path $SrcDir "client_agent.py") $AppDir
+Copy-Item -Force (Join-Path $SrcDir "client_diagnostics.py") $AppDir
+Copy-Item -Force (Join-Path $SrcDir "log_support.py") $AppDir
+Copy-Item -Force (Join-Path $SrcDir "VERSION") $AppDir
 New-Item -ItemType Directory -Force -Path (Join-Path $AppDir "db") | Out-Null
 $legacyDb = Join-Path $env:LOCALAPPDATA "AgentCards\db\agentcards.db"
 $currentDb = Join-Path $AppDir "db\agentcards.db"
@@ -86,6 +89,14 @@ if exist db\client_agent.port (
 )
 start http://localhost:%ACP%/
 "@ | Set-Content -Encoding ASCII $launcher
+
+$diagnosticsLauncher = Join-Path $AppDir "Decard-Diagnostics.bat"
+@"
+@echo off
+cd /d "$AppDir"
+$py client_agent.py --diagnostics
+explorer "%USERPROFILE%\Decard-Diagnostics"
+"@ | Set-Content -Encoding ASCII $diagnosticsLauncher
 
 # --- ярлык на рабочий стол ---
 $ws = New-Object -ComObject WScript.Shell

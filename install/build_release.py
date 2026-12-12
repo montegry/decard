@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Сборка релизных архивов Decard v1.0 (кроссплатформенно).
+"""Сборка релизных архивов Decard (кроссплатформенно).
 
     python install/build_release.py
 
-Кладёт в dist/:
-  decard-client-windows-1.0.0.zip  (install.ps1 + код клиентского агента)
-  decard-client-linux-1.0.0.tar.gz (install.sh + код клиентского агента)
-  decard-server-1.0.0.tar.gz       (install.sh + unit + код сервера)
+Версия и имена файлов в dist/ берутся из корневого VERSION. Клиентские архивы
+включают установщик и код клиентского агента, серверный — install.sh и unit.
 """
 from __future__ import annotations
 
@@ -20,9 +18,10 @@ DIST = ROOT / "dist"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 CLIENT_DIRS = ("client", "data", "game_core", "scanner")
-CLIENT_FILES = ("client_agent.py", "VERSION", "AGENTS.md")
+CLIENT_FILES = ("client_agent.py", "client_diagnostics.py", "log_support.py",
+                "VERSION", "AGENTS.md")
 SERVER_DIRS = ("server", "game_core", "simulator", "data")
-SERVER_FILES = ("VERSION",)
+SERVER_FILES = ("VERSION", "log_support.py", "collect_server_diagnostics.py")
 
 
 def _skip(p: Path) -> bool:

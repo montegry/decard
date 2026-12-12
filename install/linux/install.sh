@@ -38,12 +38,16 @@ for d in client data game_core scanner; do
   rm -rf "$APP_DIR/$d"
   cp -r "$SRC_DIR/$d" "$APP_DIR/"
 done
-cp "$SRC_DIR/client_agent.py" "$APP_DIR/"
+cp "$SRC_DIR/client_agent.py" "$SRC_DIR/client_diagnostics.py" \
+   "$SRC_DIR/log_support.py" "$SRC_DIR/VERSION" "$APP_DIR/"
 
 # --- лаунчер ---
 cat > "$APP_DIR/decard.sh" <<EOF
 #!/usr/bin/env bash
 cd "$APP_DIR"
+if [ "\${1:-}" = "--diagnostics" ]; then
+  exec $PY client_agent.py --diagnostics
+fi
 $PY client_agent.py --port 7100 &
 sleep 2
 xdg-open http://localhost:7100/ 2>/dev/null || true

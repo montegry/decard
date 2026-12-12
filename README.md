@@ -2,7 +2,7 @@
 
 **Decard — коллекционная карточная игра, в которой колода собирается из реального AI-окружения игрока.** Установленные модели, MCP-серверы, субагенты и навыки становятся картами. Можно играть против бота или другого игрока, изучать каталог инструментов и настраивать колоду отдельно для каждого обнаруженного агента.
 
-Версия **1.0.0** — первая публичная альфа под названием Decard.
+Версия **1.0.1** — первая публичная альфа под названием Decard.
 
 ![Игровой стол Decard](docs/screenshots/03-game-table.png)
 
@@ -54,7 +54,7 @@
 
 ### Windows 10/11
 
-1. Скачайте `Decard-Setup-1.0.0.exe` из релиза.
+1. Скачайте `Decard-Setup-1.0.1.exe` из релиза.
 2. Запустите установщик. Права администратора не требуются.
 3. После установки откройте **Decard** через ярлык на рабочем столе или в меню «Пуск».
 4. Зарегистрируйтесь или войдите, выберите сервер и обнаруженную колоду.
@@ -68,7 +68,7 @@
 Требуется Python 3.10+.
 
 ```bash
-tar xzf decard-client-linux-1.0.0.tar.gz
+tar xzf decard-client-linux-1.0.1.tar.gz
 cd decard
 bash install.sh
 ~/.local/share/decard/decard.sh
@@ -111,7 +111,7 @@ python client_agent.py --port 7100 --server 127.0.0.1:8765
 ## Свой сервер на Linux
 
 ```bash
-tar xzf decard-server-1.0.0.tar.gz
+tar xzf decard-server-1.0.1.tar.gz
 cd decard-server
 sudo bash install.sh
 systemctl status decard
@@ -119,6 +119,41 @@ journalctl -u decard -f
 ```
 
 Установщик создаёт пользователя `decard`, размещает код в `/opt/decard`, настраивает venv и systemd-службу. Подробности, обновление, перенос старой БД и пример nginx для `wss://` — в [руководстве по развёртыванию](install/server/README.md).
+
+## Диагностика альфа-теста
+
+Клиент и сервер сохраняют ротируемые журналы ошибок. Типичные пароли, токены, Bearer-заголовки и API-ключи маскируются перед записью. В диагностические ZIP не входят БД, localStorage, исходные конфиги, аудит и снапшоты матчей.
+
+### Клиент Windows
+
+Нажмите **«Собрать логи для разработчика»** на экране входа или в лобби либо откройте из меню «Пуск» ярлык **«Decard (диагностика)»**. Архив создаётся в:
+
+```text
+%USERPROFILE%\Decard-Diagnostics\decard-client-diagnostics-YYYYMMDD-HHMMSS.zip
+```
+
+Для альтернативного PowerShell-клиента доступен `%LOCALAPPDATA%\Decard\Decard-Diagnostics.bat`.
+
+### Клиент Linux
+
+```bash
+~/.local/share/decard/decard.sh --diagnostics
+```
+
+Архив сохраняется в `~/Decard-Diagnostics/`.
+
+### Сервер Linux
+
+```bash
+cd ~
+sudo /opt/decard/.venv/bin/python /opt/decard/collect_server_diagnostics.py
+```
+
+Архив `decard-server-diagnostics-YYYYMMDD-HHMMSS.zip` создаётся в текущем каталоге. Он содержит серверные журналы, unit-файл, состояние службы и последние 1000 строк journal.
+
+### Что передать разработчику
+
+Передайте клиентский ZIP и, если ошибка связана с подключением или матчем, серверный ZIP. Добавьте примерное время ошибки, шаги воспроизведения и логин игрока. Пароль отправлять не нужно. Журналы могут содержать IP-адреса, логины и локальные пути, поэтому передавайте их только доверенному разработчику.
 
 ## Сборка релиза
 
@@ -138,7 +173,7 @@ build\venv-win\Scripts\python.exe -m PyInstaller --noconfirm --clean --distpath 
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" install\windows\setup.iss
 ```
 
-Если Inno Setup 7 установлен в пользовательский каталог, путь к `ISCC.exe` может отличаться. Результат: `dist_app/Decard/Decard.exe` и `dist/Decard-Setup-1.0.0.exe`.
+Если Inno Setup 7 установлен в пользовательский каталог, путь к `ISCC.exe` может отличаться. Результат: `dist_app/Decard/Decard.exe` и `dist/Decard-Setup-1.0.1.exe`.
 
 ### Кроссплатформенные архивы
 
@@ -148,9 +183,9 @@ python install/build_release.py
 
 Создаются:
 
-- `decard-client-windows-1.0.0.zip` — альтернативный браузерный клиент с PowerShell-установщиком;
-- `decard-client-linux-1.0.0.tar.gz`;
-- `decard-server-1.0.0.tar.gz`.
+- `decard-client-windows-1.0.1.zip` — альтернативный браузерный клиент с PowerShell-установщиком;
+- `decard-client-linux-1.0.1.tar.gz`;
+- `decard-server-1.0.1.tar.gz`.
 
 ## Проверки
 
@@ -191,7 +226,7 @@ dev_server.py    совместный локальный запуск клиен
 
 ## Ограничения альфы
 
-- Это тестовая версия 1.0.0, а не заявление о production-готовности.
+- Это тестовая версия 1.0.1, а не заявление о production-готовности.
 - Для открытого интернет-сервера обязательны HTTPS/TLS-терминация и `wss://`.
 - Windows-установщик не подписан код-signing-сертификатом; SmartScreen может показать предупреждение.
 - Linux-клиент пока открывается в браузере.

@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('client', 'client'), ('data', 'data')]
+datas = [('client', 'client'), ('data', 'data'), ('VERSION', '.')]
 binaries = []
 hiddenimports = []
 tmp_ret = collect_all('webview')

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import logging
 import sqlite3
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -52,12 +53,15 @@ else:
 sys.path.insert(0, str(ROOT))
 
 from game_core.cards import Catalog  # noqa: E402
+from client_diagnostics import (create_client_diagnostics,  # noqa: E402
+                                setup_client_logging, write_browser_logs)
 from scanner.deck_builder import (build_deck, catalog_with_generics,  # noqa: E402
                                   collection_pool, deck_power)
 from scanner.hosts import HOST_NAMES, detect_hosts, scan_host  # noqa: E402
 from scanner.sync import CollectionStore, default_roots, sync_once, watch  # noqa: E402
 
 DB_PATH = DATA_DIR / "db" / "agentcards.db"
+logger = logging.getLogger("decard.client")
 
 
 class State:
@@ -112,8 +116,10 @@ def _hosts_payload() -> list[dict]:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    def log_message(self, *a):  # тишина в консоли игрока
-        pass
+    def log_message(self, *args):
+        # Статику не журналируем, а ошибочные HTTP-ответы сохраняем.
+        if len(args) > 1 and str(args[1]).startswith(("4", "5")):
+            logger.warning("http_error status=%s request=%s", args[1], args[0])
 
     def _json(self, obj, code=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -129,15 +135,48 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def _read_json_body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0 or length > 256 * 1024:
+            raise ValueError("Недопустимый размер запроса")
+        value = json.loads(self.rfile.read(length).decode("utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError("Ожидается JSON-объект")
+        return value
+
     def do_POST(self):  # noqa: N802
         path = self.path.split("?")[0]
         if path == "/api/rescan":
             try:
+                logger.info("environment_rescan_started")
                 mapped = sync_once(default_roots(), State.store)
+                logger.info("environment_rescan_finished tools=%d", len(mapped))
                 self._json({"tools": len(mapped),
                             "aliases": sum(1 for m in mapped
                                            if m["via"] == "alias")})
             except Exception as e:
+                logger.exception("environment_rescan_failed")
+                self._json({"error": str(e)}, 500)
+            return
+        if path == "/api/client-log":
+            try:
+                count = write_browser_logs(logger, self._read_json_body())
+                self._json({"ok": True, "accepted": count})
+            except (ValueError, json.JSONDecodeError) as e:
+                logger.warning("browser_log_rejected error=%s", e)
+                self._json({"error": "invalid log payload"}, 400)
+            except Exception:
+                logger.exception("browser_log_failed")
+                self._json({"error": "log write failed"}, 500)
+            return
+        if path == "/api/diagnostics":
+            try:
+                archive = create_client_diagnostics(
+                    DATA_DIR, server_addr=State.server_addr)
+                logger.info("diagnostics_archive_created file=%s", archive)
+                self._json({"archive": str(archive), "bytes": archive.stat().st_size})
+            except Exception as e:
+                logger.exception("diagnostics_archive_failed")
                 self._json({"error": str(e)}, 500)
             return
         self._json({"error": "unknown endpoint"}, 404)
@@ -156,12 +195,14 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 self._json(_deck_payload(host or None))
             except Exception as e:
+                logger.exception("api_get_failed path=%s", path)
                 self._json({"error": str(e)}, 500)
             return
         if path == "/api/hosts":
             try:
                 self._json(_hosts_payload())
             except Exception as e:
+                logger.exception("api_get_failed path=%s", path)
                 self._json({"error": str(e)}, 500)
             return
         if path == "/api/collection":
@@ -220,13 +261,27 @@ def _pick_port(base: int) -> int:
     raise SystemExit(f"нет свободного порта в диапазоне {base}..{base + 9}")
 
 
+def collect_diagnostics() -> Path:
+    """Собрать диагностику без запуска HTTP/окна (для ярлыка и CLI)."""
+    global logger
+    logger = setup_client_logging(DATA_DIR)
+    logger.info("diagnostics_requested")
+    archive = create_client_diagnostics(DATA_DIR)
+    logger.info("diagnostics_archive_created file=%s", archive)
+    return archive
+
+
 def start_server(host: str = "127.0.0.1", port: int = 7100,
                  server_addr: str = "", scan: bool = True
                  ) -> tuple[ThreadingHTTPServer, int]:
     """Поднять локальный агент (статика + API). Возвращает (httpd, порт).
     Вызывающая сторона решает, как крутить: serve_forever() или поток
     (desktop_app.py — окно pywebview поверх этого сервера)."""
+    global logger
+    logger = setup_client_logging(DATA_DIR)
     State.server_addr = server_addr
+    logger.info("client_starting host=%s port=%d server=%s",
+                host, port, server_addr or "выбирается в лобби")
     base_catalog = Catalog.load(ROOT / "data" / "card_catalog.json")
     State.catalog = catalog_with_generics(base_catalog)
     (DATA_DIR / "db").mkdir(parents=True, exist_ok=True)
@@ -235,12 +290,12 @@ def start_server(host: str = "127.0.0.1", port: int = 7100,
     if scan:
         try:
             mapped = sync_once(default_roots(), State.store)
-            print(f"env-scan: {len(mapped)} инструментов "
-                  f"({sum(1 for m in mapped if m['via'] == 'alias')} по алиасам)")
-        except Exception as e:  # сканирование не должно ронять клиент
-            print(f"env-scan не удался, берём кэш: {e}")
+            logger.info("environment_scan tools=%d aliases=%d", len(mapped),
+                        sum(1 for m in mapped if m["via"] == "alias"))
+        except Exception:  # сканирование не должно ронять клиент
+            logger.exception("environment_scan_failed_using_cache")
     watch(default_roots(), State.store,
-          on_update=lambda mm: print(f"коллекция обновлена: {len(mm)}"))
+          on_update=lambda mm: logger.info("collection_updated tools=%d", len(mm)))
 
     port = _pick_port(port)
     # лаунчер читает фактический порт из файла (мог быть автоподбор)
@@ -248,11 +303,11 @@ def start_server(host: str = "127.0.0.1", port: int = 7100,
         (DATA_DIR / "db" / "client_agent.port").write_text(
             str(port), encoding="ascii")
     except OSError:
-        pass
+        logger.exception("client_port_file_write_failed")
     handler = functools.partial(Handler, directory=str(ROOT))
     httpd = ThreadingHTTPServer((host, port), handler)
-    print(f"Decard клиент: http://{host}:{port}/ "
-          f"(игровой сервер: {server_addr or 'укажите в лобби'})")
+    logger.info("client_listening url=http://%s:%d/ server=%s",
+                host, port, server_addr or "выбирается в лобби")
     return httpd, port
 
 
@@ -265,17 +320,27 @@ def main() -> None:
                          "(пусто — выбирается в лобби)")
     ap.add_argument("--no-scan", action="store_true",
                     help="не сканировать окружение при старте (только кэш)")
+    ap.add_argument("--diagnostics", action="store_true",
+                    help="создать ZIP с журналами и выйти")
     args = ap.parse_args()
 
+    if args.diagnostics:
+        print(collect_diagnostics())
+        return
     httpd, _ = start_server(args.host, args.port, args.server,
                             scan=not args.no_scan)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        pass
+        logger.info("client_stopped_by_user")
+    except Exception:
+        logger.exception("client_fatal_error")
+        raise
     finally:
+        httpd.server_close()
         if State.store:
             State.store.close()
+        logger.info("client_stopped")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Decard — клиент</title>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 
@@ -29,6 +29,8 @@
     <div id="authMsg" role="status"></div>
     <div class="auth-note">Логин: 3–24 латинских символа, цифры, _ . -<br>
       Пароль: от 6 символов</div>
+    <button id="btnAuthDiagnostics" class="diagnostics-btn" type="button">
+      Собрать логи для разработчика</button>
   </form>
 </section>
 
@@ -61,6 +63,8 @@
     <button id="btnResume" hidden>Продолжить партию</button>
     <div id="lobbyMsg"></div>
     <div id="lobbyStats" class="room-stats">—</div>
+    <button id="btnDiagnostics" class="diagnostics-btn" type="button">
+      Собрать логи для разработчика</button>
   </div>
   <button id="btnRules" class="btn-ghost" title="Правила игры">?</button>
   <div id="conn" class="badge">offline</div>
@@ -154,8 +158,8 @@
   <button id="btnLobby" class="btn-primary">В лобби</button>
 </div>
 
-<script src="assets/manifest.js?v=30"></script>
-<script src="anim.js?v=30"></script>
-<script src="client.js?v=30"></script>
+<script src="assets/manifest.js?v=31"></script>
+<script src="anim.js?v=31"></script>
+<script src="client.js?v=31"></script>
 </body>
 </html>
