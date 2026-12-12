@@ -1,0 +1,13 @@
+{
+ "version": "1.0.0",
+ "comment": "Нейтральные карты (ADR-0004 id 9000–9099): generic-заглушки для инструментов без конкретной карты и заполнители колоды. НЕ входят в основной каталог — подмешиваются только при сборке колоды из окружения (ADR-0007). Статы ванильные по формуле §2 (attack+health = 2*cost+1).",
+ "cards": [
+  {"id": 9000, "name": "Generic Tool", "type": "mcp", "cost": 3, "attack": 4, "health": 3, "keywords": [], "rarity": "common"},
+  {"id": 9001, "name": "Generic Skill", "type": "skill", "cost": 2, "spell": {"kind": "burn", "dmg": 3}, "rarity": "common"},
+  {"id": 9002, "name": "Generic Model", "type": "model", "cost": 6, "attack": 7, "health": 6, "keywords": [], "rarity": "common"},
+  {"id": 9003, "name": "Generic Agent", "type": "subagent", "cost": 4, "attack": 5, "health": 4, "keywords": [], "rarity": "common"},
+  {"id": 9004, "name": "Neutral Fighter", "type": "neutral", "cost": 2, "attack": 3, "health": 2, "keywords": [], "rarity": "common"},
+  {"id": 9005, "name": "Neutral Guard", "type": "neutral", "cost": 4, "attack": 4, "health": 5, "keywords": [], "rarity": "common"},
+  {"id": 9006, "name": "Neutral Giant", "type": "neutral", "cost": 7, "attack": 8, "health": 7, "keywords": [], "rarity": "common"}
+ ]
+}

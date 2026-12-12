@@ -1,0 +1,311 @@
+# v2 (2026-12-06): арт без рамки, full-bleed; рамка накладывается клиентом.
+# Редкость — цветом рамки (см. frames.txt), свечение арта больше её не кодирует.
+# Decard — арт-промпты: MCP (100 карт, id 21–40, 1000–1079)
+# Стиль категории: технологический артефакт.
+# Редкость (дизайн-решение 2026-12-05, в каталоге не задана): cost ≤4 → common, 5–6 → uncommon, 7–8 → rare, 9+ → legendary.
+# Редкость в заголовках оставлена: по ней выбирается цвет рамки (frames.txt).
+#
+# Общий блок стиля (входит дословно в каждый промпт):
+# trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[21] Filesystem — uncommon
+An ancient brass archive engine with endless sliding drawers and labeled folders orbiting it, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[22] Brave Search — common
+A lion-crested navigator compass of the open web, needle spinning toward hidden knowledge, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[23] Fetch — common
+A nimble mechanical retrieving hound mid-leap, gripping a glowing parcel of web data in its jaws, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[24] GitHub — uncommon
+A forge-anvil shaped like a branching river delta, molten code flowing through merge channels, feline-octopus emblem embossed on its side, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[25] PostgreSQL — uncommon
+A massive elephant-headed vault of blue crystal, rows of glowing table-runes sealed behind armored doors, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[26] SQLite — common
+A pocket-sized self-contained data reliquary, a tiny perfect world of tables inside a glass orb, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[27] Slack — common
+A chattering messenger bell-tower of nested channels, paper airplanes of messages darting between its balconies, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[28] Puppeteer — common
+A marionette control rig with silver strings animating a tiny browser-stage below it, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[29] Playwright — common
+A theatrical stage-machine of interchangeable masks and scripted scenes, curtain of living code, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[30] Memory Server — common
+A luminous mnemonic orb cradled in a server cradle, echoes of past conversations circling it like fireflies, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[31] Pinecone — common
+A crystalline pinecone artifact releasing vector seeds that align into constellations of meaning, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[32] Docker — uncommon
+A whale-backed container harbor fortress, stacked glowing containers loaded by tiny crane arms, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[33] AWS — uncommon
+A vast cloud citadel floating above the land, orange arrow-gate arching beneath its towers, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[34] Google Drive — common
+A triangular prism vault of green, yellow and blue facets, floating documents orbiting it in slow rings, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[35] Notion — common
+A modular block temple assembling itself from black-and-white marble cubes, pages unfolding like wings, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[36] Linear — common
+A sleek violet arrow artifact cutting a perfectly straight path through tangled issue-vines, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[37] Jira — common
+A blue tribunal scale weighing tickets and sprints, gears of workflow turning beneath its plates, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[38] Gmail — common
+A red-sealed envelope reliquary with white ribbon clasps, letters flying in and out on glowing postal currents, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[39] Calendar — common
+A turning astrolabe of scheduled time, rings of days and hours clicking into alignment, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[40] Redis — common
+A crimson lightning-cache crystal humming with instant-access energy, data sparks arcing across its facets, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+# --- Батч W7 (2026-12-05): id 1000–1079, каталог v0.5.0 ---
+
+[1000] Kubernetes — uncommon
+A helmsman's wheel fortress orchestrating a fleet of glowing container-ships, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1001] Terraform — uncommon
+A world-shaping architect's trowel raising real infrastructure from glowing blueprints, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1002] Snowflake — uncommon
+A vast crystalline snowflake data-warehouse, each facet a frozen query, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1003] Google Cloud — uncommon
+A floating citadel of many colored service towers above the land, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1004] Azure — uncommon
+A sky-blue enterprise bastion with endless hallways of cloud services, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1005] BigQuery — uncommon
+A colossal lens scanning oceans of tabular data in seconds, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1006] Datadog — uncommon
+A vigilant hound-headed observatory of metrics, logs and traces, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1007] ServiceNow — uncommon
+A clockwork service-desk engine routing glowing workflow tickets along rails, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1008] SAP — uncommon
+A monolithic enterprise rune-engine of ledgers and logistics, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1009] Salesforce — uncommon
+A towering cloud-castle of customer relationships and sales constellations, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1010] Elasticsearch — uncommon
+A lightning-fast search prism splitting queries across glowing shards, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1011] Databricks — uncommon
+A forge-lake where molten data cools into bricks of insight, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1012] MongoDB — uncommon
+A flexible leaf-shaped document vault that bends without breaking, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1013] MySQL — uncommon
+A trusty dolphin-crested relational vault of tables, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1014] Neo4j — uncommon
+A web of glowing graph-nodes, relationships drawn as threads of light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1015] Qdrant — uncommon
+A precise vector compass navigating embedding space, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1016] Weaviate — uncommon
+A self-weaving loom of semantic vectors, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1017] Vercel — uncommon
+A sleek triangular launchpad firing sites to the edge of the world, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1018] Supabase — uncommon
+A green open-source backend-in-a-box with a glowing postgres heart, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1019] Stripe — uncommon
+A polished payment conduit with streams of transactions flowing through, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1020] HubSpot — uncommon
+An orange flywheel engine of marketing gravity, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1021] Zendesk — common
+A calm support shrine with a softly ringing ticket bell, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1022] Okta — common
+An identity gatekeeper ring of trusted keys, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1023] Snyk — uncommon
+A watchful hound-snout scanner sniffing vulnerabilities out of code, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1024] Grafana — uncommon
+A many-paneled observatory window of living dashboards, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1025] New Relic — uncommon
+A telemetry astrolabe tracking every service heartbeat, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1026] ClickHouse — uncommon
+A columnar cannon firing analytics at blistering speed, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1027] Milvus — uncommon
+A deep vector reservoir holding a million embeddings, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1028] Confluence — uncommon
+A team knowledge monastery of nested glowing pages, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1029] SharePoint — uncommon
+A document citadel of an ancient enterprise kingdom, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1030] Shopify — uncommon
+A green storefront engine with coin-gears turning inside, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1031] Context7 — common
+A living library orb whispering up-to-date documentation, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1032] Sentry — common
+A watchtower bell that rings the instant an error is born, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1033] GitLab — common
+A fox-headed forge covering the full devops cycle, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1034] Bitbucket — common
+A bucket-shaped code well with pipeline pipes rising from it, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1035] CircleCI — common
+A turning wheel of continuous integration, builds orbiting its rim, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1036] Jenkins — common
+A venerable butler automaton still dutifully building after all these years, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1037] Prometheus — common
+A fire-bearing metrics titan scraping signals from the heavens, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1038] PagerDuty — common
+An urgent alarm siren that never sleeps, red light rotating, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1039] Cloudflare — common
+An orange shield-wall standing at the edge of the internet, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1040] Firebase — common
+A warm realtime flame hosting apps and data in its hearth, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1041] Chroma — common
+A rainbow embedding palette for semantic search, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1042] Hugging Face — common
+A smiling open hub sheltering a thousand models, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1043] Replicate — common
+A model-copying mirror engine, reflections running as replicas, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1044] Twilio — common
+A red messenger wire reaching every phone in the world, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1045] SendGrid — common
+A mailstorm vortex of transactional letters, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1046] Discord — common
+A chatty game-hall of voice channels and blurred avatars, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1047] Teams — common
+A corporate meeting hall bathed in purple light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1048] Airtable — common
+A spreadsheet-database hybrid lattice of colored cells, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1049] Trello — common
+A kanban board of drifting card-islands, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1050] Asana — common
+A task constellation aligned toward glowing deadlines, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1051] Exa — common
+A neural search oracle of the deep web, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1052] Tavily — common
+A research fishing net woven for agent queries, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1053] Firecrawl — common
+A fire-lizard crawler scraping pages into clean markdown, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1054] Apify — common
+An actor-stage where scraping automatons perform, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1055] Browserbase — common
+A headless browser hangar floating in the clouds, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1056] SerpAPI — common
+A search-results siphon pouring clean structured data, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1057] Algolia — common
+An instant search gem blazing with speed, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1058] Monday.com — common
+A colorful work board of pulsing status cells, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1059] ClickUp — common
+An everything-app spindle winding tasks, docs and goals together, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1060] Intercom — common
+A friendly chat-bubble messenger post at the product gate, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1061] Mailchimp — common
+A chimp postmaster sorting email campaigns, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1062] Telegram — common
+A paper-plane swift messenger cutting through the sky, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1063] Zoom — common
+A blue video-window portal opening into meetings, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1064] OneDrive — common
+A personal cloud vault of blue mist, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1065] Dropbox — common
+A blue open box catching falling files, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1066] Box — common
+A secure content strongbox for enterprises, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1067] WordPress — common
+A printing-press engine powering half the web, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1068] Webflow — common
+A visual web-weaving loom of designer threads, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1069] Auth0 — common
+A universal login gate with many glowing keyholes, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1070] Semgrep — common
+A pattern-scalpel dissecting code for flaws, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1071] Perplexity — common
+An answer-engine crystal that always cites its sources, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1072] Plaid — common
+A plaid-patterned banking bridge between apps and accounts, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1073] PayPal — common
+A blue double-arch payment relic of the early web, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1074] QuickBooks — common
+A green ledger golem of small business, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1075] Xero — common
+A clean accounting crystal from the southern seas, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1076] Canva — common
+A design palette engine open to everyone, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1077] Framer — common
+A prototyping frame that animates ideas mid-air, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1078] 1Password — common
+A vault key that remembers every secret so you do not have to, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[1079] SonarQube — common
+A sonar pulse mapping the depths of code quality, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4

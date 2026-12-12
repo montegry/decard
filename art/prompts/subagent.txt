@@ -1,0 +1,111 @@
+# v2 (2026-12-06): арт без рамки, full-bleed; рамка накладывается клиентом.
+# Редкость — цветом рамки (см. frames.txt), свечение арта больше её не кодирует.
+# Decard — арт-промпты: SUBAGENT (40 карт, id 41–60, 3000–3019)
+# Стиль категории: фигура в действии.
+# Редкость (дизайн-решение 2026-12-05, в каталоге не задана): cost ≤4 → common, 5–6 → uncommon, 7–8 → rare, 9+ → legendary.
+# Редкость в заголовках оставлена: по ней выбирается цвет рамки (frames.txt).
+#
+# Общий блок стиля (входит дословно в каждый промпт):
+# trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[41] Planner — common
+A robed strategist figure unrolling a glowing map of branching paths, fingers tracing the optimal route, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[42] Researcher — common
+A lens-eyed scholar figure diving headfirst into a storm of flying books and documents, grasping a key fact, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[43] Coder — uncommon
+A hooded artificer figure hammering glowing code-runes on an anvil of light, sparks of syntax flying, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[44] Reviewer — common
+A sharp-eyed inspector figure leaning over floating blueprints with a magnifying monocle, marking flaws in red light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[45] Executor — common
+An armored runner figure mid-stride delivering a precise strike with a glowing task-blade, unwavering focus, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[46] Critic — common
+A masked judge figure raising a crimson quill, weighing a glowing manuscript on phantom scales, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[47] Summarizer — common
+A swift scribe figure condensing towering tomes into small radiant gems between their palms, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[48] Translator — common
+A polyglot herald figure weaving ribbons of many different scripts into a single shining thread, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[49] Data Analyst — common
+A chart-diviner figure reading streams of numbers that swirl around them like a glowing river, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[50] Debugger — common
+A hunter figure with a fine silver net catching luminous bugs that crawl out of cracked code-stones, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[51] Architect — uncommon
+A master builder figure levitating an entire city of blueprints, structures assembling mid-air around them, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[52] Tester — common
+A shield-bearer figure cautiously probing a trap-laden corridor ahead of an unseen party, ward-lantern raised, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[53] Doc Writer — common
+A calligrapher figure inscribing a living manual whose pages turn and illustrate themselves, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[54] Scout — common
+A cloaked pathfinder figure peering through dense fog with a far-seeing lens, marking safe trails behind, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[55] Monitor — common
+A vigilant watcher figure atop a tower of glowing dashboards, eyes scanning pulsing graphs and alerts, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[56] Orchestrator — common
+A conductor figure commanding a swarm of small agent-lights with sweeping gestures, perfect synchronization, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[57] Memory Keeper — common
+An archivist figure tending a garden of hanging memory-lanterns, each flame a preserved moment, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[58] Security Auditor — common
+A sentinel figure inspecting a ring of glowing locks and wards, sealing a breach with a sigil-stamp, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[59] Optimizer — common
+An alchemist figure refining raw chaotic ore into a small ingot of pure efficiency, wasteful smoke venting away, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[60] Chat Manager — common
+A herald figure juggling many glowing conversation orbs, keeping every dialogue aloft and answered, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+# --- Батч W7 (2026-12-05): id 3000–3019, каталог v0.6.0 ---
+[3000] Prompt Engineer — common
+a focused craftsman figure carefully assembling a glowing sentence from floating word-shards, ink and light swirling around his hands, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3001] Web Researcher — common
+an explorer figure diving through a storm of web pages and hyperlinks, a compass of light in hand, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3002] Fact Checker — common
+a stern judge-like figure holding a magnifying lens that reveals truth in gold and falsehoods crumbling to ash, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3003] Editor — common
+a precise figure trimming a ribbon of glowing text with luminous scissors, cut fragments dissolving into sparks, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3004] UX Designer — common
+a designer figure shaping a floating interface mockup like clay, user-path lines glowing between wireframe blocks, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3005] Product Manager — uncommon
+a conductor figure directing floating roadmaps, charts and feature cards with a glowing baton, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3006] QA Lead — common
+a vigilant figure scanning marching rows of code-sprites, flagging defective ones with a beam of red light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3007] Release Manager — uncommon
+a harbormaster figure guiding glowing software ships out of a cosmic dock under a constellation of version numbers, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3008] Incident Responder — common
+a firefighter figure in high-tech gear charging toward a blazing alarm-rune, hose of coolant-light in hand, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3009] Log Analyst — common
+a detective figure reading endless scrolls of log-lines, hidden anomalies lighting up under a lantern of insight, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3010] Migration Specialist — uncommon
+a guide figure leading a caravan of data-crates across a glowing bridge between two floating database citadels, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3011] Integration Builder — common
+a blacksmith figure welding two massive API-gears together, sparks of handshake-protocols flying, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3012] Schema Designer — common
+an architect figure drawing glowing blueprints of tables and relations in mid-air, lines snapping into a lattice, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3013] Benchmark Runner — common
+a sprinter figure racing alongside metric-ghosts on a track of numbers, stopwatch of light in hand, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3014] Cost Analyst — common
+an accountant figure weighing coins of compute-time on golden scales, invoices floating as paper birds, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3015] Compliance Officer — common
+a guardian figure checking documents against a floating wall of regulation-runes, sealing approved ones with a stamp of light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3016] Onboarding Guide — common
+a friendly guide figure holding a lantern, leading a newcomer silhouette along a path of glowing tutorial-steps, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3017] Ticket Triage — common
+a sorting officer figure rapidly routing a stream of glowing ticket-cards into labeled portals by urgency, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3018] DevOps Engineer — uncommon
+an engineer figure orchestrating pipelines of flowing code-liquid through machinery of containers and gears, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[3019] SRE — uncommon
+a watchtower keeper figure balancing a spinning system-core on one hand, stability-runes circling the other, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4

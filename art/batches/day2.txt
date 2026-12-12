@@ -1,0 +1,380 @@
+# Decard — очередь генерации, day2. Модель: gpt-image-2.5-codex (8 ₽/изображение)
+# Изображений: 125; смета: 1000 ₽
+
+[25] PostgreSQL — uncommon
+A massive elephant-headed vault of blue crystal, rows of glowing table-runes sealed behind armored doors, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[26] SQLite — common
+A pocket-sized self-contained data reliquary, a tiny perfect world of tables inside a glass orb, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[27] Slack — common
+A chattering messenger bell-tower of nested channels, paper airplanes of messages darting between its balconies, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[28] Puppeteer — common
+A marionette control rig with silver strings animating a tiny browser-stage below it, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[29] Playwright — common
+A theatrical stage-machine of interchangeable masks and scripted scenes, curtain of living code, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[30] Memory Server — common
+A luminous mnemonic orb cradled in a server cradle, echoes of past conversations circling it like fireflies, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[31] Pinecone — common
+A crystalline pinecone artifact releasing vector seeds that align into constellations of meaning, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[32] Docker — uncommon
+A whale-backed container harbor fortress, stacked glowing containers loaded by tiny crane arms, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[33] AWS — uncommon
+A vast cloud citadel floating above the land, orange arrow-gate arching beneath its towers, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[34] Google Drive — common
+A triangular prism vault of green, yellow and blue facets, floating documents orbiting it in slow rings, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[35] Notion — common
+A modular block temple assembling itself from black-and-white marble cubes, pages unfolding like wings, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[36] Linear — common
+A sleek violet arrow artifact cutting a perfectly straight path through tangled issue-vines, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[37] Jira — common
+A blue tribunal scale weighing tickets and sprints, gears of workflow turning beneath its plates, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[38] Gmail — common
+A red-sealed envelope reliquary with white ribbon clasps, letters flying in and out on glowing postal currents, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[39] Calendar — common
+A turning astrolabe of scheduled time, rings of days and hours clicking into alignment, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[40] Redis — common
+A crimson lightning-cache crystal humming with instant-access energy, data sparks arcing across its facets, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+# --- Батч W7 (2026-12-05): id 1000–1079, каталог v0.5.0 ---
+
+[1000] Kubernetes — uncommon
+A helmsman's wheel fortress orchestrating a fleet of glowing container-ships, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1001] Terraform — uncommon
+A world-shaping architect's trowel raising real infrastructure from glowing blueprints, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1002] Snowflake — uncommon
+A vast crystalline snowflake data-warehouse, each facet a frozen query, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1003] Google Cloud — uncommon
+A floating citadel of many colored service towers above the land, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1004] Azure — uncommon
+A sky-blue enterprise bastion with endless hallways of cloud services, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1005] BigQuery — uncommon
+A colossal lens scanning oceans of tabular data in seconds, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1006] Datadog — uncommon
+A vigilant hound-headed observatory of metrics, logs and traces, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1007] ServiceNow — uncommon
+A clockwork service-desk engine routing glowing workflow tickets along rails, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1008] SAP — uncommon
+A monolithic enterprise rune-engine of ledgers and logistics, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1009] Salesforce — uncommon
+A towering cloud-castle of customer relationships and sales constellations, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1010] Elasticsearch — uncommon
+A lightning-fast search prism splitting queries across glowing shards, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1011] Databricks — uncommon
+A forge-lake where molten data cools into bricks of insight, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1012] MongoDB — uncommon
+A flexible leaf-shaped document vault that bends without breaking, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1013] MySQL — uncommon
+A trusty dolphin-crested relational vault of tables, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1014] Neo4j — uncommon
+A web of glowing graph-nodes, relationships drawn as threads of light, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1015] Qdrant — uncommon
+A precise vector compass navigating embedding space, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1016] Weaviate — uncommon
+A self-weaving loom of semantic vectors, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1017] Vercel — uncommon
+A sleek triangular launchpad firing sites to the edge of the world, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1018] Supabase — uncommon
+A green open-source backend-in-a-box with a glowing postgres heart, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1019] Stripe — uncommon
+A polished payment conduit with streams of transactions flowing through, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1020] HubSpot — uncommon
+An orange flywheel engine of marketing gravity, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1021] Zendesk — common
+A calm support shrine with a softly ringing ticket bell, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1022] Okta — common
+An identity gatekeeper ring of trusted keys, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1023] Snyk — uncommon
+A watchful hound-snout scanner sniffing vulnerabilities out of code, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1024] Grafana — uncommon
+A many-paneled observatory window of living dashboards, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1025] New Relic — uncommon
+A telemetry astrolabe tracking every service heartbeat, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1026] ClickHouse — uncommon
+A columnar cannon firing analytics at blistering speed, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1027] Milvus — uncommon
+A deep vector reservoir holding a million embeddings, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1028] Confluence — uncommon
+A team knowledge monastery of nested glowing pages, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1029] SharePoint — uncommon
+A document citadel of an ancient enterprise kingdom, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1030] Shopify — uncommon
+A green storefront engine with coin-gears turning inside, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1031] Context7 — common
+A living library orb whispering up-to-date documentation, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1032] Sentry — common
+A watchtower bell that rings the instant an error is born, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1033] GitLab — common
+A fox-headed forge covering the full devops cycle, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1034] Bitbucket — common
+A bucket-shaped code well with pipeline pipes rising from it, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1035] CircleCI — common
+A turning wheel of continuous integration, builds orbiting its rim, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1036] Jenkins — common
+A venerable butler automaton still dutifully building after all these years, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1037] Prometheus — common
+A fire-bearing metrics titan scraping signals from the heavens, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1038] PagerDuty — common
+An urgent alarm siren that never sleeps, red light rotating, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1039] Cloudflare — common
+An orange shield-wall standing at the edge of the internet, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1040] Firebase — common
+A warm realtime flame hosting apps and data in its hearth, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1041] Chroma — common
+A rainbow embedding palette for semantic search, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1042] Hugging Face — common
+A smiling open hub sheltering a thousand models, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1043] Replicate — common
+A model-copying mirror engine, reflections running as replicas, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1044] Twilio — common
+A red messenger wire reaching every phone in the world, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1045] SendGrid — common
+A mailstorm vortex of transactional letters, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1046] Discord — common
+A chatty game-hall of voice channels and blurred avatars, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1047] Teams — common
+A corporate meeting hall bathed in purple light, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1048] Airtable — common
+A spreadsheet-database hybrid lattice of colored cells, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1049] Trello — common
+A kanban board of drifting card-islands, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1050] Asana — common
+A task constellation aligned toward glowing deadlines, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1051] Exa — common
+A neural search oracle of the deep web, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1052] Tavily — common
+A research fishing net woven for agent queries, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1053] Firecrawl — common
+A fire-lizard crawler scraping pages into clean markdown, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1054] Apify — common
+An actor-stage where scraping automatons perform, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1055] Browserbase — common
+A headless browser hangar floating in the clouds, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1056] SerpAPI — common
+A search-results siphon pouring clean structured data, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1057] Algolia — common
+An instant search gem blazing with speed, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1058] Monday.com — common
+A colorful work board of pulsing status cells, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1059] ClickUp — common
+An everything-app spindle winding tasks, docs and goals together, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1060] Intercom — common
+A friendly chat-bubble messenger post at the product gate, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1061] Mailchimp — common
+A chimp postmaster sorting email campaigns, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1062] Telegram — common
+A paper-plane swift messenger cutting through the sky, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1063] Zoom — common
+A blue video-window portal opening into meetings, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1064] OneDrive — common
+A personal cloud vault of blue mist, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1065] Dropbox — common
+A blue open box catching falling files, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1066] Box — common
+A secure content strongbox for enterprises, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1067] WordPress — common
+A printing-press engine powering half the web, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1068] Webflow — common
+A visual web-weaving loom of designer threads, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1069] Auth0 — common
+A universal login gate with many glowing keyholes, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1070] Semgrep — common
+A pattern-scalpel dissecting code for flaws, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1071] Perplexity — common
+An answer-engine crystal that always cites its sources, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1072] Plaid — common
+A plaid-patterned banking bridge between apps and accounts, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1073] PayPal — common
+A blue double-arch payment relic of the early web, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1074] QuickBooks — common
+A green ledger golem of small business, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1075] Xero — common
+A clean accounting crystal from the southern seas, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1076] Canva — common
+A design palette engine open to everyone, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1077] Framer — common
+A prototyping frame that animates ideas mid-air, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1078] 1Password — common
+A vault key that remembers every secret so you do not have to, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[1079] SonarQube — common
+A sonar pulse mapping the depths of code quality, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[61] Prompt Engineering — common
+A glowing sigil of intertwined words bending raw light into a precise beam, abstract symbol of crafted intent, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[62] RAG — common
+A vortex of retrieved knowledge shards spiraling into a single bright point of context, abstract retrieval energy, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[63] Fine-tuning — common
+A forge-flame tempering a delicate neural lattice, hammered sparks of adjusted weights, abstract refinement symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[64] Evals — common
+Phantom scales of judgment weighing bright sparks of output against a golden standard, abstract verdict symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[65] Agent Orchestration — common
+A constellation of linked luminous nodes pulsing in coordinated waves, abstract swarm-harmony symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[66] Context Management — common
+An hourglass of flowing memory-sand, grains compressing as they pass through the narrow middle, abstract context symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[67] Tool Calling — common
+A radiant gauntlet-shaped sigil summoning orbiting instruments of light toward its grasp, abstract invocation symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[68] Web Scraping — common
+A glistening spiderweb of data filaments, dewdrops of extracted information trembling on each strand, abstract harvest symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[69] Code Refactoring — common
+A luminous chrysalis of tangled code splitting open to release a sleek restructured form, abstract transformation symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[70] Unit Testing — common
+A proving-ground emblem of interlocking shields, each catching and deflecting a darting flaw, abstract verification symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[71] Data Visualization — common
+A blooming chart-flower of colored light, petals of bars and curves opening from a seed of raw numbers, abstract insight symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[72] SQL Optimization — common
+A resonating tuning-fork of light aligning chaotic query streams into one clean harmonic flow, abstract tuning symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[73] Document Analysis — common
+An all-seeing eye of light hovering over unfurling parchment, layers of meaning peeling apart beneath its gaze, abstract scrutiny symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[74] API Integration — common
+A bridging sigil of interlocking sockets spanning a chasm between two glowing worlds, abstract connection symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[75] i18n — common
+A small globe wrapped in flowing ribbons of many scripts, each ribbon dissolving borders as it passes, abstract localization symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[76] Accessibility — common
+An open gate radiating warm inclusive light, paths of every shape converging and widening as they pass through, abstract inclusion symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[77] SEO — common
+A rising beacon of light climbing above a sea of search-waves, all currents bending toward its summit, abstract visibility symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[78] DevOps — uncommon
+An infinity loop of deployment fire, build-sparks and release-waves chasing each other endlessly, abstract pipeline symbol, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[79] ML Pipelines — uncommon
+A flowing assembly river of molten data ingots moving through sequential forge-gates, abstract training symbol, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[80] Math Reasoning — common
+A crystal polyhedron of pure proof, each facet reflecting a different theorem of light, abstract logic symbol, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+# --- Батч W7 (2026-12-05): id 4000–4039, каталог v0.7.0 ---
+
+[4000] Memory Management — common
+an abstract vault of glowing memory-cells, old ones gently dissolving while fresh ones ignite, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4001] Token Optimization — common
+an abstract stream of golden tokens being compressed through a crystalline lens into a denser beam, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4002] Code Review — common
+an abstract eye of light hovering over flowing code-rivers, impurities flaring red, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4003] Static Analysis — common
+an abstract lattice scanning frozen crystal structures of code, fractures highlighted in amber, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4004] Test Generation — common
+an abstract forge stamping out rows of glowing test-shields from raw code-metal, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4005] Refactoring Patterns — common
+an abstract tangle of knotted light-threads unraveling into elegant parallel braids, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4006] API Design — common
+an abstract gateway of interlocking geometric portals, data-streams passing through in perfect order, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4007] Database Design — common
+an abstract crystalline archive, tables and indexes forming a self-organizing geometric mandala, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4008] Git Workflows — common
+an abstract tree of light with branches merging and splitting, each node a glowing commit-orb, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+

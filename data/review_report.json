@@ -1,0 +1,3995 @@
+{
+ "catalog_version": "0.7.0",
+ "balance_report": {
+  "games": 50000,
+  "seed": 7
+ },
+ "approve": 217,
+ "flag": 33,
+ "reviews": [
+  {
+   "id": 1,
+   "name": "GPT-4o",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/7 + ключи 1 vs формула 17 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 49.94% (n=9465)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "o1",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/8 + ключи 2 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.3% (n=9549)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "o3",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/7 + ключи 1 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 50.75% (n=9550)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Claude Sonnet 4",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/10 + ключи 1 vs формула 17 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 50.76% (n=9587)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Claude Opus 4.1",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/11 + ключи 2 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 48.2% (n=9455)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Gemini 2.5 Pro",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 10/7 vs формула 17 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 46.9% (n=9598)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Llama 3.3 70B",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 + ключи 3 vs формула 13 (delta -1)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.66% (n=9327)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Llama 4 Scout",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/6 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 46.74% (n=9618)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "DeepSeek R1",
+   "type": "model",
+   "cost": 9,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: отклонение 32% > 25%",
+    "фан-фактор: ванильное существо выше формулы — «просто большие цифры»"
+   ],
+   "notes": [
+    "статы 13/12 vs формула 19 (delta +6)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.97% (n=9583)"
+   ],
+   "recommendations": [
+    "убрать 6 стат(а) или поднять cost",
+    "вернуть статы в формулу или дать карте решение (keyword/эффект)"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "DeepSeek V3",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/6 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 46.29% (n=9505)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Mistral Large 2",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/6 + ключи 1 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.96% (n=9473)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Grok 3",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/9 + ключи 1 vs формула 15 (delta -1)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 49.72% (n=9591)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Qwen 2.5 72B",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.02% (n=9447)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Kimi K2",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/9 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.5% (n=9560)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Command R+",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/8 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 48.22% (n=9433)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "GLM-4",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/5 vs формула 13 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 48.61% (n=9490)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Phi-4",
+   "type": "model",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: model за cost 5 < 6 — не поздняя угроза"
+   ],
+   "notes": [
+    "статы 5/4 + ключи 2 vs формула 11 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 48.39% (n=9567)"
+   ],
+   "recommendations": [
+    "поднять cost/статы до поздней угрозы или сменить категорию"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "ERNIE 4.5",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.74% (n=9552)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "MiniMax-Text-01",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/5 vs формула 13 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 47.91% (n=9484)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Jamba 1.5",
+   "type": "model",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: model за cost 5 < 6 — не поздняя угроза"
+   ],
+   "notes": [
+    "статы 7/4 vs формула 11 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.89% (n=9695)"
+   ],
+   "recommendations": [
+    "поднять cost/статы до поздней угрозы или сменить категорию"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Filesystem",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.26% (n=9616)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Brave Search",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/4 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.8% (n=9544)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Fetch",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/2 + ключи 2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.47% (n=9458)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "GitHub",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 + ключи 1 vs формула 11 (delta -1)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.72% (n=9539)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "PostgreSQL",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/4 vs формула 11 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.97% (n=9564)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "SQLite",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 51.92% (n=9502)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Slack",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/4 + ключи 1 vs формула 7 (delta -1)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.23% (n=9537)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Puppeteer",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.87% (n=9468)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Playwright",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/3 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.67% (n=9721)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Memory Server",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.85% (n=9395)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Pinecone",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.03% (n=9658)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Docker",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/7 + ключи 1 vs формула 11 (delta -1)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.91% (n=9596)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "AWS",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 + ключи 2 vs формула 13 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 46.83% (n=9517)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Google Drive",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 + ключи 1 vs формула 7 (delta -1)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.99% (n=9699)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Notion",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/4 + ключи 2 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.76% (n=9673)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Linear",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.03% (n=9519)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Jira",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/3 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.92% (n=9642)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Gmail",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.64% (n=9491)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Calendar",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/4 + ключи 1 vs формула 7 (delta -1)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.17% (n=9652)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Redis",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.04% (n=9565)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Planner",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: отклонение 67% > 25%",
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 1/2 vs формула 9 (delta -6)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 47.45% (n=9445)"
+   ],
+   "recommendations": [
+    "добавить 6 стат(а) или снизить cost",
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Researcher",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/3 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.14% (n=9453)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Coder",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/5 + ключи 1 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 51.15% (n=9625)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Reviewer",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.5% (n=9385)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Executor",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 3/6 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.17% (n=9488)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Critic",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 + ключи 2 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.24% (n=9555)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Summarizer",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.73% (n=9482)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Translator",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.35% (n=9567)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Data Analyst",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.71% (n=9531)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Debugger",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/3 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.1% (n=9495)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Architect",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 7/4 vs формула 11 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.98% (n=9458)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Tester",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/3 + ключи 3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.46% (n=9452)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Doc Writer",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.38% (n=9404)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Scout",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.67% (n=9470)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Monitor",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.24% (n=9456)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Orchestrator",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: отклонение 86% > 25%",
+    "идентичность: subagent без триггеров — ванильное существо",
+    "фан-фактор: ванильное существо выше формулы — «просто большие цифры»",
+    "баланс: deck-WR 60.97% вне 40–60% (§8)"
+   ],
+   "notes": [
+    "статы 8/5 vs формула 7 (delta +6)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 60.97% (n=9642)"
+   ],
+   "recommendations": [
+    "убрать 6 стат(а) или поднять cost",
+    "добавить триггер (DSL) или keyword",
+    "вернуть статы в формулу или дать карте решение (keyword/эффект)",
+    "правка цифр новой версией в card_versions"
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Memory Keeper",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.35% (n=9565)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Security Auditor",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 + ключи 1 vs формула 9 (delta -1)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.34% (n=9592)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Optimizer",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 + ключи 2 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.5% (n=9538)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Chat Manager",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: subagent без триггеров — ванильное существо"
+   ],
+   "notes": [
+    "статы 3/2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 53.84% (n=9418)"
+   ],
+   "recommendations": [
+    "добавить триггер (DSL) или keyword"
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Prompt Engineering",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 100% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=2",
+    "deck-WR 53.47% (n=9547)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 62,
+   "name": "RAG",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 33% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=6",
+    "deck-WR 48.55% (n=9635)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Fine-tuning",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=8",
+    "deck-WR 50.6% (n=9397)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Evals",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6",
+    "deck-WR 50.39% (n=9418)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Agent Orchestration",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 38% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~5 vs 2*cost=8",
+    "deck-WR 47.69% (n=9605)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 66,
+   "name": "Context Management",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2",
+    "deck-WR 48.71% (n=9446)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Tool Calling",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.66% (n=9505)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Web Scraping",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2",
+    "deck-WR 50.58% (n=9560)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Code Refactoring",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 1/3 + ключи 3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.2% (n=9452)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Unit Testing",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.94% (n=9527)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Data Visualization",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 4/2 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.84% (n=9543)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 72,
+   "name": "SQL Optimization",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~3 vs 2*cost=4",
+    "deck-WR 50.08% (n=9648)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Document Analysis",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 1/3 + ключи 1 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.49% (n=9561)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 74,
+   "name": "API Integration",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.01% (n=9544)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 75,
+   "name": "i18n",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 1/2 + ключи 2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.28% (n=9674)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Accessibility",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: skill-существо; skill — заклинания"
+   ],
+   "notes": [
+    "статы 3/2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 54.04% (n=9532)"
+   ],
+   "recommendations": [
+    "переделать в заклинание или сменить категорию"
+   ]
+  },
+  {
+   "id": 77,
+   "name": "SEO",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 33% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=6",
+    "deck-WR 50.31% (n=9526)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 78,
+   "name": "DevOps",
+   "type": "skill",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~10 vs 2*cost=12",
+    "deck-WR 47.74% (n=9496)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 79,
+   "name": "ML Pipelines",
+   "type": "skill",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 40% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=10",
+    "deck-WR 44.19% (n=9569)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Math Reasoning",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "flag",
+   "flags": [
+    "стоимость: ценность эффекта отклоняется на 38% > 25%"
+   ],
+   "notes": [
+    "ценность заклинания ~5 vs 2*cost=8",
+    "deck-WR 49.71% (n=9462)"
+   ],
+   "recommendations": [
+    "пересчитать силу эффекта или cost"
+   ]
+  },
+  {
+   "id": 81,
+   "name": "GPT-5.6 Sol",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 10/9 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.49% (n=9585)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 82,
+   "name": "Claude Opus 4.8",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/11 + ключи 1 vs формула 19 (delta +1)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 49.35% (n=9731)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Gemini 3.1 Pro",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 11/8 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.51% (n=9610)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 84,
+   "name": "Kimi K3",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/10 + ключи 2 vs формула 19 (delta +2)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.12% (n=9436)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 85,
+   "name": "DeepSeek R2",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 10/9 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.18% (n=9490)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 86,
+   "name": "Grok 4.5",
+   "type": "model",
+   "cost": 9,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 12/7 vs формула 19 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.38% (n=9694)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 87,
+   "name": "GPT-5.6 Terra",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 vs формула 17 (delta -2)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.64% (n=9589)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 88,
+   "name": "Claude Sonnet 5",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 vs формула 17 (delta -2)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.17% (n=9575)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 89,
+   "name": "o3-pro",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/9 + ключи 1 vs формула 17 (delta -1)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 50.89% (n=9595)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 90,
+   "name": "DeepSeek V4 Pro",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 vs формула 17 (delta -2)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.07% (n=9487)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 91,
+   "name": "GLM-5.3",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 vs формула 17 (delta -2)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.23% (n=9526)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Qwen 3.6",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 + ключи 2 vs формула 17 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 46.55% (n=9460)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Mistral Large 4",
+   "type": "model",
+   "cost": 8,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 9/6 vs формула 17 (delta -2)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 47.18% (n=9639)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 94,
+   "name": "GPT-4.1",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 47.47% (n=9403)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 95,
+   "name": "Claude Haiku 5.5",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 + ключи 1 vs формула 15 (delta +1)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 52.84% (n=9466)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 96,
+   "name": "Gemini 3.8 Flash",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 + ключи 1 vs формула 15 (delta +1)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 52.33% (n=9540)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 97,
+   "name": "Grok 4.1",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/9 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 46.68% (n=9535)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 98,
+   "name": "DeepSeek V3.2",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.88% (n=9420)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 99,
+   "name": "Kimi K2 Thinking",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/8 + ключи 2 vs формула 15 (delta +2)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 48.59% (n=9568)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 100,
+   "name": "Llama 4 Maverick",
+   "type": "model",
+   "cost": 7,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 8/7 vs формула 15 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.53% (n=9662)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 101,
+   "name": "o4-mini",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.29% (n=9382)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 102,
+   "name": "GPT-5.6 Luna",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 + ключи 1 vs формула 13 (delta +1)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 55.03% (n=9485)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 103,
+   "name": "Gemini 4 Argon",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.65% (n=9522)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 104,
+   "name": "Mistral Large 3",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 48.71% (n=9413)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 105,
+   "name": "MiniMax M2",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.78% (n=9525)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 106,
+   "name": "ERNIE 5.0",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.52% (n=9488)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 107,
+   "name": "Command A",
+   "type": "model",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 + ключи 2 vs формула 13 (delta +2)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.03% (n=9434)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Phi-5",
+   "type": "model",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: model за cost 5 < 6 — не поздняя угроза"
+   ],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.04% (n=9476)"
+   ],
+   "recommendations": [
+    "поднять cost/статы до поздней угрозы или сменить категорию"
+   ]
+  },
+  {
+   "id": 109,
+   "name": "GLM-5.3 Flash",
+   "type": "model",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: model за cost 5 < 6 — не поздняя угроза"
+   ],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.38% (n=9410)"
+   ],
+   "recommendations": [
+    "поднять cost/статы до поздней угрозы или сменить категорию"
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Qwen 3.5 0.8B",
+   "type": "model",
+   "cost": 5,
+   "verdict": "flag",
+   "flags": [
+    "идентичность: model за cost 5 < 6 — не поздняя угроза"
+   ],
+   "notes": [
+    "статы 4/7 + ключи 1 vs формула 11 (delta +1)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 50.65% (n=9321)"
+   ],
+   "recommendations": [
+    "поднять cost/статы до поздней угрозы или сменить категорию"
+   ]
+  },
+  {
+   "id": 1000,
+   "name": "Kubernetes",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 49.36% (n=9570)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1001,
+   "name": "Terraform",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/8 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 48.71% (n=9565)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1002,
+   "name": "Snowflake",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.18% (n=9557)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1003,
+   "name": "Google Cloud",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.84% (n=9589)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1004,
+   "name": "Azure",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.17% (n=9550)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1005,
+   "name": "BigQuery",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.4% (n=9496)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1006,
+   "name": "Datadog",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/8 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 49.11% (n=9356)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1007,
+   "name": "ServiceNow",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 47.73% (n=9495)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1008,
+   "name": "SAP",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/8 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Chaos Engineering",
+    "deck-WR 49.21% (n=9865)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1009,
+   "name": "Salesforce",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.24% (n=9559)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1010,
+   "name": "Elasticsearch",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 7/6 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 48.31% (n=9466)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1011,
+   "name": "Databricks",
+   "type": "mcp",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/7 vs формула 13 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.34% (n=9412)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1012,
+   "name": "MongoDB",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 48.94% (n=9506)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1013,
+   "name": "MySQL",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.42% (n=9498)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1014,
+   "name": "Neo4j",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.46% (n=9506)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1015,
+   "name": "Qdrant",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/7 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.93% (n=9376)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1016,
+   "name": "Weaviate",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 48.41% (n=9310)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1017,
+   "name": "Vercel",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 48.65% (n=9538)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1018,
+   "name": "Supabase",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.68% (n=9308)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1019,
+   "name": "Stripe",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.2% (n=9470)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1020,
+   "name": "HubSpot",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.32% (n=9498)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1021,
+   "name": "Zendesk",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/5 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.14% (n=9475)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1022,
+   "name": "Okta",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/5 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.77% (n=9491)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1023,
+   "name": "Snyk",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.44% (n=9516)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1024,
+   "name": "Grafana",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.01% (n=9451)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1025,
+   "name": "New Relic",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.31% (n=9532)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1026,
+   "name": "ClickHouse",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.05% (n=9531)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1027,
+   "name": "Milvus",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.32% (n=9598)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1028,
+   "name": "Confluence",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/7 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering",
+    "deck-WR 48.51% (n=9431)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1029,
+   "name": "SharePoint",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/6 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.3% (n=9497)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1030,
+   "name": "Shopify",
+   "type": "mcp",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 6/5 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.52% (n=9432)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1031,
+   "name": "Context7",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 + ключи 2 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.18% (n=9632)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1032,
+   "name": "Sentry",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.76% (n=9545)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1033,
+   "name": "GitLab",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.98% (n=9623)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1034,
+   "name": "Bitbucket",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.86% (n=9558)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1035,
+   "name": "CircleCI",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/6 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 50.42% (n=9568)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1036,
+   "name": "Jenkins",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.84% (n=9301)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1037,
+   "name": "Prometheus",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 48.88% (n=9568)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1038,
+   "name": "PagerDuty",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/5 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.97% (n=9564)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1039,
+   "name": "Cloudflare",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.6% (n=9315)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1040,
+   "name": "Firebase",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.97% (n=9443)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1041,
+   "name": "Chroma",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.22% (n=9606)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1042,
+   "name": "Hugging Face",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.3% (n=9464)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1043,
+   "name": "Replicate",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.69% (n=9394)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1044,
+   "name": "Twilio",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/6 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.51% (n=9323)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1045,
+   "name": "SendGrid",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 48.9% (n=9509)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1046,
+   "name": "Discord",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/4 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.99% (n=9591)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1047,
+   "name": "Teams",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/6 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 50.23% (n=9382)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1048,
+   "name": "Airtable",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.97% (n=9577)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1049,
+   "name": "Trello",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/6 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 50.48% (n=9518)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1050,
+   "name": "Asana",
+   "type": "mcp",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 49.85% (n=9505)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1051,
+   "name": "Exa",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.97% (n=9625)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1052,
+   "name": "Tavily",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.23% (n=9714)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1053,
+   "name": "Firecrawl",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/3 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.94% (n=9482)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1054,
+   "name": "Apify",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.12% (n=9456)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1055,
+   "name": "Browserbase",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.0% (n=9575)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1056,
+   "name": "SerpAPI",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.69% (n=9558)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1057,
+   "name": "Algolia",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.06% (n=9619)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1058,
+   "name": "Monday.com",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.05% (n=9596)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1059,
+   "name": "ClickUp",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.87% (n=9380)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1060,
+   "name": "Intercom",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.59% (n=9539)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1061,
+   "name": "Mailchimp",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.8% (n=9524)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1062,
+   "name": "Telegram",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.83% (n=9449)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1063,
+   "name": "Zoom",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.06% (n=9503)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1064,
+   "name": "OneDrive",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.93% (n=9438)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1065,
+   "name": "Dropbox",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.38% (n=9467)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1066,
+   "name": "Box",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/5 vs формула 7 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.73% (n=9619)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1067,
+   "name": "WordPress",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.19% (n=9431)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1068,
+   "name": "Webflow",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.81% (n=9518)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1069,
+   "name": "Auth0",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/4 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.54% (n=9715)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1070,
+   "name": "Semgrep",
+   "type": "mcp",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/3 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.81% (n=9646)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1071,
+   "name": "Perplexity",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 54.34% (n=9522)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1072,
+   "name": "Plaid",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.22% (n=9495)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1073,
+   "name": "PayPal",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.96% (n=9564)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1074,
+   "name": "QuickBooks",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/4 vs формула 5 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.14% (n=9481)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1075,
+   "name": "Xero",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.2% (n=9388)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1076,
+   "name": "Canva",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 53.77% (n=9657)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1077,
+   "name": "Framer",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.03% (n=9402)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1078,
+   "name": "1Password",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/3 + ключи 1 vs формула 5 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 52.23% (n=9518)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 1079,
+   "name": "SonarQube",
+   "type": "mcp",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 53.86% (n=9658)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3000,
+   "name": "Prompt Engineer",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/4 + ключи 2 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 48.74% (n=9640)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3001,
+   "name": "Web Researcher",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 + ключи 2 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.86% (n=9481)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3002,
+   "name": "Fact Checker",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/4 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.52% (n=9519)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3003,
+   "name": "Editor",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 + ключи 2 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.33% (n=9567)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3004,
+   "name": "UX Designer",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/4 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.37% (n=9562)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3005,
+   "name": "Product Manager",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/5 + ключи 2 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 48.54% (n=9531)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3006,
+   "name": "QA Lead",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/5 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.37% (n=9608)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3007,
+   "name": "Release Manager",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/5 + ключи 1 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 50.75% (n=9660)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3008,
+   "name": "Incident Responder",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/4 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.96% (n=9487)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3009,
+   "name": "Log Analyst",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/3 + ключи 2 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 49.39% (n=9595)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3010,
+   "name": "Migration Specialist",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/6 + ключи 1 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 50.26% (n=9441)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3011,
+   "name": "Integration Builder",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/4 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.59% (n=9597)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3012,
+   "name": "Schema Designer",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/4 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SEO, Math Reasoning, Code Review, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 50.96% (n=9576)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3013,
+   "name": "Benchmark Runner",
+   "type": "subagent",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 3/3 + ключи 1 vs формула 7 (delta +0)",
+    "ответы: Evals, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Self-Critique",
+    "deck-WR 51.19% (n=9496)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3014,
+   "name": "Cost Analyst",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/2 + ключи 2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.0% (n=9392)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3015,
+   "name": "Compliance Officer",
+   "type": "subagent",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/6 + ключи 1 vs формула 9 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 50.04% (n=9538)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3016,
+   "name": "Onboarding Guide",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 1/2 + ключи 2 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.9% (n=9529)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3017,
+   "name": "Ticket Triage",
+   "type": "subagent",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 2/2 + ключи 1 vs формула 5 (delta +0)",
+    "ответы: Evals, Web Scraping, SQL Optimization, SEO, Math Reasoning, Code Review, Static Analysis, Penetration Testing, Threat Modeling, Performance Profiling, Load Testing, Chaos Engineering, Accessibility Audit, SEO Audit, Data Cleaning, JSON Mode, Self-Critique",
+    "deck-WR 51.92% (n=9591)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3018,
+   "name": "DevOps Engineer",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 5/5 + ключи 1 vs формула 11 (delta +0)",
+    "ответы: Evals, Math Reasoning, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Accessibility Audit, Self-Critique",
+    "deck-WR 51.74% (n=9523)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 3019,
+   "name": "SRE",
+   "type": "subagent",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "статы 4/6 + ключи 1 vs формула 11 (delta +0)",
+    "ответы: Evals, Code Review, Penetration Testing, Load Testing, Chaos Engineering, Self-Critique",
+    "deck-WR 49.92% (n=9678)"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4000,
+   "name": "Memory Management",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4001,
+   "name": "Token Optimization",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4002,
+   "name": "Code Review",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4003,
+   "name": "Static Analysis",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~3 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4004,
+   "name": "Test Generation",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4005,
+   "name": "Refactoring Patterns",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4006,
+   "name": "API Design",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~8 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4007,
+   "name": "Database Design",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4008,
+   "name": "Git Workflows",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4009,
+   "name": "CI/CD",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~10 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4010,
+   "name": "Docker Mastery",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4011,
+   "name": "Kubernetes Ops",
+   "type": "skill",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~10 vs 2*cost=10"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4012,
+   "name": "Cloud Architecture",
+   "type": "skill",
+   "cost": 5,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~10 vs 2*cost=10"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4013,
+   "name": "Security Hardening",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~8 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4014,
+   "name": "Penetration Testing",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4015,
+   "name": "Threat Modeling",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4016,
+   "name": "Log Analysis",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4017,
+   "name": "Performance Profiling",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4018,
+   "name": "Load Testing",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~7 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4019,
+   "name": "Chaos Engineering",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4020,
+   "name": "Documentation",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4021,
+   "name": "Technical Writing",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4022,
+   "name": "UX Writing",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4023,
+   "name": "Localization QA",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4024,
+   "name": "Accessibility Audit",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~5 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4025,
+   "name": "SEO Audit",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4026,
+   "name": "Content Strategy",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~5 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4027,
+   "name": "Data Cleaning",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4028,
+   "name": "Feature Engineering",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~8 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4029,
+   "name": "Model Evaluation",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4030,
+   "name": "Prompt Optimization",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4031,
+   "name": "Chain-of-Thought",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4032,
+   "name": "Few-shot Prompting",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4033,
+   "name": "Structured Output",
+   "type": "skill",
+   "cost": 2,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~4 vs 2*cost=4"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4034,
+   "name": "JSON Mode",
+   "type": "skill",
+   "cost": 1,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~2 vs 2*cost=2"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4035,
+   "name": "Function Calling Patterns",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4036,
+   "name": "Agent Planning",
+   "type": "skill",
+   "cost": 4,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~8 vs 2*cost=8"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4037,
+   "name": "Multi-Agent Coordination",
+   "type": "skill",
+   "cost": 6,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~15 vs 2*cost=12"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4038,
+   "name": "Self-Critique",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  },
+  {
+   "id": 4039,
+   "name": "Context Compression",
+   "type": "skill",
+   "cost": 3,
+   "verdict": "approve",
+   "flags": [],
+   "notes": [
+    "ценность заклинания ~6 vs 2*cost=6"
+   ],
+   "recommendations": [
+    "Оставить в текущем виде"
+   ]
+  }
+ ]
+}

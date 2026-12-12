@@ -1,0 +1,66 @@
+{
+ "report": "bakeoff",
+ "games_per_pair": 2000,
+ "seed": 7,
+ "total_games": 12000,
+ "avg_turns": 15.4,
+ "duration_sec": 3.7,
+ "styles": [
+  "face",
+  "trade",
+  "trade_any",
+  "ref35"
+ ],
+ "matrix_wr": {
+  "face": {
+   "trade": 49.1,
+   "trade_any": 48.9,
+   "ref35": 68.2
+  },
+  "trade": {
+   "face": 50.9,
+   "trade_any": 53.2,
+   "ref35": 65.5
+  },
+  "trade_any": {
+   "face": 51.1,
+   "trade": 46.8,
+   "ref35": 63.0
+  },
+  "ref35": {
+   "face": 31.8,
+   "trade": 34.5,
+   "trade_any": 37.0
+  }
+ },
+ "overall": {
+  "face": {
+   "winrate": 55.4,
+   "games": 6000,
+   "elo": 2020.2,
+   "wr_as_first": 82.6
+  },
+  "trade": {
+   "winrate": 56.5,
+   "games": 6000,
+   "elo": 1565.6,
+   "wr_as_first": 85.3
+  },
+  "trade_any": {
+   "winrate": 53.6,
+   "games": 6000,
+   "elo": 779.7,
+   "wr_as_first": 83.5
+  },
+  "ref35": {
+   "winrate": 34.4,
+   "games": 6000,
+   "elo": -365.4,
+   "wr_as_first": 60.4
+  }
+ },
+ "conclusions": [
+  "Явного доминанта и циклов нет: стили близки по силе либо глубина определяется картами, а не стилем",
+  "Слабые стили (<40%): ref35"
+ ]
+}

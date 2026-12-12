@@ -1,0 +1,45 @@
+Decard — значки выбора колоды (UI-036…UI-043)
+
+Рекомендуемые настройки генерации:
+- 1024 × 1024 px, square 1:1, PNG с прозрачным фоном.
+- Генерировать каждый значок отдельным запросом.
+- Не добавлять название агента: подпись рисует интерфейс.
+- После генерации обязательны визуальная проверка, art/build_client_assets.py
+  и гейт чёрных краёв. Углы не должны превращаться в чёрный квадрат.
+
+Общий негативный промпт:
+text, words, letters, numbers, watermark, signature, brand logo, rectangular background, square background, black background, white background, black corners, border outside the circular frame, cropped head, cropped frame, extra bust, duplicate character, photorealistic human, low detail, blurry silhouette, flat vector icon, UI text, button label
+
+[UI-036] Kimi — колода Kimi
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One elegant lunar AI mage-agent, friendly luminous humanoid face made of pearl-white porcelain and silver, intelligent calm eyes, wise welcoming expression, graceful crescent-moon diadem floating above the head. Deep violet and midnight-blue hood decorated with delicate golden constellation patterns, subtle moonlight wisps contained inside the portrait. Three-quarter bust view, centered composition, crisp readable silhouette at 96 px. Ornate circular golden frame with fine arcane circuit engraving, violet-blue jewel-tone rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-037] OpenCode — колода OpenCode
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One inventive open-source android artificer, charismatic compact bust in three-quarter view, asymmetric cyan visor and clever confident expression. Open mechanical chest panel revealing a luminous emerald energy core, dark teal engineer mantle, two abstract golden chevron ornaments on the shoulders, energetic green-cyan circuitry glow, a few tiny geometric particles without symbols. Centered composition, crisp readable silhouette at 96 px. Ornate circular golden frame with precise engraved circuitry, emerald-cyan jewel-tone rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no code characters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-038] Вся машина — объединённая колода всех найденных инструментов
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One majestic AI system curator, an androgynous humanoid automaton bust in three-quarter view, polished dark-silver face with calm luminous amber eyes, open golden cranial mechanism revealing a radiant neural core. Modular violet, turquoise and emerald energy conduits converge symmetrically into the core, suggesting many tools united into one system; layered obsidian mantle with subtle gold mechanical joints. Centered composition, strong simple silhouette readable at 96 px, no tiny separate cards. Ornate circular golden frame with integrated gear and circuit motifs, balanced violet-turquoise rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-039] Claude — колода Claude
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One thoughtful AI archivist-scholar, an elegant humanoid android bust in three-quarter view, warm ivory porcelain face with subtle copper seams, calm amber eyes and a considerate intelligent expression. Terracotta and deep burgundy scholar mantle with restrained brass filigree, a small open book floating near the chest with completely blank luminous pages, soft amber memory particles contained inside the portrait. Centered composition, crisp readable silhouette at 96 px. Ornate circular golden frame with fine engraved arcs and delicate manuscript-inspired ornament without writing, warm copper-amber rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-040] Cursor — колода Cursor
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One agile android pathfinder, a sleek humanoid bust in three-quarter view, dark graphite faceplate with a luminous violet visor and focused confident expression. Layered indigo and purple navigator mantle, a single faceted arrowhead-shaped crystal hovering near the chest and projecting a clean magenta energy trail, precise geometric circuitry suggesting fast navigation through a codebase. Centered composition, bold uncluttered silhouette readable at 96 px. Ornate circular golden frame with sharp directional engraving, violet-magenta jewel-tone rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no code characters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-041] VS Code — колода VS Code
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One precise azure android architect, a humanoid bust in three-quarter view, polished midnight-blue armor with cyan illuminated joints, calm bright ice-blue eyes and an inventive composed expression. Modular angular shoulder plates and an abstract folded-ribbon energy core built from interlocking geometric segments, suggesting software construction without reproducing any brand emblem, fine electric-blue circuit traces contained inside the portrait. Centered composition, strong readable silhouette at 96 px. Ornate circular golden frame with precise geometric and circuit engraving, azure-cyan jewel-tone rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no code characters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-042] Hermes — значок для будущего отдельного адаптера
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One swift winged android messenger, a dynamic humanoid bust in three-quarter view, youthful silver face with bright turquoise eyes and a confident alert expression. Elegant winged helmet with two compact metallic feather wings, streamlined dark-teal armor with gold joints, luminous turquoise data ribbons spiraling around the shoulders and a small radiant golden communication core at the chest. Centered composition, energetic but uncluttered silhouette readable at 96 px. Ornate circular golden frame with engraved wing and wind motifs, turquoise-gold rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no logo, no watermark, no objects outside the circular frame.
+
+[UI-043] Gemini — значок для будущего отдельного адаптера
+Square 1:1 premium fantasy-sci-fi trading card game avatar icon, vibrant detailed digital painting. One dual-aspect celestial android, a single humanoid head and single bust in three-quarter view, harmonious face split into two subtly mirrored expressions and color treatments, one side cool sapphire-silver and the other warm pearl-gold, luminous intelligent eyes. A pair of symmetrical star-shaped energy cores embedded in one shared chest armor, deep indigo cosmic mantle with fine constellation patterns, intertwined blue and golden light suggesting two perspectives united in one mind. Centered composition, clear balanced silhouette readable at 96 px, not two separate characters. Ornate circular golden frame with paired star and orbit engraving, sapphire-gold rim light. Transparent background, no rectangular backdrop, no black corners, no text, no letters, no logo, no watermark, no duplicate head, no extra bust, no objects outside the circular frame.
+
+Назначение файлов:
+- UI-036 → art/assets/ui/UI-036_Kimi.png
+- UI-037 → art/assets/ui/UI-037_OpenCode.png
+- UI-038 → art/assets/ui/UI-038_All_Machine.png
+- UI-039 → art/assets/ui/UI-039_Claude.png
+- UI-040 → art/assets/ui/UI-040_Cursor.png
+- UI-041 → art/assets/ui/UI-041_VSCode.png
+- UI-042 → art/assets/ui/UI-042_Hermes.png
+- UI-043 → art/assets/ui/UI-043_Gemini.png

@@ -1,0 +1,56 @@
+{
+ "report": "compensation",
+ "games": 50000,
+ "seed": 7,
+ "config": {
+  "deck_mode": "split20",
+  "style": "trade",
+  "start_hand": 3
+ },
+ "target_wr1": [
+  50.0,
+  55.0
+ ],
+ "results": [
+  {
+   "compensation": "none",
+   "wr1": 80.91,
+   "draws_pct": 0.0,
+   "avg_turns": 15.4,
+   "duration_sec": 18.5,
+   "in_target": false
+  },
+  {
+   "compensation": "card",
+   "wr1": 77.99,
+   "draws_pct": 0.0,
+   "avg_turns": 15.44,
+   "duration_sec": 18.8,
+   "in_target": false
+  },
+  {
+   "compensation": "coin",
+   "wr1": 65.56,
+   "draws_pct": 0.0,
+   "avg_turns": 15.5,
+   "duration_sec": 19.0,
+   "in_target": false
+  },
+  {
+   "compensation": "coin_card",
+   "wr1": 61.27,
+   "draws_pct": 0.0,
+   "avg_turns": 15.45,
+   "duration_sec": 19.3,
+   "in_target": false
+  },
+  {
+   "compensation": "hs_plus",
+   "wr1": 54.85,
+   "draws_pct": 0.0,
+   "avg_turns": 15.58,
+   "duration_sec": 19.2,
+   "in_target": true
+  }
+ ]
+}

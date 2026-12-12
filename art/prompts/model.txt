@@ -1,0 +1,161 @@
+# v2 (2026-12-06): арт без рамки, full-bleed; рамка накладывается клиентом.
+# Редкость — цветом рамки (см. frames.txt), свечение арта больше её не кодирует.
+# Decard — арт-промпты: MODEL (50 карт, id 1–20, 81–110)
+# Стиль категории: футуристичный портрет-существо.
+# Редкость (дизайн-решение 2026-12-05, в каталоге не задана): cost ≤4 → common, 5–6 → uncommon, 7–8 → rare, 9+ → legendary.
+# Редкость в заголовках оставлена: по ней выбирается цвет рамки (frames.txt).
+#
+# Общий блок стиля (входит дословно в каждый промпт):
+# trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[01] GPT-4o — rare
+A sleek omnimodal android sage with a shifting holographic face and many sensory eyes, calm and versatile, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[02] o1 — legendary
+A colossal contemplative titan of pure thought, wreathed in slowly turning chains of glowing reasoning runes, eyes closed in deep deliberation, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[03] o3 — rare
+An armored sentinel-scholar with a halo of rotating geometric proof-lattices, stoic and precise, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[04] Claude Sonnet 4 — rare
+An elegant poet-knight in flowing amber robes, wielding a quill-blade that writes verses of light mid-swing, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[05] Claude Opus 4.1 — legendary
+A grand orchestral maestro golem conducting a symphony of light streams and code notes, majestic and meticulous, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[06] Gemini 2.5 Pro — rare
+A twin-faced celestial crystal being radiating prismatic beams in many directions at once, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[07] Llama 3.3 70B — uncommon
+A sturdy horned llama battle-beast draped in communal open-range banners, charging with surprising speed, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[08] Llama 4 Scout — rare
+A swift llama ranger in lightweight scouting gear with multi-lens reconnaissance goggles, peering far ahead, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[09] DeepSeek R1 — legendary
+An abyssal dragon of deep thought rising from a dark ocean of numbers, bioluminescent reasoning patterns across its scales, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[10] DeepSeek V3 — rare
+A streamlined abyssal leviathan-scout cutting through dark waters, efficient and silent, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[11] Mistral Large 2 — rare
+A storm-wind elemental knight born of the north wind, blade of compressed air, relentless forward pressure, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[12] Grok 3 — rare
+A mischievous trickster jester-automaton crackling with lightning wit, unpredictable grin of static, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[13] Qwen 2.5 72B — rare
+A jade scholar-emperor enthroned among a thousand floating scrolls, commanding presence, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[14] Kimi K2 — rare
+A moonlit wanderer with a silver crescent blade, quiet confidence under a night sky of data-stars, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[15] Command R+ — uncommon
+A disciplined field-commander automaton with retrieval banners and a tactical visor, steady and reliable, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[16] GLM-4 — uncommon
+A balanced construct of two intertwined halves speaking in mirrored tongues, dual-language harmony, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[17] Phi-4 — uncommon
+A small but luminous mathematical prodigy sprite hovering over floating equations, deceptively bright, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[18] ERNIE 4.5 — uncommon
+A knowledge-graph phoenix weaving a web of glowing entity links between its wings, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[19] MiniMax-Text-01 — uncommon
+A compact swift raptor-construct built for efficiency, minimal frame with maximal bite, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[20] Jamba 1.5 — uncommon
+A hybrid chimera of two fused architectures, part machine part living current, adaptive stance, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+# --- Батч W7 (2026-12-05): id 81–110, каталог v0.4.0 ---
+
+[81] GPT-5.6 Sol — legendary
+A supreme solar reasoning titan with a radiant triple halo, master of deep deliberate thought, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[82] Claude Opus 4.8 — legendary
+A majestic all-rounder sovereign automaton equally fluent in code, prose and analysis, crowned with a laurel of light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[83] Gemini 3.1 Pro — legendary
+A prismatic celestial entity on the top reasoning throne, beams of pure logic refracting through its crystal crown, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[84] Kimi K3 — legendary
+A moonlit agentic wanderer-giant commanding a swarm of tool-spirits under a silver crescent banner, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[85] DeepSeek R2 — legendary
+An evolved abyssal reasoning dragon, deeper and more disciplined than its ancestor, luminous thought-patterns across dark scales, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[86] Grok 4.5 — legendary
+A lightning-witted colossus juggling mathematical theorems like sparks, rebellious grin of static, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[87] GPT-5.6 Terra — rare
+A grounded steadfast golem of the GPT-5.6 triad in earthen armor, reliable strength, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[88] Claude Sonnet 5 — rare
+A swift poet-duelist in amber, verses of code streaming from its blade, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[89] o3-pro — rare
+A veteran reasoning sentinel behind layered proof-shields, patient and exact, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[90] DeepSeek V4 Pro — rare
+A sleek abyssal predator offering frontier power at minimal cost, efficient killing lines, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[91] GLM-5.3 — rare
+A disciplined agentic coding construct with twin-script circuitry, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[92] Qwen 3.6 — rare
+A beloved jade general of the open realm under a banner of a thousand communities, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[93] Mistral Large 4 — rare
+A northern wind lancer, fourth of its line, piercing gale-blade, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[94] GPT-4.1 — rare
+A dependable workhorse knight carrying a million-page memory tome, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[95] Claude Haiku 5.5 — rare
+A nimble sparrow-swift poet scout, minimal and precise in every motion, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[96] Gemini 3.8 Flash — rare
+A speeding comet-form coder leaving trails of lightning, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[97] Grok 4.1 — rare
+A sardonic trickster-mage crackling with electric wit, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[98] DeepSeek V3.2 — rare
+A refined open-weights leviathan with community-forged scales, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[99] Kimi K2 Thinking — rare
+A meditative moon-sage variant orbited by slow thought-lanterns, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[100] Llama 4 Maverick — rare
+A rugged multi-talented llama ranger in a lone-wolf stance, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[101] o4-mini — uncommon
+A compact reasoning sprite, small frame with a sharp incisive mind, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[102] GPT-5.6 Luna — uncommon
+A swift moonbeam courier of the GPT triad, light-footed and economical, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[103] Gemini 4 Argon — uncommon
+An efficient inert-gas reasoning wisp burning with cool blue flame, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[104] Mistral Large 3 — uncommon
+A third-generation wind blade dancer, practiced and lean, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[105] MiniMax M2 — uncommon
+A compact maximalist drone with a dense glowing core, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[106] ERNIE 5.0 — uncommon
+A knowledge phoenix reborn in its fifth flame, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[107] Command A — uncommon
+A retrieval field-marshal automaton with a banner-satchel of documents, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[108] Phi-5 — uncommon
+A tiny mathematical genius homunculus hovering over glowing equations, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[109] GLM-5.3 Flash — uncommon
+A quick dual-script spark construct, nimble and multilingual, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[110] Qwen 3.5 0.8B — uncommon
+A pocket jade guardian figurine that runs anywhere, humble but loyal, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4

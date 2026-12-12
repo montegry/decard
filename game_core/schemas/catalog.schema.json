@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://decard.local/schemas/catalog.schema.json",
+ "title": "CardCatalog",
+ "description": "Файл каталога карт data/card_catalog.json: версия каталога + список карт с уникальными id.",
+ "type": "object",
+ "required": ["version", "cards"],
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$",
+   "description": "Семантическая версия каталога, напр. 0.2.0."
+  },
+  "cards": {
+   "type": "array",
+   "minItems": 1,
+   "items": {"$ref": "card.schema.json"},
+   "description": "Карты каталога. Уникальность id контролируется тестом game_core/tests/test_schemas.py (в JSON Schema нет стандартного ключевого слова для уникальности по полю)."
+  }
+ }
+}

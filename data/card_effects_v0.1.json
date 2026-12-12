@@ -1,0 +1,85 @@
+{
+ "dsl_version": "0.1.0",
+ "catalog_version": "0.2.0",
+ "comment": "T1.4: 10 самых сложных карт каталога v0.2.0, записанные в DSL (событие -> условие -> действия). Покрывает все 5 видов заклинаний, триггер battlecry_draw и все мультиключевые комбинации. Ключевые слова taunt/charge — модификаторы боя, в DSL не переносятся. Маппинг: burn -> damage(chosen_enemy_character), buff -> buff(chosen_friendly_minion), buff_all -> buff(all_friendly_minions), draw -> draw, removal -> destroy(chosen_enemy_minion), battlecry_draw -> on play: draw 1.",
+ "cards": [
+  {
+   "id": 2,
+   "name": "o1",
+   "replaces": "keyword battlecry_draw",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "draw", "n": 1}]}
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Llama 3.3 70B",
+   "replaces": "keyword battlecry_draw (charge остаётся ключевым словом)",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "draw", "n": 1}]}
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Fetch",
+   "replaces": "ничего: taunt+charge — модификаторы боя, эффектов нет",
+   "effects": []
+  },
+  {
+   "id": 52,
+   "name": "Tester",
+   "replaces": "keyword battlecry_draw (taunt остаётся ключевым словом)",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "draw", "n": 1}]}
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Prompt Engineering",
+   "replaces": "spell buff +2/+2",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "buff", "target": "chosen_friendly_minion", "atk": 2, "hp": 2}]}
+   ]
+  },
+  {
+   "id": 62,
+   "name": "RAG",
+   "replaces": "spell draw 2",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "draw", "n": 2}]}
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Evals",
+   "replaces": "spell removal",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "destroy", "target": "chosen_enemy_minion"}]}
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Agent Orchestration",
+   "replaces": "spell buff_all +1/+1",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "buff", "target": "all_friendly_minions", "atk": 1, "hp": 1}]}
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Code Refactoring",
+   "replaces": "keyword battlecry_draw (charge остаётся ключевым словом)",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "draw", "n": 1}]}
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Math Reasoning",
+   "replaces": "spell burn 5",
+   "effects": [
+    {"on": "on_play", "do": [{"action": "damage", "target": "chosen_enemy_character", "amount": 5}]}
+   ]
+  }
+ ]
+}

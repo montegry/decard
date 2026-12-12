@@ -1,0 +1,44 @@
+# Локальные журналы и состояние
+/PROGRESS.md
+/logs/
+/tmp/
+/.coverage
+/.pytest_cache/
+
+# Python и виртуальные окружения
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.venv/
+/venv/
+
+# Сборки и релизные артефакты
+/build/
+/dist/
+/dist_app/
+
+# Локальные данные игроков и матчей
+/db/*.db
+/db/*.db-*
+/db/*.sqlite
+/db/*.sqlite3
+/db/client_agent.port
+/data/audit/
+/data/matches/
+
+# Временные исходники и служебные материалы
+/art/incoming/
+/docs/pdf-qa/
+/card_catalog.json
+
+# Секреты и настройки машины
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Системные файлы
+.DS_Store
+Thumbs.db

@@ -1,0 +1,54 @@
+# Decard — арт-промпты: FX / СПРАЙТЫ ЭФФЕКТОВ (для анимации, Tier 2)
+# Формат выдачи: sprite sheet / flipbook — ряд кадров одной фазы эффекта,
+# на чёрном или прозрачном фоне (additive-смешивание в клиенте).
+# Рекомендация: 6–8 кадров, сетка 4x2, квадратный кадр 1:1, без текста.
+# В клиент эти листы подключаются поверх стола (см. art/ANIMATION.md).
+
+[FX-001] Заклинание burn (огненный удар)
+sprite sheet, 8 frames, 4x2 grid: a fireball of violet-amber flame forming,
+streaking forward and bursting into embers, dark background, game VFX
+style, consistent art direction, no text, square frames
+
+[FX-002] Заклинание buff (усиление)
+sprite sheet, 8 frames, 4x2 grid: golden runes spiraling upward around an
+empty center, growing brighter with each frame, gentle golden glow, dark
+background, game VFX style, no text, square frames
+
+[FX-003] Заклинание buff_all (массовое усиление)
+sprite sheet, 8 frames, 4x2 grid: a golden shockwave ring expanding outward
+with floating runes, dark background, game VFX style, no text, square frames
+
+[FX-004] Заклинание draw (добор карт)
+sprite sheet, 8 frames, 4x2 grid: glowing turquoise cards materializing
+from a swirl of light particles and stacking neatly, dark background, game
+VFX style, no text, square frames
+
+[FX-005] Заклинание removal (устранение)
+sprite sheet, 8 frames, 4x2 grid: a violet void rift opening and pulling
+spectral fragments inward until it snaps shut, dark background, game VFX
+style, no text, square frames
+
+[FX-006] Призыв существа (summon)
+sprite sheet, 8 frames, 4x2 grid: a blue-white summoning circle igniting
+rune by rune with a rising pillar of light in the center, dark background,
+game VFX style, no text, square frames
+
+[FX-007] Смерть существа (dissolve)
+sprite sheet, 8 frames, 4x2 grid: a spectral silhouette crumbling into
+grey-blue ash carried upward by wind, dark background, game VFX style,
+no text, square frames
+
+[FX-008] Удар по герою (impact)
+sprite sheet, 6 frames, 3x2 grid: a red-amber impact flash with shockwave
+rings and screen-shake debris sparks, dark background, game VFX style,
+no text, square frames
+
+[FX-009] Атака существа (lunge trail)
+sprite sheet, 6 frames, 3x2 grid: a swift amber claw-slash trail arcing
+left to right, motion blur, dark background, game VFX style, no text,
+square frames
+
+[FX-010] Летал / победный взрыв
+sprite sheet, 8 frames, 4x2 grid: a golden supernova bloom with laurel
+fragments and confetti-like light shards, dark background, game VFX style,
+no text, square frames

@@ -1,0 +1,10 @@
+{
+  "agent": {
+    "default_model": "gpt-4o",
+    "fallback_models": ["o3", "claude-sonnet-4-20250514", "llama-3.3-70b"]
+  },
+  "providers": {
+    "openai": {"models": ["gpt-4o", "o3", "gpt-4.1-mini"]},
+    "local": {"models": ["qwen2.5-72b-instruct"]}
+  }
+}

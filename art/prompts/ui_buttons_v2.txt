@@ -1,0 +1,39 @@
+# Дополнительные UI-кнопки Decard (v2, 2026-12-11)
+# Правила: те же, что у UI-023..028 — ornate golden frame, dark center,
+# БЕЗ текста и букв, фон вокруг кнопки ЧИСТО ЧЁРНЫЙ (обрезается скриптом).
+# Общий суффикс для всех промптов ниже:
+#   ", game UI button asset, ornate golden frame matching a trading card
+#    game style, dark smoky center panel left empty for label text,
+#    symmetrical, pure black background, no text, no letters, no words,
+#    high detail digital painting, wide horizontal shape 7:3"
+
+UI-029 Основная кнопка — состояние hover (светится сильнее):
+glowing golden ornate button frame, same design as a primary TCG menu
+button, energized golden light along the edges, brighter highlights,
+subtle inner glow in the dark center
+
+UI-030 Основная кнопка — нажатая (приглушённая, утопленная):
+pressed golden ornate button frame, same design as a primary TCG menu
+button, dimmed gold, slightly darker center, subtle inward shadow as if
+the button is pushed down
+
+UI-031 Кнопка неактивная (disabled):
+desaturated ornate button frame, tarnished silver-grey metal instead of
+gold, dull dark center, faded, no glow
+
+UI-032 Кнопка-иконка круглая — «настройки» (шестерёнка в центре):
+round ornate golden icon button, dark center with a subtle embossed gear
+symbol, matching TCG UI style, pure black background, no text, square
+canvas 1:1
+
+UI-033 Таб лобби — активный (подсвечен золотом):
+ornate golden tab element, top edge decorated, glowing gold accents,
+dark center, active selected look
+
+UI-034 Таб лобби — неактивный (тёмный):
+ornate darkened tab element, muted bronze edges, unselected look, dim
+dark center
+
+UI-035 Кнопка широкая для экрана результата («Сыграть ещё»):
+extra wide ornate golden button frame, heroic bright gold, celebratory
+subtle sparkles at the corners, dark empty center

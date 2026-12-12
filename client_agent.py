@@ -1,0 +1,282 @@
+# -*- coding: utf-8 -*-
+"""Decard — клиентский агент (альфа v1.0).
+
+Лёгкий локальный процесс на машине игрока:
+  * отдаёт статику веб-клиента (client/, data/, art-ассеты);
+  * /api/collection — коллекция инструментов этого компьютера (W3.5);
+  * /api/deck       — боевая колода 30 карт, собранная из коллекции
+                      (реальные карты общего стека, мана-кривая, ≤2 копий);
+  * /api/stats      — статистика игрока (если есть локальная БД).
+
+Игрового WS здесь НЕТ: клиент подключается к удалённому авторитетному
+серверу (адрес задаётся в лобби или --server) и шлёт ему свою колоду;
+сервер перепроверяет её (server/deckcheck.py).
+
+Запуск: python client_agent.py [--port 7100] [--server host:8765]
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import sqlite3
+import sys
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent
+# Режим exe (PyInstaller): ресурсы — из _MEIPASS (только чтение),
+# записываемые данные (БД коллекции) — в %LOCALAPPDATA%\Decard.
+if getattr(sys, "frozen", False):
+    import os as _os
+    ROOT = Path(sys._MEIPASS)  # type: ignore[attr-defined]
+    local_app_data = Path(_os.environ.get(
+        "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+    DATA_DIR = local_app_data / "Decard"
+    legacy_db = (local_app_data / "AgentCards" / "db" / "agentcards.db")
+    current_db = DATA_DIR / "db" / "agentcards.db"
+    # Сохраняем коллекцию игроков прежних версий; старый каталог не удаляем.
+    if not current_db.exists() and legacy_db.exists():
+        current_db.parent.mkdir(parents=True, exist_ok=True)
+        src = sqlite3.connect(f"file:{legacy_db.as_posix()}?mode=ro", uri=True)
+        dst = sqlite3.connect(current_db)
+        try:
+            src.backup(dst)
+            dst.commit()
+        finally:
+            dst.close()
+            src.close()
+else:
+    DATA_DIR = ROOT
+sys.path.insert(0, str(ROOT))
+
+from game_core.cards import Catalog  # noqa: E402
+from scanner.deck_builder import (build_deck, catalog_with_generics,  # noqa: E402
+                                  collection_pool, deck_power)
+from scanner.hosts import HOST_NAMES, detect_hosts, scan_host  # noqa: E402
+from scanner.sync import CollectionStore, default_roots, sync_once, watch  # noqa: E402
+
+DB_PATH = DATA_DIR / "db" / "agentcards.db"
+
+
+class State:
+    """Разделяемое состояние агента (потокобезопасно через store._lock)."""
+    store: CollectionStore | None = None
+    catalog: Catalog | None = None      # каталог + generic 9000+
+    server_addr: str = ""               # host:port игрового сервера
+
+
+def _found_cards(collection: list[dict]) -> list[dict]:
+    """Найденные карты по классам для предпросмотра колоды в лобби."""
+    grouped: dict[int, list[str]] = {}
+    for entry in collection:
+        grouped.setdefault(entry["card_id"], []).append(entry["display_name"])
+    found = []
+    for cid, tools in sorted(grouped.items()):
+        card = State.catalog[cid] if cid in State.catalog.ids else None
+        found.append({"card_id": cid,
+                      "name": card.name if card else f"Карта {cid}",
+                      "type": card.type if card else "neutral",
+                      "copies": min(2, len(tools)), "tools": tools})
+    return found
+
+
+def _deck_payload(host: str | None = None) -> dict:
+    """Колода из коллекции. host=None — вся машина (кэш store);
+    иначе host — идентификатор из scanner.hosts.HOST_NAMES."""
+    if host:
+        collection = scan_host(host)
+    else:
+        collection = State.store.load()
+    pool = collection_pool(collection)
+    import random
+    deck, mask = build_deck(pool, State.catalog, rng=random.Random())
+    own = sum(1 for f in mask if not f)
+    return {"deck": deck, "power": deck_power(deck, State.catalog),
+            "own_cards": own, "collection_size": len(collection),
+            "found_cards": _found_cards(collection), "host": host or "all"}
+
+
+def _hosts_payload() -> list[dict]:
+    """Установленные агент-хосты с размером коллекции (для выбора колоды)."""
+    out = []
+    for hid, roots in detect_hosts().items():
+        if roots is None:
+            continue
+        collection = scan_host(hid)
+        out.append({"id": hid, "name": HOST_NAMES.get(hid, hid),
+                    "tools": len(collection),
+                    "cards": len({c["card_id"] for c in collection})})
+    return out
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *a):  # тишина в консоли игрока
+        pass
+
+    def _json(self, obj, code=200):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def end_headers(self):
+        # без кэша: клиент всегда получает свежие client.js/ассеты
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def do_POST(self):  # noqa: N802
+        path = self.path.split("?")[0]
+        if path == "/api/rescan":
+            try:
+                mapped = sync_once(default_roots(), State.store)
+                self._json({"tools": len(mapped),
+                            "aliases": sum(1 for m in mapped
+                                           if m["via"] == "alias")})
+            except Exception as e:
+                self._json({"error": str(e)}, 500)
+            return
+        self._json({"error": "unknown endpoint"}, 404)
+
+    def do_GET(self):  # noqa: N802
+        path = self.path.split("?")[0]
+        if path == "/":
+            q = f"?server={quote(State.server_addr)}" if State.server_addr else ""
+            self.send_response(302)
+            self.send_header("Location", f"/client/{q}")
+            self.end_headers()
+            return
+        if path == "/api/deck":
+            from urllib.parse import parse_qs, urlparse
+            host = parse_qs(urlparse(self.path).query).get("host", [None])[0]
+            try:
+                self._json(_deck_payload(host or None))
+            except Exception as e:
+                self._json({"error": str(e)}, 500)
+            return
+        if path == "/api/hosts":
+            try:
+                self._json(_hosts_payload())
+            except Exception as e:
+                self._json({"error": str(e)}, 500)
+            return
+        if path == "/api/collection":
+            self._json(self._collection())
+            return
+        if path == "/api/stats":
+            self._json(self._stats())
+            return
+        super().do_GET()
+
+    def _collection(self) -> list:
+        """[{card_id, name, copies, tools}] — формат dev_server (клиент)."""
+        grouped: dict[int, list[str]] = {}
+        for e in State.store.load():
+            grouped.setdefault(e["card_id"], []).append(e["display_name"])
+        out = []
+        for cid, tools in sorted(grouped.items(), key=lambda kv: -len(kv[1])):
+            c = State.catalog[cid] if cid in State.catalog.ids else None
+            out.append({"card_id": cid,
+                        "name": c.name if c else f"Карта {cid}",
+                        "copies": min(2, len(tools)), "tools": tools})
+        return out
+
+    def _stats(self) -> dict:
+        """/api/stats?player=id → {player, rating, games, wins}."""
+        from urllib.parse import parse_qs, urlparse
+        pid = parse_qs(urlparse(self.path).query).get("player", ["player"])[0]
+        row = None
+        if DB_PATH.exists():
+            try:
+                conn = sqlite3.connect(str(DB_PATH))
+                row = conn.execute(
+                    "SELECT rating, games, wins FROM players"
+                    " WHERE player_id = ?", (pid,)).fetchone()
+                conn.close()
+            except sqlite3.Error:
+                row = None
+        if row:
+            return {"player": pid, "rating": round(row[0], 1),
+                    "games": row[1], "wins": row[2]}
+        return {"player": pid, "rating": 1000.0, "games": 0, "wins": 0}
+
+
+def _pick_port(base: int) -> int:
+    """Первый свободный порт от base (превью dev-сервера может держать
+    7100 — не конфликтуем)."""
+    import socket
+    for p in range(base, base + 10):
+        s = socket.socket()
+        s.settimeout(0.3)
+        try:
+            if s.connect_ex(("127.0.0.1", p)) != 0:
+                return p
+        finally:
+            s.close()
+    raise SystemExit(f"нет свободного порта в диапазоне {base}..{base + 9}")
+
+
+def start_server(host: str = "127.0.0.1", port: int = 7100,
+                 server_addr: str = "", scan: bool = True
+                 ) -> tuple[ThreadingHTTPServer, int]:
+    """Поднять локальный агент (статика + API). Возвращает (httpd, порт).
+    Вызывающая сторона решает, как крутить: serve_forever() или поток
+    (desktop_app.py — окно pywebview поверх этого сервера)."""
+    State.server_addr = server_addr
+    base_catalog = Catalog.load(ROOT / "data" / "card_catalog.json")
+    State.catalog = catalog_with_generics(base_catalog)
+    (DATA_DIR / "db").mkdir(parents=True, exist_ok=True)
+    State.store = CollectionStore(DB_PATH)
+
+    if scan:
+        try:
+            mapped = sync_once(default_roots(), State.store)
+            print(f"env-scan: {len(mapped)} инструментов "
+                  f"({sum(1 for m in mapped if m['via'] == 'alias')} по алиасам)")
+        except Exception as e:  # сканирование не должно ронять клиент
+            print(f"env-scan не удался, берём кэш: {e}")
+    watch(default_roots(), State.store,
+          on_update=lambda mm: print(f"коллекция обновлена: {len(mm)}"))
+
+    port = _pick_port(port)
+    # лаунчер читает фактический порт из файла (мог быть автоподбор)
+    try:
+        (DATA_DIR / "db" / "client_agent.port").write_text(
+            str(port), encoding="ascii")
+    except OSError:
+        pass
+    handler = functools.partial(Handler, directory=str(ROOT))
+    httpd = ThreadingHTTPServer((host, port), handler)
+    print(f"Decard клиент: http://{host}:{port}/ "
+          f"(игровой сервер: {server_addr or 'укажите в лобби'})")
+    return httpd, port
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Decard — клиентский агент")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=7100)
+    ap.add_argument("--server", default="",
+                    help="адрес игрового сервера host:port "
+                         "(пусто — выбирается в лобби)")
+    ap.add_argument("--no-scan", action="store_true",
+                    help="не сканировать окружение при старте (только кэш)")
+    args = ap.parse_args()
+
+    httpd, _ = start_server(args.host, args.port, args.server,
+                            scan=not args.no_scan)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if State.store:
+            State.store.close()
+
+
+if __name__ == "__main__":
+    main()

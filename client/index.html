@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Decard — клиент</title>
+<link rel="stylesheet" href="style.css?v=30">
+</head>
+<body>
+
+<section id="auth">
+  <img id="authLogo" alt="Decard">
+  <form id="authForm" class="auth-panel">
+    <div class="auth-tabs" role="tablist">
+      <button id="authLoginTab" type="button" class="auth-tab active">Вход</button>
+      <button id="authRegisterTab" type="button" class="auth-tab">Регистрация</button>
+    </div>
+    <h1 id="authTitle">С возвращением</h1>
+    <label>Логин
+      <input id="authLogin" name="username" autocomplete="username"
+             minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+"
+             placeholder="player" required autofocus>
+    </label>
+    <label>Пароль
+      <input id="authPassword" name="password" type="password"
+             autocomplete="current-password" minlength="6" maxlength="128"
+             placeholder="••••••••" required>
+    </label>
+    <button id="authSubmit" class="btn-primary" type="submit">Войти</button>
+    <div id="authMsg" role="status"></div>
+    <div class="auth-note">Логин: 3–24 латинских символа, цифры, _ . -<br>
+      Пароль: от 6 символов</div>
+  </form>
+</section>
+
+<section id="lobby" hidden>
+  <img id="lobbyLogo" alt="Decard">
+  <div class="lobby-panel">
+    <div class="account-row">
+      <span>Игрок: <b id="lobbyUser"></b></span>
+      <button id="btnLogout" class="btn-ghost small" title="Выйти из аккаунта">↪</button>
+    </div>
+    <label class="server-label">Сервер
+      <select id="serverSelect">
+        <option value="">Локальный (этот компьютер)</option>
+        <option value="186.246.61.123:8765">Альфа-сервер</option>
+        <option value="custom">Свой сервер…</option>
+      </select>
+    </label>
+    <input id="serverAddr" class="server-custom" placeholder="host:port"
+           title="host:port игрового сервера" hidden>
+    <div class="deck-heading">
+      <span>Колода агента</span>
+      <button id="btnRescan" class="btn-ghost small"
+              title="Пересканировать инструменты этого компьютера">⟳</button>
+    </div>
+    <div id="deckChoices" aria-label="Выбор колоды"></div>
+    <div id="deckHint">Один клик — выбрать · двойной клик — изменить колоду</div>
+    <button id="btnBot" class="btn-primary">Играть против бота</button>
+    <button id="btnQueue">В очередь (PvP)</button>
+    <button id="btnGallery">Галерея карт</button>
+    <button id="btnResume" hidden>Продолжить партию</button>
+    <div id="lobbyMsg"></div>
+    <div id="lobbyStats" class="room-stats">—</div>
+  </div>
+  <button id="btnRules" class="btn-ghost" title="Правила игры">?</button>
+  <div id="conn" class="badge">offline</div>
+</section>
+
+<section id="deckEditor" hidden aria-label="Редактор колоды">
+  <div class="gal-head">
+    <h2 id="deckEditorTitle">Колода</h2>
+    <span id="deckEditorCount" class="deck-editor-count">30/30</span>
+    <input id="deckEditSearch" type="search" placeholder="Поиск по картам…"
+           aria-label="Поиск по картам колоды">
+    <button id="btnDeckEditorClose" class="btn-ghost">Готово</button>
+  </div>
+  <div class="deck-editor-note">Убранная карта заменяется другой доступной,
+    чтобы в колоде оставалось 30 карт. Убранные карты можно вернуть.</div>
+  <div id="deckEditorBody" class="gal-body"></div>
+</section>
+
+<div id="rules" hidden>
+  <div class="rules-card tutorial">
+    <button id="btnRulesClose" class="btn-ghost small tut-close"
+            title="Закрыть">✕</button>
+    <h2 id="tutTitle">Как играть</h2>
+    <div id="tutArt" class="tut-art"></div>
+    <div id="tutText" class="tut-text"></div>
+    <div id="tutDots" class="tut-dots"></div>
+    <div class="tut-nav">
+      <button id="tutPrev">← Назад</button>
+      <button id="tutNext" class="btn-primary">Далее →</button>
+    </div>
+  </div>
+</div>
+
+<section id="table" hidden>
+  <div id="oppBar" class="bar">
+    <img id="oppAvatar" class="avatar" alt="оппонент">
+    <div class="bar-info">
+      <div class="bar-top">
+        <span id="oppName" class="pname"></span>
+        <span class="stat-chip hp-chip"><img class="ico" data-ico="heart" alt="HP"><b class="hp" id="oppHp"></b></span>
+      </div>
+      <div class="mana-row" id="oppMana"></div>
+    </div>
+    <div class="bar-side">
+      <div id="oppHand" class="opp-hand"></div>
+      <div class="deck-wrap"><img class="deck-img" data-ico="deckback" alt="колода"><span id="oppDeck" class="deck-count"></span></div>
+    </div>
+  </div>
+  <div id="oppBoard" class="board"></div>
+
+  <div id="midBar">
+    <span id="turnInfo"></span>
+    <button id="btnEndPlay">Атаковать</button>
+    <button id="btnEndTurn" class="btn-primary">Конец хода</button>
+    <button id="btnRules2" class="btn-ghost small" title="Правила игры">?</button>
+  </div>
+
+  <div id="myBoard" class="board"></div>
+  <div id="myBar" class="bar">
+    <img id="myAvatar" class="avatar" alt="вы">
+    <div class="bar-info">
+      <div class="bar-top">
+        <span id="myName" class="pname"></span>
+        <span class="stat-chip hp-chip"><img class="ico" data-ico="heart" alt="HP"><b class="hp" id="myHp"></b></span>
+      </div>
+      <div class="mana-row" id="myMana"></div>
+    </div>
+    <div class="bar-side">
+      <div class="deck-wrap"><img class="deck-img" data-ico="deckback" alt="колода"><span id="myDeck" class="deck-count"></span></div>
+    </div>
+  </div>
+  <div id="myHand" class="hand"></div>
+  <div id="hint"></div>
+</section>
+
+<section id="gallery" hidden>
+  <div class="gal-head">
+    <h2>Галерея карт</h2>
+    <input id="galSearch" type="search" placeholder="Поиск по имени карты…"
+           autocomplete="off">
+    <button id="btnGalleryClose" class="btn-ghost" title="Закрыть">✕</button>
+  </div>
+  <div id="galBody"></div>
+</section>
+
+<div id="cardDetail" hidden></div>
+
+<div id="overlay" hidden>
+  <img id="overlayBanner" alt="" draggable="false">
+  <div id="overlayMsg"></div>
+  <button id="btnLobby" class="btn-primary">В лобби</button>
+</div>
+
+<script src="assets/manifest.js?v=30"></script>
+<script src="anim.js?v=30"></script>
+<script src="client.js?v=30"></script>
+</body>
+</html>

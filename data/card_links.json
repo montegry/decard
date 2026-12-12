@@ -1,0 +1,1002 @@
+{
+ "1": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "2": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "3": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "4": {
+  "url": "https://www.anthropic.com/claude",
+  "label": "Открыть у вендора ↗"
+ },
+ "5": {
+  "url": "https://www.anthropic.com/claude",
+  "label": "Открыть у вендора ↗"
+ },
+ "6": {
+  "url": "https://ai.google.dev/",
+  "label": "Открыть у вендора ↗"
+ },
+ "7": {
+  "url": "https://huggingface.co/meta-llama",
+  "label": "Открыть у вендора ↗"
+ },
+ "8": {
+  "url": "https://huggingface.co/meta-llama",
+  "label": "Открыть у вендора ↗"
+ },
+ "9": {
+  "url": "https://www.deepseek.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "10": {
+  "url": "https://www.deepseek.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "11": {
+  "url": "https://mistral.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "12": {
+  "url": "https://x.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "13": {
+  "url": "https://huggingface.co/Qwen",
+  "label": "Открыть у вендора ↗"
+ },
+ "14": {
+  "url": "https://platform.moonshot.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "15": {
+  "url": "https://cohere.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "16": {
+  "url": "https://huggingface.co/zai-org",
+  "label": "Открыть у вендора ↗"
+ },
+ "17": {
+  "url": "https://huggingface.co/microsoft",
+  "label": "Открыть у вендора ↗"
+ },
+ "18": {
+  "url": "https://huggingface.co/baidu",
+  "label": "Открыть у вендора ↗"
+ },
+ "19": {
+  "url": "https://huggingface.co/MiniMaxAI",
+  "label": "Открыть у вендора ↗"
+ },
+ "20": {
+  "url": "https://www.ai21.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "21": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "22": {
+  "url": "https://brave.com/search/",
+  "label": "Сайт инструмента ↗"
+ },
+ "23": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "24": {
+  "url": "https://github.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "25": {
+  "url": "https://www.postgresql.org/",
+  "label": "Сайт инструмента ↗"
+ },
+ "26": {
+  "url": "https://www.sqlite.org/",
+  "label": "Сайт инструмента ↗"
+ },
+ "27": {
+  "url": "https://slack.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "28": {
+  "url": "https://pptr.dev/",
+  "label": "Сайт инструмента ↗"
+ },
+ "29": {
+  "url": "https://playwright.dev/",
+  "label": "Сайт инструмента ↗"
+ },
+ "30": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "31": {
+  "url": "https://www.pinecone.io/",
+  "label": "Сайт инструмента ↗"
+ },
+ "32": {
+  "url": "https://www.docker.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "33": {
+  "url": "https://aws.amazon.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "34": {
+  "url": "https://drive.google.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "35": {
+  "url": "https://www.notion.so/",
+  "label": "Сайт инструмента ↗"
+ },
+ "36": {
+  "url": "https://linear.app/",
+  "label": "Сайт инструмента ↗"
+ },
+ "37": {
+  "url": "https://www.atlassian.com/software/jira",
+  "label": "Сайт инструмента ↗"
+ },
+ "38": {
+  "url": "https://mail.google.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "39": {
+  "url": "https://calendar.google.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "40": {
+  "url": "https://redis.io/",
+  "label": "Сайт инструмента ↗"
+ },
+ "41": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "42": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "43": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "44": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "45": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "46": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "47": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "48": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "49": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "50": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "51": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "52": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "53": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "54": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "55": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "56": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "57": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "58": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "59": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "60": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "61": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "62": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "63": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "64": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "65": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "66": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "67": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "68": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "69": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "70": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "71": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "72": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "73": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "74": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "75": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "76": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "77": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "78": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "79": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "80": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "81": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "82": {
+  "url": "https://www.anthropic.com/claude",
+  "label": "Открыть у вендора ↗"
+ },
+ "83": {
+  "url": "https://ai.google.dev/",
+  "label": "Открыть у вендора ↗"
+ },
+ "84": {
+  "url": "https://platform.moonshot.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "85": {
+  "url": "https://www.deepseek.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "86": {
+  "url": "https://x.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "87": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "88": {
+  "url": "https://www.anthropic.com/claude",
+  "label": "Открыть у вендора ↗"
+ },
+ "89": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "90": {
+  "url": "https://www.deepseek.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "91": {
+  "url": "https://huggingface.co/zai-org",
+  "label": "Открыть у вендора ↗"
+ },
+ "92": {
+  "url": "https://huggingface.co/Qwen",
+  "label": "Открыть у вендора ↗"
+ },
+ "93": {
+  "url": "https://mistral.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "94": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "95": {
+  "url": "https://www.anthropic.com/claude",
+  "label": "Открыть у вендора ↗"
+ },
+ "96": {
+  "url": "https://ai.google.dev/",
+  "label": "Открыть у вендора ↗"
+ },
+ "97": {
+  "url": "https://x.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "98": {
+  "url": "https://www.deepseek.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "99": {
+  "url": "https://platform.moonshot.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "100": {
+  "url": "https://huggingface.co/meta-llama",
+  "label": "Открыть у вендора ↗"
+ },
+ "101": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "102": {
+  "url": "https://platform.openai.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "103": {
+  "url": "https://ai.google.dev/",
+  "label": "Открыть у вендора ↗"
+ },
+ "104": {
+  "url": "https://mistral.ai/",
+  "label": "Открыть у вендора ↗"
+ },
+ "105": {
+  "url": "https://huggingface.co/MiniMaxAI",
+  "label": "Открыть у вендора ↗"
+ },
+ "106": {
+  "url": "https://huggingface.co/baidu",
+  "label": "Открыть у вендора ↗"
+ },
+ "107": {
+  "url": "https://cohere.com/",
+  "label": "Открыть у вендора ↗"
+ },
+ "108": {
+  "url": "https://huggingface.co/microsoft",
+  "label": "Открыть у вендора ↗"
+ },
+ "109": {
+  "url": "https://huggingface.co/zai-org",
+  "label": "Открыть у вендора ↗"
+ },
+ "110": {
+  "url": "https://huggingface.co/Qwen",
+  "label": "Открыть у вендора ↗"
+ },
+ "1000": {
+  "url": "https://kubernetes.io/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1001": {
+  "url": "https://www.terraform.io/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1002": {
+  "url": "https://www.snowflake.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1003": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1004": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1005": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1006": {
+  "url": "https://www.datadoghq.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1007": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1008": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1009": {
+  "url": "https://www.salesforce.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1010": {
+  "url": "https://www.elastic.co/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1011": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1012": {
+  "url": "https://www.mongodb.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1013": {
+  "url": "https://www.mysql.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1014": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1015": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1016": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1017": {
+  "url": "https://vercel.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1018": {
+  "url": "https://supabase.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1019": {
+  "url": "https://stripe.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1020": {
+  "url": "https://www.hubspot.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1021": {
+  "url": "https://www.zendesk.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1022": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1023": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1024": {
+  "url": "https://grafana.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1025": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1026": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1027": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1028": {
+  "url": "https://www.atlassian.com/software/confluence",
+  "label": "Сайт инструмента ↗"
+ },
+ "1029": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1030": {
+  "url": "https://www.shopify.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1031": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1032": {
+  "url": "https://sentry.io/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1033": {
+  "url": "https://about.gitlab.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1034": {
+  "url": "https://bitbucket.org/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1035": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1036": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1037": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1038": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1039": {
+  "url": "https://www.cloudflare.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1040": {
+  "url": "https://firebase.google.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1041": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1042": {
+  "url": "https://huggingface.co/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1043": {
+  "url": "https://replicate.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1044": {
+  "url": "https://www.twilio.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1045": {
+  "url": "https://sendgrid.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1046": {
+  "url": "https://discord.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1047": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1048": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1049": {
+  "url": "https://trello.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1050": {
+  "url": "https://asana.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1051": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1052": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1053": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1054": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1055": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1056": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1057": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1058": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1059": {
+  "url": "https://clickup.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1060": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1061": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1062": {
+  "url": "https://telegram.org/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1063": {
+  "url": "https://zoom.us/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1064": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1065": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1066": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1067": {
+  "url": "https://wordpress.org/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1068": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1069": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1070": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1071": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1072": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1073": {
+  "url": "https://www.paypal.com/",
+  "label": "Сайт инструмента ↗"
+ },
+ "1074": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1075": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1076": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1077": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1078": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "1079": {
+  "url": "https://github.com/modelcontextprotocol/servers",
+  "label": "MCP-серверы (каталог) ↗"
+ },
+ "3000": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3001": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3002": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3003": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3004": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3005": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3006": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3007": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3008": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3009": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3010": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3011": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3012": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3013": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3014": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3015": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3016": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3017": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3018": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "3019": {
+  "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+  "label": "Про субагентов ↗"
+ },
+ "4000": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4001": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4002": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4003": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4004": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4005": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4006": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4007": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4008": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4009": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4010": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4011": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4012": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4013": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4014": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4015": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4016": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4017": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4018": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4019": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4020": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4021": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4022": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4023": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4024": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4025": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4026": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4027": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4028": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4029": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4030": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4031": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4032": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4033": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4034": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4035": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4036": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4037": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4038": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ },
+ "4039": {
+  "url": "https://www.anthropic.com/news/skills",
+  "label": "Про навыки агента ↗"
+ }
+}

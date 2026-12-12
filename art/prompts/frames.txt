@@ -1,0 +1,79 @@
+# Decard — арт-промпты: РАМКИ КАРТ ПО КЛАССАМ (концепция v2, 2026-12-06)
+# Рамка — отдельный слой поверх чистого арта. Центр рамки ПОЛНОСТЬЮ ПРОЗРАЧНЫЙ
+# (окно под арт), экспорт PNG с альфа-каналом, вертикаль 3:4.
+# Клиент рисует текст сам; рамка несёт только пустые плашки-гнёзда.
+#
+# Обязательные элементы каждой рамки (единая раскладка для всех классов):
+#   - верхний левый угол: круглое гнездо-сокет под кристалл цены (мана)
+#   - верхняя кромка по центру: маленький медальон под значок класса
+#   - нижняя треть: широкая горизонтальная плашка под описание карты
+#   - нижняя кромка по центру: вытянутая лента-баннер под имя карты
+#   - нижний левый угол: значок-плашка под атаку (мотив клинка)
+#   - нижний правый угол: значок-плашка под здоровье (мотив щита)
+# Все плашки пустые, без цифр и букв.
+#
+# КООРДИНАТНЫЙ КОНТРАКТ: data/frame_layout.json — единая карта зон
+# (доли от размера карты) для всех рамок. Клиент рисует текст строго по
+# этим зонам. После генерации каждая рамка сверяется с контрактом;
+# расхождения правятся в frame_layout.json (общие или per-frame overrides).
+#
+# РЕДКОСТЬ = ЦВЕТ РАМКИ. Каждый класс генерируется в 4 вариантах заменой
+# токена {RARITY} на один из блоков:
+#   common    → silver-blue steel with soft blue-white enamel inlays
+#   uncommon  → turquoise alloy with glowing teal crystal inlays
+#   rare      → violet amethyst metal with glowing purple gem inlays
+#   legendary → molten gold with radiant amber gem inlays
+#
+# Общий хвост стиля (входит дословно в каждый промпт рамки):
+# ornate trading card game frame overlay, hollow fully transparent center
+# window for artwork, empty sockets and plates with no text, no numbers,
+# no letters, front view, flat orthographic, vibrant digital painting,
+# vertical 3:4
+
+[FRAME-MODEL] Рамка класса MODEL (ИИ-модели) — {RARITY}
+sleek techno-organic card frame for AI model cards, flowing neural circuit
+filigree grown like chrome vines, thin glowing data-conduits along the
+edges, round mana gem socket at top-left, small hexagonal class medallion
+at top-center, wide description plate across the lower third, name banner
+ribbon at bottom-center, blade-shaped attack badge at bottom-left,
+shield-shaped health badge at bottom-right, made of {RARITY}, ornate
+trading card game frame overlay, hollow fully transparent center window
+for artwork, empty sockets and plates with no text, no numbers, no
+letters, front view, flat orthographic, vibrant digital painting,
+vertical 3:4
+
+[FRAME-MCP] Рамка класса MCP (серверы/инструменты) — {RARITY}
+industrial artifact card frame for tool and server cards, riveted metal
+plates, tiny gears and connector sockets at the corners, pipe-like borders
+with pressure gauges, round mana gem socket at top-left, small hexagonal
+class medallion at top-center, wide description plate across the lower
+third, name banner ribbon at bottom-center, blade-shaped attack badge at
+bottom-left, shield-shaped health badge at bottom-right, made of {RARITY},
+ornate trading card game frame overlay, hollow fully transparent center
+window for artwork, empty sockets and plates with no text, no numbers, no
+letters, front view, flat orthographic, vibrant digital painting,
+vertical 3:4
+
+[FRAME-SUBAGENT] Рамка класса SUBAGENT (субагенты) — {RARITY}
+dynamic adventurer card frame for agent character cards, leather straps
+and steel buckles over angular armor plates, swift forward-leaning
+diagonal accents, round mana gem socket at top-left, small hexagonal
+class medallion at top-center, wide description plate across the lower
+third, name banner ribbon at bottom-center, blade-shaped attack badge at
+bottom-left, shield-shaped health badge at bottom-right, made of {RARITY},
+ornate trading card game frame overlay, hollow fully transparent center
+window for artwork, empty sockets and plates with no text, no numbers, no
+letters, front view, flat orthographic, vibrant digital painting,
+vertical 3:4
+
+[FRAME-SKILL] Рамка класса SKILL (навыки/заклинания) — {RARITY}
+arcane spell card frame for skill cards, floating rune-stones and crystal
+shards orbiting the border, ethereal energy filigree swirling along the
+edges, round mana gem socket at top-left, small hexagonal class medallion
+at top-center, wide description plate across the lower third, name banner
+ribbon at bottom-center, blade-shaped attack badge at bottom-left,
+shield-shaped health badge at bottom-right, made of {RARITY}, ornate
+trading card game frame overlay, hollow fully transparent center window
+for artwork, empty sockets and plates with no text, no numbers, no
+letters, front view, flat orthographic, vibrant digital painting,
+vertical 3:4

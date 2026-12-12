@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Decard — редактор туториала</title>
+<link rel="stylesheet" href="../client/style.css">
+<style>
+  body { background: #0b0d18; color: #e8e4d8; font-family: system-ui, sans-serif;
+         margin: 0; }
+  .ed-wrap { display: flex; gap: 18px; padding: 16px; align-items: flex-start; }
+  .ed-side { width: 420px; flex: none; max-height: 96vh; overflow-y: auto;
+             background: #14172a; border: 1px solid #d8b45a44; border-radius: 12px;
+             padding: 14px; }
+  .ed-side h1 { font-size: 18px; color: #d8b45a; margin: 0 0 10px; }
+  .ed-side h2 { font-size: 14px; color: #d8b45a; margin: 16px 0 6px; }
+  .ed-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ed-steps button { width: auto; padding: 6px 10px; font-size: 13px;
+                     aspect-ratio: auto; background: #232842; border-radius: 8px; }
+  .ed-steps button.on { outline: 2px solid #d8b45a; }
+  .ed-side label { display: block; font-size: 12px; color: #9aa3c0;
+                   margin: 8px 0 2px; }
+  .ed-side input[type=text], .ed-side textarea, .ed-side select {
+    width: 100%; box-sizing: border-box; background: #0f1220; color: #e8e4d8;
+    border: 1px solid #d8b45a33; border-radius: 8px; padding: 7px 9px;
+    font-size: 13px; font-family: inherit; }
+  .ed-side textarea { min-height: 140px; resize: vertical; }
+  #tutText { resize: both; overflow: auto; min-width: 240px; min-height: 60px;
+    max-width: 100%; max-height: 800px; outline: 1px dashed #d8b45a88;
+    outline-offset: 4px; }
+  .ed-size-note { margin: 4px 0 8px; font-size: 11px; color: #9aa3c0; }
+  .ed-row { display: flex; gap: 10px; }
+  .ed-row > div { flex: 1; }
+  .ed-side input[type=number] { width: 100%; background: #0f1220; color: #e8e4d8;
+    border: 1px solid #d8b45a33; border-radius: 8px; padding: 6px 8px; }
+  .ed-check { display: flex; align-items: center; gap: 8px; margin-top: 10px;
+              font-size: 13px; }
+  .ed-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ed-actions button { width: 100%; aspect-ratio: auto; padding: 10px; }
+  .ed-note { font-size: 12px; color: #9aa3c0; line-height: 1.5; }
+  .ed-note code { color: #d8b45a; }
+  .ed-preview { flex: 1; min-width: 0; }
+  .ed-preview .rules-card { margin: 0 auto; }
+  #edPreviewArea { padding: 20px; background: #0007; border-radius: 12px;
+                   min-height: 90vh; }
+</style>
+</head>
+<body>
+<div class="ed-wrap">
+  <div class="ed-side">
+    <h1>Редактор туториала</h1>
+    <div class="ed-note">Тексты и раскладка сохраняются в
+      <code>client/content/tutorial.json</code>. Скачай файл и положи его туда
+      (с заменой), затем обнови клиент (Ctrl+F5).</div>
+    <h2>Шаг</h2>
+    <div class="ed-steps" id="edSteps"></div>
+    <label>Заголовок шага</label>
+    <input type="text" id="edTitle">
+    <label>Текст шага</label>
+    <textarea id="edText"></textarea>
+    <div class="ed-row">
+      <div><label>Иллюстрация</label>
+        <select id="edArt">
+          <option value="heroes">Герои VS</option>
+          <option value="mana">Кристаллы маны</option>
+          <option value="phases">Фазы хода</option>
+          <option value="card">Карта + пояснения</option>
+          <option value="keywords">Ключевые слова</option>
+          <option value="spells">Заклинание + эффекты</option>
+          <option value="logo">Логотип</option>
+          <option value="banner">Баннер победы</option>
+        </select></div>
+      <div><label>id карты (для «карта»/«заклинание»)</label>
+        <input type="number" id="edCardId" value="1"></div>
+    </div>
+    <h2>Раскладка в игре (все шаги)</h2>
+    <div class="ed-row">
+      <div><label>Ширина панели, px</label>
+        <input type="number" id="layWidth" min="400" max="900"></div>
+      <div><label>Высота иллюстрации, px</label>
+        <input type="number" id="layArtH" min="60" max="500"></div>
+    </div>
+    <div class="ed-row">
+      <div><label>Масштаб иллюстрации (0.5–2)</label>
+        <input type="number" id="layArtScale" step="0.05" min="0.5" max="2"></div>
+      <div><label>Отступ текста сверху, px</label>
+        <input type="number" id="layTextMt" min="-100" max="200"></div>
+    </div>
+    <div class="ed-row">
+      <div><label>Ширина текстового блока в игре, px</label>
+        <input type="number" id="edTextW" min="240" max="1200" step="10"></div>
+      <div><label>Высота текстового блока в игре, px</label>
+        <input type="number" id="edTextH" min="60" max="800" step="10"></div>
+    </div>
+    <div class="ed-size-note">Можно также тянуть текстовый блок на предпросмотре
+      за правый нижний угол. Размер сохраняется в tutorial.json.</div>
+    <div class="ed-row">
+      <div><label>Размер текста, px</label>
+        <input type="number" id="layFont" min="10" max="30"></div>
+      <div><label>Выравнивание текста</label>
+        <select id="layAlign">
+          <option value="left">Слева</option>
+          <option value="center">По центру</option>
+          <option value="right">Справа</option>
+          <option value="justify">По ширине</option>
+        </select></div>
+    </div>
+    <div class="ed-check"><input type="checkbox" id="layTextFirst">
+      <span>Текст НАД иллюстрацией</span></div>
+    <div class="ed-actions">
+      <button id="edDownload" class="btn-primary">Скачать tutorial.json</button>
+      <button id="edReload">Перечитать с диска</button>
+      <div class="ed-note">Превью справа — настоящая рамка и ассеты игры.
+        Изменения применяются мгновенно.</div>
+    </div>
+  </div>
+  <div class="ed-preview">
+    <div id="edPreviewArea">
+      <div class="rules-card tutorial">
+        <h2 id="tutTitle"></h2>
+        <div id="tutArt" class="tut-art"></div>
+        <div id="tutText" class="tut-text"></div>
+        <div id="tutDots" class="tut-dots"></div>
+        <div class="tut-nav">
+          <button>← Назад</button>
+          <button class="btn-primary">Далее →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../client/assets/manifest.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const A = window.ASSETS || { ui: {}, cards: {} };
+const uiImg = (k) => A.ui[k] ? "../client/" + A.ui[k] : null;
+const cardArt = (c) => (A.cards[String(c)] || A.cards._placeholder)
+  ? "../client/" + (A.cards[String(c)] || A.cards._placeholder) : null;
+const icoImg = (kind) => {
+  const keys = { sword: "UI-006", heart: "UI-007" };
+  return `<img src="${uiImg(keys[kind])}" alt="">`;
+};
+const TUT_ART = {
+  heroes: () => `<div class="tut-heroes">
+    <div class="tut-hero"><img src="${uiImg("UI-015")}">
+      <span class="tut-hp">${icoImg("heart")}25</span></div>
+    <div class="tut-vs">VS</div>
+    <div class="tut-hero"><img src="${uiImg("UI-016")}">
+      <span class="tut-hp">${icoImg("heart")}25</span></div></div>`,
+  mana: () => `<div class="tut-mana">
+    <img src="${uiImg("UI-004")}"><img src="${uiImg("UI-004")}">
+    <img src="${uiImg("UI-004")}"><img src="${uiImg("UI-005")}">
+    <img src="${uiImg("UI-005")}"><b>3/5</b></div>`,
+  phases: () => `<div class="tut-phases">
+    <span>1. Добор карты</span><i>→</i><span>2. Розыгрыш</span><i>→</i>
+    <span>3. Атака</span><i>→</i><span>4. «Конец хода»</span></div>`,
+  card: (s) => `<div class="tut-card-anatomy">
+    <img class="tut-card-img" src="${cardArt(s.card_id || 1)}">
+    <div class="tut-callouts">
+      <p>${icoImg("sword")}<b>Атака</b> — урон в бою</p>
+      <p>${icoImg("heart")}<b>Здоровье</b> — сколько урона выдержит</p>
+      <p><span class="tut-cost">8</span><b>Цена</b> — мана за розыгрыш</p>
+    </div></div>`,
+  keywords: () => `<div class="tut-keywords">
+    <p><img src="${uiImg("UI-008")}"><b>Провокация</b><br>враг обязан бить это существо</p>
+    <p><img src="${uiImg("UI-009")}"><b>Рывок</b><br>атакует сразу при выходе</p>
+    <p><img src="${uiImg("UI-010")}"><b>Добор</b><br>+1 карта при розыгрыше</p></div>`,
+  spells: (s) => `<div class="tut-spells">
+    <img class="tut-card-img" src="${cardArt(s.card_id || 62)}">
+    <div class="tut-callouts">
+      <p><b>Урон</b> — в цель</p><p><b>Усиление</b> — +атака/+здоровье</p>
+      <p><b>Добор</b> — карты в руку</p><p><b>Устранение</b> — убить существо</p>
+    </div></div>`,
+  logo: () => `<img class="tut-logo" src="${uiImg("UI-003")}">`,
+  banner: () => `<img class="tut-banner" src="${uiImg("UI-017")}">`,
+};
+
+let CFG = null, cur = 0;
+
+function applyLayout() {
+  const L = CFG.layout;
+  const card = document.querySelector(".rules-card.tutorial");
+  card.style.maxWidth = L.panel_width + "px";
+  card.style.width = `min(${L.panel_width}px, 92vw)`;
+  card.style.display = "flex"; card.style.flexDirection = "column";
+  $("tutTitle").style.order = 0;
+  const art = $("tutArt"), txt = $("tutText");
+  art.style.order = L.text_first ? 2 : 1;
+  txt.style.order = L.text_first ? 1 : 2;
+  $("tutDots").style.order = 3;
+  document.querySelector(".tut-nav").style.order = 4;
+  art.style.minHeight = L.art_height + "px";
+  art.style.transform = L.art_scale !== 1 ? `scale(${L.art_scale})` : "";
+  txt.style.fontSize = L.text_font_size + "px";
+  txt.style.textAlign = L.text_align;
+  const textH = Number(L.text_height) || Number(L.text_min_height) || 96;
+  txt.style.width = (Number(L.text_width) || 480) + "px";
+  txt.style.maxWidth = "100%";
+  txt.style.height = textH + "px";
+  txt.style.minHeight = textH + "px";
+  txt.style.flex = "0 0 auto";
+  txt.style.alignSelf = "center";
+  txt.style.boxSizing = "border-box";
+  txt.style.overflow = "auto";
+  txt.style.marginTop = L.text_margin_top + "px";
+}
+
+function render() {
+  const s = CFG.steps[cur];
+  $("tutTitle").textContent = `${cur + 1}/${CFG.steps.length}. ${s.title}`;
+  $("tutArt").innerHTML = (TUT_ART[s.art] || TUT_ART.logo)(s);
+  $("tutText").textContent = s.text;
+  $("tutDots").innerHTML = CFG.steps.map((_, i) =>
+    `<span class="tut-dot${i === cur ? " on" : ""}"></span>`).join("");
+  applyLayout();
+  document.querySelectorAll("#edSteps button").forEach((b, i) =>
+    b.classList.toggle("on", i === cur));
+}
+
+function fillForm() {
+  const s = CFG.steps[cur], L = CFG.layout;
+  $("edTitle").value = s.title;
+  $("edText").value = s.text;
+  $("edArt").value = s.art;
+  $("edCardId").value = s.card_id || 1;
+  $("layWidth").value = L.panel_width;
+  $("layArtH").value = L.art_height;
+  $("layArtScale").value = L.art_scale;
+  $("layTextMt").value = L.text_margin_top;
+  $("layFont").value = L.text_font_size;
+  $("edTextW").value = L.text_width;
+  $("edTextH").value = L.text_height;
+  $("layAlign").value = L.text_align;
+  $("layTextFirst").checked = !!L.text_first;
+}
+
+function buildStepButtons() {
+  $("edSteps").innerHTML = "";
+  CFG.steps.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.textContent = `${i + 1}. ${s.title}`;
+    b.onclick = () => { cur = i; fillForm(); render(); };
+    $("edSteps").appendChild(b);
+  });
+}
+
+function bind(id, fn) { $(id).addEventListener("input", () => { fn(); render(); }); }
+function bindAll() {
+  bind("edTitle", () => { CFG.steps[cur].title = $("edTitle").value;
+    buildStepButtons(); });
+  bind("edText", () => CFG.steps[cur].text = $("edText").value);
+  bind("edArt", () => CFG.steps[cur].art = $("edArt").value);
+  bind("edCardId", () => CFG.steps[cur].card_id = Number($("edCardId").value));
+  const L = () => CFG.layout;
+  bind("layWidth", () => L().panel_width = Number($("layWidth").value));
+  bind("layArtH", () => L().art_height = Number($("layArtH").value));
+  bind("layArtScale", () => L().art_scale = Number($("layArtScale").value));
+  bind("layTextMt", () => L().text_margin_top = Number($("layTextMt").value));
+  bind("layFont", () => L().text_font_size = Number($("layFont").value));
+  bind("edTextW", () => {
+    const w = Number($("edTextW").value);
+    if (w >= 240 && w <= 1200) L().text_width = w;
+  });
+  bind("edTextH", () => {
+    const h = Number($("edTextH").value);
+    if (h >= 60 && h <= 800) L().text_height = h;
+  });
+  bind("layAlign", () => L().text_align = $("layAlign").value);
+  bind("layTextFirst", () => L().text_first = $("layTextFirst").checked);
+}
+
+async function load() {
+  const r = await fetch("../client/content/tutorial.json?t=" + Date.now());
+  CFG = await r.json();
+  CFG.layout = Object.assign({ text_width: 480, text_height: 96 },
+    CFG.layout || {});
+  cur = 0;
+  buildStepButtons(); fillForm(); render();
+}
+
+$("edDownload").onclick = () => {
+  const blob = new Blob([JSON.stringify(CFG, null, 2)],
+                        { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tutorial.json";
+  a.click();
+};
+$("edReload").onclick = load;
+
+// Ручка на предпросмотре меняет размер игрового текстового блока.
+// Она пишет в ту же CFG.layout, которая скачивается как tutorial.json.
+function initGameTextResizer() {
+  new ResizeObserver(() => {
+    if (!CFG) return;
+    const w = Math.round($("tutText").offsetWidth);
+    const h = Math.round($("tutText").offsetHeight);
+    if (w < 240 || w > 1200 || h < 60 || h > 800) return;
+    if (CFG.layout.text_width === w && CFG.layout.text_height === h) return;
+    CFG.layout.text_width = w;
+    CFG.layout.text_height = h;
+    $("edTextW").value = w;
+    $("edTextH").value = h;
+  }).observe($("tutText"));
+}
+initGameTextResizer();
+bindAll();
+load().catch(e => alert("Не прочитался tutorial.json: " + e));
+</script>
+</body>
+</html>

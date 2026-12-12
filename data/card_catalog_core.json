@@ -1,0 +1,887 @@
+{
+ "version": "0.4.0-core",
+ "cards": [
+  {
+   "id": 1,
+   "name": "GPT-4o",
+   "type": "model",
+   "cost": 8,
+   "attack": 9,
+   "health": 7,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 2,
+   "name": "o1",
+   "type": "model",
+   "cost": 9,
+   "attack": 9,
+   "health": 8,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 3,
+   "name": "o3",
+   "type": "model",
+   "cost": 7,
+   "attack": 7,
+   "health": 7,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 4,
+   "name": "Claude Sonnet 4",
+   "type": "model",
+   "cost": 8,
+   "attack": 6,
+   "health": 10,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 5,
+   "name": "Claude Opus 4.1",
+   "type": "model",
+   "cost": 9,
+   "attack": 6,
+   "health": 11,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 6,
+   "name": "Gemini 2.5 Pro",
+   "type": "model",
+   "cost": 8,
+   "attack": 10,
+   "health": 7,
+   "keywords": [],
+   "rarity": "rare"
+  },
+  {
+   "id": 7,
+   "name": "Llama 3.3 70B",
+   "type": "model",
+   "cost": 6,
+   "attack": 4,
+   "health": 5,
+   "keywords": [
+    "charge",
+    "battlecry_draw"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 8,
+   "name": "Llama 4 Scout",
+   "type": "model",
+   "cost": 7,
+   "attack": 9,
+   "health": 6,
+   "keywords": [],
+   "rarity": "rare"
+  },
+  {
+   "id": 9,
+   "name": "DeepSeek R1",
+   "type": "model",
+   "cost": 9,
+   "attack": 13,
+   "health": 12,
+   "keywords": [],
+   "rarity": "legendary"
+  },
+  {
+   "id": 10,
+   "name": "DeepSeek V3",
+   "type": "model",
+   "cost": 7,
+   "attack": 9,
+   "health": 6,
+   "keywords": [],
+   "rarity": "rare"
+  },
+  {
+   "id": 11,
+   "name": "Mistral Large 2",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 6,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 12,
+   "name": "Grok 3",
+   "type": "model",
+   "cost": 7,
+   "attack": 4,
+   "health": 9,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 13,
+   "name": "Qwen 2.5 72B",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 7,
+   "keywords": [],
+   "rarity": "rare"
+  },
+  {
+   "id": 14,
+   "name": "Kimi K2",
+   "type": "model",
+   "cost": 7,
+   "attack": 6,
+   "health": 9,
+   "keywords": [],
+   "rarity": "rare"
+  },
+  {
+   "id": 15,
+   "name": "Command R+",
+   "type": "model",
+   "cost": 6,
+   "attack": 5,
+   "health": 8,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 16,
+   "name": "GLM-4",
+   "type": "model",
+   "cost": 6,
+   "attack": 8,
+   "health": 5,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 17,
+   "name": "Phi-4",
+   "type": "model",
+   "cost": 5,
+   "attack": 5,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 18,
+   "name": "ERNIE 4.5",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 19,
+   "name": "MiniMax-Text-01",
+   "type": "model",
+   "cost": 6,
+   "attack": 8,
+   "health": 5,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 20,
+   "name": "Jamba 1.5",
+   "type": "model",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 21,
+   "name": "Filesystem",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 6,
+   "health": 5,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 22,
+   "name": "Brave Search",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 23,
+   "name": "Fetch",
+   "type": "mcp",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "taunt",
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 24,
+   "name": "GitHub",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 4,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 25,
+   "name": "PostgreSQL",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 26,
+   "name": "SQLite",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 2,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 27,
+   "name": "Slack",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 28,
+   "name": "Puppeteer",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 29,
+   "name": "Playwright",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 30,
+   "name": "Memory Server",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 31,
+   "name": "Pinecone",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 5,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 32,
+   "name": "Docker",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 2,
+   "health": 7,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 33,
+   "name": "AWS",
+   "type": "mcp",
+   "cost": 6,
+   "attack": 6,
+   "health": 5,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 34,
+   "name": "Google Drive",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 35,
+   "name": "Notion",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 36,
+   "name": "Linear",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 37,
+   "name": "Jira",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 38,
+   "name": "Gmail",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 39,
+   "name": "Calendar",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 40,
+   "name": "Redis",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 41,
+   "name": "Planner",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 1,
+   "health": 2,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 42,
+   "name": "Researcher",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 43,
+   "name": "Coder",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 5,
+   "health": 5,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 44,
+   "name": "Reviewer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 45,
+   "name": "Executor",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 6,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 46,
+   "name": "Critic",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 47,
+   "name": "Summarizer",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 48,
+   "name": "Translator",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 49,
+   "name": "Data Analyst",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 50,
+   "name": "Debugger",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 51,
+   "name": "Architect",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": [],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 52,
+   "name": "Tester",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "taunt",
+    "battlecry_draw"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 53,
+   "name": "Doc Writer",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 54,
+   "name": "Scout",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 55,
+   "name": "Monitor",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 56,
+   "name": "Orchestrator",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 8,
+   "health": 5,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 57,
+   "name": "Memory Keeper",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 58,
+   "name": "Security Auditor",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 2,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 59,
+   "name": "Optimizer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 60,
+   "name": "Chat Manager",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 61,
+   "name": "Prompt Engineering",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "buff",
+    "atk": 2,
+    "hp": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 62,
+   "name": "RAG",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "draw",
+    "n": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 63,
+   "name": "Fine-tuning",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "buff",
+    "atk": 3,
+    "hp": 3
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 64,
+   "name": "Evals",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "removal"
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 65,
+   "name": "Agent Orchestration",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "buff_all",
+    "atk": 1,
+    "hp": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 66,
+   "name": "Context Management",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "draw",
+    "n": 1
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 67,
+   "name": "Tool Calling",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 68,
+   "name": "Web Scraping",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "burn",
+    "dmg": 2
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 69,
+   "name": "Code Refactoring",
+   "type": "skill",
+   "cost": 3,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "charge",
+    "battlecry_draw"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 70,
+   "name": "Unit Testing",
+   "type": "skill",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 71,
+   "name": "Data Visualization",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 2,
+   "keywords": [
+    "taunt"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 72,
+   "name": "SQL Optimization",
+   "type": "skill",
+   "cost": 2,
+   "spell": {
+    "kind": "burn",
+    "dmg": 3
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 73,
+   "name": "Document Analysis",
+   "type": "skill",
+   "cost": 2,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 74,
+   "name": "API Integration",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 75,
+   "name": "i18n",
+   "type": "skill",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "taunt",
+    "charge"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 76,
+   "name": "Accessibility",
+   "type": "skill",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "keywords": [],
+   "rarity": "common"
+  },
+  {
+   "id": 77,
+   "name": "SEO",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "burn",
+    "dmg": 4
+   },
+   "rarity": "common"
+  },
+  {
+   "id": 78,
+   "name": "DevOps",
+   "type": "skill",
+   "cost": 6,
+   "spell": {
+    "kind": "buff_all",
+    "atk": 2,
+    "hp": 2
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": 79,
+   "name": "ML Pipelines",
+   "type": "skill",
+   "cost": 5,
+   "spell": {
+    "kind": "draw",
+    "n": 3
+   },
+   "rarity": "uncommon"
+  },
+  {
+   "id": 80,
+   "name": "Math Reasoning",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "burn",
+    "dmg": 5
+   },
+   "rarity": "common"
+  }
+ ]
+}

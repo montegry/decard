@@ -1,0 +1,328 @@
+{
+ "batch": "models_batch1",
+ "date": "2026-12-05",
+ "target_version": "0.4.0",
+ "note": "T7.2: 30 новых моделей (id 81-110 (первый свободный блок model-диапазона: 21-80 заняты ядром v0.2.0)) по ADR-0004. Провизорные статы по формуле §2 (attack+health ≈ 2*cost+1, ключи по KEYWORD_VALUE ревьюера); финальные числа — после симуляции и CI-гейта. Редкость — по cost (провизорно).",
+ "cards": [
+  {
+   "id": 81,
+   "name": "GPT-5.6 Sol",
+   "type": "model",
+   "cost": 9,
+   "attack": 10,
+   "health": 9,
+   "keywords": [],
+   "note": "батч 1: флагман reasoning (Sol)"
+  },
+  {
+   "id": 82,
+   "name": "Claude Opus 4.8",
+   "type": "model",
+   "cost": 9,
+   "attack": 8,
+   "health": 11,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 1: all-rounder, Arena #1"
+  },
+  {
+   "id": 83,
+   "name": "Gemini 3.1 Pro",
+   "type": "model",
+   "cost": 9,
+   "attack": 11,
+   "health": 8,
+   "keywords": [],
+   "note": "батч 1: S-tier, лидер reasoning"
+  },
+  {
+   "id": 84,
+   "name": "Kimi K3",
+   "type": "model",
+   "cost": 9,
+   "attack": 9,
+   "health": 10,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 1: agentic open модель"
+  },
+  {
+   "id": 85,
+   "name": "DeepSeek R2",
+   "type": "model",
+   "cost": 9,
+   "attack": 10,
+   "health": 9,
+   "keywords": [],
+   "note": "батч 1: наследник R1, статы по формуле (R1 — известный перекос §4)"
+  },
+  {
+   "id": 86,
+   "name": "Grok 4.5",
+   "type": "model",
+   "cost": 9,
+   "attack": 12,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: сильная математика"
+  },
+  {
+   "id": 87,
+   "name": "GPT-5.6 Terra",
+   "type": "model",
+   "cost": 8,
+   "attack": 7,
+   "health": 8,
+   "keywords": [],
+   "note": "батч 1: средний тир GPT-5.6"
+  },
+  {
+   "id": 88,
+   "name": "Claude Sonnet 5",
+   "type": "model",
+   "cost": 8,
+   "attack": 7,
+   "health": 8,
+   "keywords": [],
+   "note": "батч 1: ценность за токен"
+  },
+  {
+   "id": 89,
+   "name": "o3-pro",
+   "type": "model",
+   "cost": 8,
+   "attack": 6,
+   "health": 9,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 1: надёжный reasoning"
+  },
+  {
+   "id": 90,
+   "name": "DeepSeek V4 Pro",
+   "type": "model",
+   "cost": 8,
+   "attack": 8,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: дешёвый фронтир"
+  },
+  {
+   "id": 91,
+   "name": "GLM-5.3",
+   "type": "model",
+   "cost": 8,
+   "attack": 8,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: agentic coding"
+  },
+  {
+   "id": 92,
+   "name": "Qwen 3.6",
+   "type": "model",
+   "cost": 8,
+   "attack": 7,
+   "health": 8,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 1: самая используемая open модель"
+  },
+  {
+   "id": 93,
+   "name": "Mistral Large 4",
+   "type": "model",
+   "cost": 8,
+   "attack": 9,
+   "health": 6,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 94,
+   "name": "GPT-4.1",
+   "type": "model",
+   "cost": 7,
+   "attack": 7,
+   "health": 8,
+   "keywords": [],
+   "note": "батч 1: рабочая лошадка 1M контекста"
+  },
+  {
+   "id": 95,
+   "name": "Claude Haiku 5.5",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 7,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 1: быстрая и дешёвая"
+  },
+  {
+   "id": 96,
+   "name": "Gemini 3.8 Flash",
+   "type": "model",
+   "cost": 7,
+   "attack": 7,
+   "health": 8,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 1: скоростная"
+  },
+  {
+   "id": 97,
+   "name": "Grok 4.1",
+   "type": "model",
+   "cost": 7,
+   "attack": 6,
+   "health": 9,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 98,
+   "name": "DeepSeek V3.2",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: сильный open-weights"
+  },
+  {
+   "id": 99,
+   "name": "Kimi K2 Thinking",
+   "type": "model",
+   "cost": 7,
+   "attack": 7,
+   "health": 8,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 1: reasoning-вариант K2"
+  },
+  {
+   "id": 100,
+   "name": "Llama 4 Maverick",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 101,
+   "name": "o4-mini",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: компактный reasoning"
+  },
+  {
+   "id": 102,
+   "name": "GPT-5.6 Luna",
+   "type": "model",
+   "cost": 6,
+   "attack": 7,
+   "health": 6,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 1: самая быстрая GPT-6 линейки"
+  },
+  {
+   "id": 103,
+   "name": "Gemini 4 Argon",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1: эффективная reasoning"
+  },
+  {
+   "id": 104,
+   "name": "Mistral Large 3",
+   "type": "model",
+   "cost": 6,
+   "attack": 7,
+   "health": 6,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 105,
+   "name": "MiniMax M2",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 106,
+   "name": "ERNIE 5.0",
+   "type": "model",
+   "cost": 6,
+   "attack": 7,
+   "health": 6,
+   "keywords": [],
+   "note": "батч 1"
+  },
+  {
+   "id": 107,
+   "name": "Command A",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 1: retrieval-ориентированная"
+  },
+  {
+   "id": 108,
+   "name": "Phi-5",
+   "type": "model",
+   "cost": 5,
+   "attack": 5,
+   "health": 6,
+   "keywords": [],
+   "note": "батч 1: компактная (идентичность model<6 — осознанно)"
+  },
+  {
+   "id": 109,
+   "name": "GLM-5.3 Flash",
+   "type": "model",
+   "cost": 5,
+   "attack": 6,
+   "health": 5,
+   "keywords": [],
+   "note": "батч 1: компактная (идентичность model<6 — осознанно)"
+  },
+  {
+   "id": 110,
+   "name": "Qwen 3.5 0.8B",
+   "type": "model",
+   "cost": 5,
+   "attack": 4,
+   "health": 7,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 1: on-device (идентичность model<6 — осознанно)"
+  }
+ ]
+}

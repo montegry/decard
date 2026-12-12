@@ -1,0 +1,24 @@
+{
+ "done": 16,
+ "failed": 0,
+ "charged_rub": 128,
+ "errors": [],
+ "items": {
+  "FRAME-MODEL-legendary": "30131b9a65e87e3aa15e4629",
+  "FRAME-MODEL-common": "3574a5453d36ae7afa90037d",
+  "FRAME-MODEL-uncommon": "50041b6d88b9d5ed1e59f188",
+  "FRAME-MODEL-rare": "d4dcea292db18b0ff9523218",
+  "FRAME-MCP-legendary": "2e3c28e225b23eac54d8983d",
+  "FRAME-MCP-common": "f5ab763bbf12033b1aacc83a",
+  "FRAME-MCP-rare": "0d8d97c50e0d659fb48f433c",
+  "FRAME-MCP-uncommon": "fa21a250f6ee93cb731f472a",
+  "FRAME-SUBAGENT-common": "d86433d3e070b15816ad417b",
+  "FRAME-SUBAGENT-uncommon": "03583565f714125a9457dff2",
+  "FRAME-SUBAGENT-rare": "4e66e04aae9591f2be47867b",
+  "FRAME-SUBAGENT-legendary": "32b28326ed3f6cde7c794905",
+  "FRAME-SKILL-common": "dd2703f17312af282e771160",
+  "FRAME-SKILL-legendary": "a6ba6a1109f5eedd8bc45099",
+  "FRAME-SKILL-uncommon": "5c061bca25d1d476c520ca29",
+  "FRAME-SKILL-rare": "d87a6d105fbd12c02b1f6091"
+ }
+}

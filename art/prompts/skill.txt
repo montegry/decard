@@ -1,0 +1,151 @@
+# v2 (2026-12-06): арт без рамки, full-bleed; рамка накладывается клиентом.
+# Редкость — цветом рамки (см. frames.txt), свечение арта больше её не кодирует.
+# Decard — арт-промпты: SKILL (60 карт, id 61–80, 4000–4039)
+# Стиль категории: абстрактная энергия или символ.
+# Редкость (дизайн-решение 2026-12-05, в каталоге не задана): cost ≤4 → common, 5–6 → uncommon, 7–8 → rare, 9+ → legendary.
+# Редкость в заголовках оставлена: по ней выбирается цвет рамки (frames.txt).
+#
+# Общий блок стиля (входит дословно в каждый промпт):
+# trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[61] Prompt Engineering — common
+A glowing sigil of intertwined words bending raw light into a precise beam, abstract symbol of crafted intent, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[62] RAG — common
+A vortex of retrieved knowledge shards spiraling into a single bright point of context, abstract retrieval energy, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[63] Fine-tuning — common
+A forge-flame tempering a delicate neural lattice, hammered sparks of adjusted weights, abstract refinement symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[64] Evals — common
+Phantom scales of judgment weighing bright sparks of output against a golden standard, abstract verdict symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[65] Agent Orchestration — common
+A constellation of linked luminous nodes pulsing in coordinated waves, abstract swarm-harmony symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[66] Context Management — common
+An hourglass of flowing memory-sand, grains compressing as they pass through the narrow middle, abstract context symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[67] Tool Calling — common
+A radiant gauntlet-shaped sigil summoning orbiting instruments of light toward its grasp, abstract invocation symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[68] Web Scraping — common
+A glistening spiderweb of data filaments, dewdrops of extracted information trembling on each strand, abstract harvest symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[69] Code Refactoring — common
+A luminous chrysalis of tangled code splitting open to release a sleek restructured form, abstract transformation symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[70] Unit Testing — common
+A proving-ground emblem of interlocking shields, each catching and deflecting a darting flaw, abstract verification symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[71] Data Visualization — common
+A blooming chart-flower of colored light, petals of bars and curves opening from a seed of raw numbers, abstract insight symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[72] SQL Optimization — common
+A resonating tuning-fork of light aligning chaotic query streams into one clean harmonic flow, abstract tuning symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[73] Document Analysis — common
+An all-seeing eye of light hovering over unfurling parchment, layers of meaning peeling apart beneath its gaze, abstract scrutiny symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[74] API Integration — common
+A bridging sigil of interlocking sockets spanning a chasm between two glowing worlds, abstract connection symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[75] i18n — common
+A small globe wrapped in flowing ribbons of many scripts, each ribbon dissolving borders as it passes, abstract localization symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[76] Accessibility — common
+An open gate radiating warm inclusive light, paths of every shape converging and widening as they pass through, abstract inclusion symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[77] SEO — common
+A rising beacon of light climbing above a sea of search-waves, all currents bending toward its summit, abstract visibility symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[78] DevOps — uncommon
+An infinity loop of deployment fire, build-sparks and release-waves chasing each other endlessly, abstract pipeline symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[79] ML Pipelines — uncommon
+A flowing assembly river of molten data ingots moving through sequential forge-gates, abstract training symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+[80] Math Reasoning — common
+A crystal polyhedron of pure proof, each facet reflecting a different theorem of light, abstract logic symbol, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+
+# --- Батч W7 (2026-12-05): id 4000–4039, каталог v0.7.0 ---
+[4000] Memory Management — common
+an abstract vault of glowing memory-cells, old ones gently dissolving while fresh ones ignite, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4001] Token Optimization — common
+an abstract stream of golden tokens being compressed through a crystalline lens into a denser beam, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4002] Code Review — common
+an abstract eye of light hovering over flowing code-rivers, impurities flaring red, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4003] Static Analysis — common
+an abstract lattice scanning frozen crystal structures of code, fractures highlighted in amber, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4004] Test Generation — common
+an abstract forge stamping out rows of glowing test-shields from raw code-metal, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4005] Refactoring Patterns — common
+an abstract tangle of knotted light-threads unraveling into elegant parallel braids, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4006] API Design — common
+an abstract gateway of interlocking geometric portals, data-streams passing through in perfect order, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4007] Database Design — common
+an abstract crystalline archive, tables and indexes forming a self-organizing geometric mandala, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4008] Git Workflows — common
+an abstract tree of light with branches merging and splitting, each node a glowing commit-orb, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4009] CI/CD — common
+an abstract conveyor of light carrying code-parcels through gates of testing-fire into deployment-portals, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4010] Docker Mastery — common
+an abstract fleet of translucent containers sailing in formation on a sea of computation, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4011] Kubernetes Ops — uncommon
+an abstract conductor's podium above a swarm of container-lights arranging themselves into a living grid, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4012] Cloud Architecture — uncommon
+an abstract sky-city of interlinked cloud-spires, data flowing between them as luminous weather, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4013] Security Hardening — common
+an abstract fortress-core being wrapped in layered shields of runic light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4014] Penetration Testing — common
+an abstract phantom-key probing a luminous fortress wall, weak seams glowing where it tests, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4015] Threat Modeling — common
+an abstract chessboard of light where shadow-pieces of threats are being mapped before they move, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4016] Log Analysis — common
+an abstract river of log-symbols parting to reveal a single golden anomaly, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4017] Performance Profiling — common
+an abstract heartbeat-graph of light pulsing through a machine-shaped constellation, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4018] Load Testing — common
+an abstract dam of light holding back a rising flood of request-particles, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4019] Chaos Engineering — common
+an abstract storm being deliberately released into an orderly light-machine, which adapts and re-knits, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4020] Documentation — common
+an abstract open book of light, pages writing themselves into clear glowing diagrams, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4021] Technical Writing — common
+an abstract quill of light turning chaotic sparks into ordered lines of meaning, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4022] UX Writing — common
+an abstract interface-panel whose words bloom into friendly guiding lights, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4023] Localization QA — common
+an abstract globe of text-streams, phrases shifting between scripts as mismatches flash gold, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4024] Accessibility Audit — common
+an abstract beam of inclusive light revealing hidden ramps and symbols across a crystalline interface, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4025] SEO Audit — common
+an abstract lighthouse beam sweeping a dark ocean of pages, lifting the most relevant ones upward, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4026] Content Strategy — common
+an abstract garden of content-seeds arranged into a blooming pattern by a gardener's light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4027] Data Cleaning — common
+an abstract cascade of muddy data-drops passing through a sieve of light, emerging clear, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4028] Feature Engineering — common
+an abstract alchemist's crucible distilling raw data-ore into gleaming feature-crystals, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4029] Model Evaluation — common
+an abstract arena where candidate model-spirits are weighed on scales of metrics, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4030] Prompt Optimization — common
+an abstract spiral of words tightening into a single radiant imperative, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4031] Chain-of-Thought — common
+an abstract chain of glowing reasoning-links stretching step by step toward a bright conclusion, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4032] Few-shot Prompting — common
+an abstract handful of example-sparks igniting a full pattern of answers, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4033] Structured Output — common
+an abstract freeform mist condensing into a perfect crystalline schema, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4034] JSON Mode — common
+an abstract cascade of symbols snapping into braces and brackets of golden light, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4035] Function Calling Patterns — common
+an abstract switchboard of light routing intent-signals into labeled function-sockets, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4036] Agent Planning — common
+an abstract map of branching futures, one path lighting up as the plan, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4037] Multi-Agent Coordination — uncommon
+an abstract constellation of agent-stars exchanging beams of light in perfect synchrony, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4038] Self-Critique — common
+an abstract mirror of light in which a thought-form examines and refines itself, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4
+[4039] Context Compression — common
+an abstract press of light folding a vast scroll of context into a small radiant capsule, subtle thematic glow accent, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, full-bleed artwork filling the canvas edge to edge, main subject centered with breathing room near the borders, no frame, no border, no text, no letters, vertical 3:4

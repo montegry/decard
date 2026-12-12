@@ -1,0 +1,36 @@
+# CI-гейт баланса Decard (T2.3): PR с картами прогоняет симуляцию,
+# заведомо сломанная карта блокирует мерж (AGENTS.md §5 W2, §8).
+name: balance-gate
+
+on:
+  pull_request:
+    paths:
+      - "data/card_catalog.json"
+      - "data/card_effects_v0.1.json"
+      - "game_core/**"
+      - "simulator/**"
+
+jobs:
+  tests-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Зависимости для валидации схем
+        run: pip install jsonschema
+
+      - name: Юнит-тесты (схемы, движок, DSL, гейт)
+        run: python -m unittest discover -s game_core/tests -v
+
+      - name: Восстановление baseline (если PR его не несёт)
+        run: |
+          if [ ! -f data/balance_report.json ]; then
+            python -m simulator.balance_report --games 50000 --seed 7
+          fi
+
+      - name: CI-гейт баланса (50k партий, seed=7)
+        run: python -m simulator.ci_gate --games 50000 --seed 7

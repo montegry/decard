@@ -1,0 +1,749 @@
+/* Decard — Tier-2 визуал (art/assets): стол, карты с артом, кристаллы. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #d8b45a; --gold-hi: #ffe08a; --teal: #4dd0a0; --red: #ff6d5a;
+  --ink: #e8e4da; --panel: #171a2acc; --panel-br: #3a3f5a;
+  --rarity-common: #cfe3ff; --rarity-uncommon: #40e0d0;
+  --rarity-rare: #b06df0; --rarity-legendary: #ffd24a;
+}
+body {
+  background: #0b0d18; color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif; overflow-x: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+button {
+  background: linear-gradient(#3a3f5a, #262a40); color: var(--ink);
+  border: 1px solid var(--panel-br); border-radius: 10px;
+  padding: 9px 18px; font-size: 15px; cursor: pointer;
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); }
+button:disabled { opacity: .45; cursor: default; }
+.btn-primary {
+  background: linear-gradient(#7a5a1e, #54400f); border-color: var(--gold);
+  color: var(--gold-hi); font-weight: 700;
+  box-shadow: 0 0 14px #d8b45a33;
+}
+.badge {
+  position: fixed; top: 14px; right: 16px; padding: 4px 12px;
+  border-radius: 999px; background: #3d1f26; color: #ff9a8a; font-size: 12px;
+}
+.badge.on { background: #14342a; color: #4dd0a0; }
+
+/* ------------------------------------------------------------------ лобби */
+#lobby {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 28px;
+  background: var(--lobby-bg, radial-gradient(#1a1e33, #0b0d18)) center / cover;
+}
+#lobby[hidden] { display: none; }
+#lobbyLogo { width: 150px; height: 150px; object-fit: contain;
+  filter: drop-shadow(0 0 24px #d8b45a66); }
+.lobby-panel {
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+  background: var(--panel); border: 1px solid var(--panel-br);
+  border-radius: 18px; padding: 28px 40px; backdrop-filter: blur(4px);
+  box-shadow: 0 12px 40px #000a;
+}
+.lobby-panel input {
+  background: #0f1220; color: var(--ink); border: 1px solid var(--panel-br);
+  border-radius: 8px; padding: 7px 10px; margin-left: 8px; font-size: 15px;
+}
+#lobbyMsg { color: var(--gold); min-height: 20px; }
+
+/* ------------------------------------------------------------------ стол */
+#table {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 4px; padding: 10px 16px 6px;
+  background: var(--table-bg, #0b0d18) center / cover no-repeat fixed;
+}
+#table[hidden] { display: none; }
+
+.bar {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--panel); border: 1px solid var(--panel-br);
+  border-radius: 14px; padding: 8px 16px; backdrop-filter: blur(3px);
+}
+.bar.hero.target { outline: 3px solid var(--red); animation: pulse 1s infinite; }
+.avatar {
+  width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--gold); box-shadow: 0 0 12px #d8b45a55;
+}
+.bar-info { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.bar-top { display: flex; align-items: center; gap: 14px; }
+.pname { font-weight: 700; font-size: 17px; letter-spacing: .4px; }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #0007; border-radius: 999px; padding: 3px 10px;
+}
+.hp-chip b { color: #ff8f80; font-size: 18px; }
+.ico { width: 20px; height: 20px; object-fit: contain; }
+
+.mana-row { display: flex; gap: 3px; align-items: center; min-height: 20px; }
+.mana-orb { width: 19px; height: 19px; object-fit: contain;
+  filter: drop-shadow(0 0 4px #3fd0ff88); }
+.mana-orb.empty { filter: none; opacity: .55; }
+.mana-num { margin-left: 6px; color: #9ec2ff; font-size: 13px; }
+
+.bar-side { display: flex; align-items: center; gap: 14px; }
+.deck-wrap { position: relative; width: 44px; height: 60px; }
+.deck-img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px;
+  border: 1px solid var(--panel-br); }
+.deck-count {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 17px;
+  color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px #000;
+}
+.opp-hand { display: flex; gap: 2px; }
+.opp-hand img { width: 26px; height: 36px; object-fit: cover;
+  border-radius: 4px; border: 1px solid #2a2f45; }
+
+#midBar { display: flex; gap: 12px; justify-content: center; align-items: center; padding: 2px; }
+#turnInfo { color: #cfe0ff; font-size: 14px; text-shadow: 0 1px 3px #000; }
+#hint { text-align: center; color: var(--gold); min-height: 20px; font-size: 14px;
+  text-shadow: 0 1px 3px #000; }
+
+.board {
+  display: flex; gap: 8px; justify-content: center; align-items: center;
+  min-height: 158px; padding: 6px; border-radius: 14px;
+}
+.hand { display: flex; gap: 8px; justify-content: center; align-items: flex-end;
+  min-height: 208px; padding-bottom: 12px; }
+
+/* ------------------------------------------------------------------ карта */
+.card {
+  position: relative; width: 104px; aspect-ratio: 3 / 4; flex: none;
+  border-radius: 11px; background: #14172a center / cover;
+  border: 1px solid #2a2f45;
+  box-shadow: 0 4px 14px #0009;
+  transition: transform .14s, box-shadow .14s, border-color .14s;
+}
+/* ----- режим v2: рамка-оверлей, текст по зонам data/frame_layout.json -----
+   Зоны позиционируются инлайн-стилями в %; шрифты — в cqw от ширины карты,
+   поэтому масштабируются вместе с картой (рука/стол/hover). */
+.card.fr { container-type: size; border: none; background: none;
+  border-radius: 0; box-shadow: 0 4px 14px #0009; }
+.card.fr .art2 { position: absolute; object-fit: cover; z-index: 1;
+  object-position: 50% 22%; }  /* кроп cover со смещением вверх: лица не режутся */
+.card.fr .art2.ph-model { filter: hue-rotate(95deg) saturate(1.3); }
+.card.fr .art2.ph-mcp { filter: none; }
+.card.fr .art2.ph-subagent { filter: hue-rotate(-140deg) saturate(1.25); }
+.card.fr .art2.ph-skill { filter: hue-rotate(185deg) saturate(1.25); }
+.card.fr .frame { position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none; }
+.card.fr .z { position: absolute; z-index: 3; display: flex;
+  align-items: center; justify-content: center; text-align: center;
+  color: #fff; font-weight: 800; line-height: 1.12; overflow: hidden;
+  text-shadow: 0 1px 3px #000, 0 0 7px #000; pointer-events: none; }
+.card.fr .z-mana { font-size: 11.5cqw; color: #eaf6ff; }
+.card.fr .z-class { font-size: 3.2cqw; letter-spacing: .06em; opacity: .95; }
+.card.fr .z-kw { flex-direction: column; gap: 1cqw;
+  justify-content: flex-start; align-items: center; }
+.card.fr .z-kw img { width: 10cqw; height: 10cqw; object-fit: contain;
+  filter: drop-shadow(0 1px 2px #000); }
+.card.fr .z-desc { font-size: 3.2cqw; font-weight: 600; padding: 0 1%;
+  color: #f3ecff; }
+.card.fr .z-name { font-size: 5cqw; }
+.card.fr .z-name-lg { font-size: 4.2cqw; }
+.card.fr .z-name-xl { font-size: 3.4cqw; }
+.card.fr .z-atk { font-size: 9cqw; color: #ffe9b0; }
+.card.fr .z-hp { font-size: 9cqw; color: #ffd2c8; }
+.card.fr .z.buffed { color: var(--teal); }
+.hand .card { width: 142px; }
+.card .art { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: 10px; }
+.card.spell .art { filter: saturate(1.15); }
+/* placeholder тонируется по типу (контрастные сдвиги тона) + водяной знак */
+.card .art.ph-model { filter: hue-rotate(95deg) saturate(1.3); }
+.card .art.ph-mcp { filter: none; }
+.card .art.ph-subagent { filter: hue-rotate(-140deg) saturate(1.25); }
+.card .art.ph-skill { filter: hue-rotate(185deg) saturate(1.25); }
+.card .ph-mark {
+  position: absolute; left: 0; right: 0; top: 16%; bottom: 30%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px; color: #ffffff; opacity: .32; z-index: 1;
+  text-shadow: 0 0 14px #000, 0 2px 4px #000; pointer-events: none;
+}
+.hand .card .ph-mark { font-size: 46px; }
+
+/* ярлык типа карты (справа от кристалла цены, чтобы не перекрываться) */
+.card .tp {
+  position: absolute; top: 4px; left: 30px; z-index: 2;
+  padding: 1px 5px; border-radius: 6px;
+  font-size: 8px; font-weight: 800; letter-spacing: .05em;
+  background: #000a; border: 1px solid #ffffff2a; color: #cfe3ff;
+  text-shadow: 0 1px 2px #000;
+}
+.hand .card .tp { font-size: 9px; left: 32px; }
+.card .tp-model { color: #cdb4ff; }
+.card .tp-mcp { color: #8fe8e0; }
+.card .tp-skill { color: #a8e6a1; }
+.card .tp-subagent { color: #ffcf9e; }
+
+.card .cost {
+  position: absolute; top: -7px; left: -7px; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: #eaf6ff;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000;
+  background: center / contain no-repeat; z-index: 2;
+}
+.card .nm {
+  position: absolute; left: 5px; right: 5px; bottom: 9%; height: 13%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11.5px; font-weight: 700; text-align: center; line-height: 1.15;
+  color: #fff; text-shadow: 0 1px 3px #000, 0 0 6px #000;
+  overflow: hidden; z-index: 2;
+}
+.hand .card .nm { font-size: 13px; }
+.card .kw {
+  position: absolute; top: 3px; right: 3px; display: flex;
+  flex-direction: column; gap: 2px; z-index: 2;
+}
+.card .kw img { width: 19px; height: 19px; object-fit: contain;
+  filter: drop-shadow(0 1px 2px #000); }
+/* плашки статов свисают с нижнего края карты (как кристалл цены сверху),
+   поэтому не перекрывают имя и текст карты */
+.board .card .st { padding: 0 1px; bottom: -6px; }
+.board .card .st span {
+  min-width: 0; padding: 1px 4px; gap: 2px;
+  font-size: 12.5px; border-radius: 7px;
+}
+.board .card .st img { width: 11px; height: 11px; }
+.card .st {
+  position: absolute; left: 0; right: 0; bottom: -8px; display: flex;
+  justify-content: space-between; padding: 0 3px; z-index: 2;
+}
+/* плашки статов: янтарная — атака, рубиновая — здоровье;
+   заменятся сгенерированными UI-021/022, когда арт будет готов */
+.card .st span {
+  display: inline-flex; align-items: center; gap: 3px;
+  min-width: 34px; justify-content: center;
+  padding: 2px 7px; border-radius: 9px;
+  font-weight: 800; font-size: 15px;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000;
+  background: linear-gradient(160deg, #0009, #0006);
+  border: 1px solid #ffffff30;
+  background-position: center; background-size: 100% 100%;
+}
+.hand .card .st span { font-size: 17px; min-width: 38px; padding: 3px 8px; }
+.card .st .atk {
+  color: #ffd98a;
+  background-image: linear-gradient(160deg, #7a4a10e6, #3d2508d9);
+  border-color: #ffc46b88;
+  box-shadow: 0 0 8px #ffb84d33, inset 0 1px 0 #ffffff22;
+}
+.card .st .hpv {
+  color: #ffb3a8;
+  background-image: linear-gradient(160deg, #8a2020e6, #4a1010d9);
+  border-color: #ff8f8088;
+  box-shadow: 0 0 8px #ff6d5a33, inset 0 1px 0 #ffffff22;
+}
+.card .st img { width: 15px; height: 15px; object-fit: contain;
+  filter: drop-shadow(0 1px 2px #000); }
+.card .st .buffed { color: var(--teal); border-color: var(--teal); }
+
+/* состояния */
+.card.legal { cursor: pointer; border-color: var(--teal);
+  box-shadow: 0 0 14px #4dd0a088, 0 4px 14px #0009; }
+.card.legal:hover { transform: translateY(-9px) scale(1.06); z-index: 5; }
+.hand .card:hover { z-index: 5; }
+.card.target { cursor: pointer; border-color: var(--red);
+  box-shadow: 0 0 14px #ff6d5a99; animation: pulse 1s infinite; }
+.card.selected { border-color: var(--gold-hi);
+  box-shadow: 0 0 16px #ffe08a99; transform: translateY(-7px); }
+@keyframes pulse { 50% { opacity: .8; } }
+
+/* свечение редкости (арт-гайд §7) */
+.card.r-common { box-shadow: 0 0 10px #cfe3ff44, 0 4px 14px #0009; }
+.card.r-uncommon { box-shadow: 0 0 12px #40e0d055, 0 4px 14px #0009; }
+.card.r-rare { box-shadow: 0 0 13px #b06df066, 0 4px 14px #0009; }
+.card.r-legendary { box-shadow: 0 0 16px #ffd24a77, 0 4px 14px #0009; }
+
+/* ------------------------------------------------------------------ оверлей */
+#overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(4, 6, 14, .72);          /* стол просвечивает */
+  backdrop-filter: blur(3px);
+  display: flex; flex-direction: column; gap: 20px;
+  align-items: center; justify-content: center;
+  font-size: 44px; font-weight: 800; color: var(--gold);
+  text-shadow: 0 2px 10px #000, 0 0 30px #000;
+}
+#overlay[hidden] { display: none; }
+#overlayBanner {
+  max-height: 38vh; max-width: 72vw; border-radius: 16px;
+  box-shadow: 0 12px 60px #000c, 0 0 40px #ffd24a22;
+}
+
+/* -------------------- Tier-1 анимации (art/ANIMATION.md) -------------------- */
+@keyframes summon-pop {
+  0% { transform: scale(.3) translateY(-30px); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.anim-summon { animation: summon-pop .45s ease-out; }
+
+@keyframes draw-slide {
+  0% { transform: translateY(60px) rotateY(90deg); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.anim-draw { animation: draw-slide .5s ease-out; }
+
+@keyframes float-up {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-50%, -56px); opacity: 0; }
+}
+.float-num {
+  position: fixed; z-index: 60; pointer-events: none;
+  font-size: 26px; font-weight: 800; text-shadow: 0 2px 6px #000;
+  animation: float-up 1.1s ease-out forwards;
+}
+.float-num.dmg { color: var(--red); }
+.float-num.buf { color: #7fe08a; font-size: 20px; }
+
+@keyframes ghost-fade {
+  0% { opacity: 1; transform: scale(1); filter: none; }
+  100% { opacity: 0; transform: scale(.6) translateY(-14px); filter: grayscale(1) blur(2px); }
+}
+.ghost-death {
+  position: fixed; z-index: 55; pointer-events: none;
+  animation: ghost-fade .75s ease-in forwards;
+}
+
+@keyframes flash-pop {
+  0% { transform: translate(-50%,-50%) scale(.4); opacity: .95; }
+  100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; }
+}
+.hit-flash {
+  position: fixed; z-index: 58; pointer-events: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle, #ffd27a, #ff6d5a00 70%);
+  animation: flash-pop .5s ease-out forwards;
+}
+
+@keyframes banner-slide {
+  0% { transform: translate(-50%, -60px); opacity: 0; }
+  15% { transform: translate(-50%, 0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.turn-banner {
+  position: fixed; top: 84px; left: 50%; z-index: 70; pointer-events: none;
+  padding: 10px 34px; border-radius: 12px; font-size: 22px; font-weight: 700;
+  background: linear-gradient(#3a3f5add, #262a40dd); border: 1px solid var(--gold);
+  color: var(--gold); animation: banner-slide 1.5s ease-out forwards;
+}
+.turn-banner.mine { color: var(--teal); border-color: var(--teal); }
+
+/* -------------------- Tier-2 FX-спрайты -------------------- */
+/* Кадры проигрывает anim.js (спрайт-шиты — background-position,
+   анимированные — браузер). Альфа из fx_to_alpha + mix-blend-mode: screen —
+   иначе тёмно-красный дым с полупрозрачной альфой виден как прямоугольник
+   (screen гасит тёмные пиксели в фон, яркое пламя остаётся). */
+.fx-sprite {
+  position: fixed; z-index: 59; pointer-events: none;
+  transform: translate(-50%,-50%);
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  opacity: 1; transition: opacity .35s ease-out;
+}
+.fx-sprite.sheet { background-color: transparent; }
+.fx-sprite.fx-fade { opacity: 0; }
+.fx-sprite.lethal { z-index: 71; }
+
+/* -------------------- индикатор активного игрока -------------------- */
+.bar { transition: box-shadow .3s ease, border-color .3s ease; }
+.bar.active {
+  box-shadow: 0 0 0 2px var(--teal), 0 0 22px #2dd4bf55;
+  border-radius: 14px;
+}
+.bar.active .pname::after {
+  content: " • ходит"; color: var(--teal); font-weight: 800;
+}
+.bar.opp-active {
+  box-shadow: 0 0 0 2px var(--red, #ff6d5a), 0 0 22px #ff6d5a44;
+  border-radius: 14px;
+}
+.bar.opp-active .pname::after {
+  content: " • ходит"; color: var(--red, #ff6d5a); font-weight: 800;
+}
+
+/* -------------------- кнопка-призрак (правила) -------------------- */
+.btn-ghost {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: #0007; color: var(--gold); border: 1px solid var(--gold);
+  font-size: 20px; font-weight: 800; cursor: pointer;
+}
+.btn-ghost.small {
+  position: static; width: 30px; height: 30px; font-size: 15px;
+}
+.btn-ghost:hover { background: #000c; }
+
+/* -------------------- модалка правил -------------------- */
+#rules {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(4, 6, 14, .8); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+}
+#rules[hidden] { display: none; }
+.rules-card {
+  max-width: 620px; max-height: 84vh; overflow-y: auto;
+  background: linear-gradient(#232842, #171b2e);
+  border: 1px solid var(--gold); border-radius: 16px;
+  padding: 26px 30px; box-shadow: 0 18px 70px #000d;
+}
+.rules-card h2 { margin: 0 0 14px; color: var(--gold); font-size: 24px; }
+.rules-card ol { margin: 0 0 18px; padding-left: 20px; }
+.rules-card li { margin-bottom: 10px; line-height: 1.45; font-size: 14.5px; }
+.rules-card b { color: var(--gold); }
+
+/* -------------------- комната игрока (лобби) -------------------- */
+#roomPanel { margin-top: 14px; }
+.room-title {
+  font-size: 18px; font-weight: 800; color: var(--gold); margin-bottom: 8px;
+}
+.room-stats { font-size: 14px; margin-bottom: 10px; }
+.room-stats b { color: var(--teal); }
+.room-sub { font-size: 12.5px; opacity: .8; margin-bottom: 6px; }
+.room-collection {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  max-height: 220px; overflow-y: auto;
+}
+.room-collection .rc {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px 3px 3px; border-radius: 8px;
+  background: #ffffff10; border: 1px solid #ffffff1e; font-size: 12px;
+}
+.room-collection .rc img { width: 26px; height: 34px; object-fit: cover;
+  border-radius: 4px; }
+.room-collection .rc .n { opacity: .9; }
+.room-collection .rc .x { color: var(--gold); font-weight: 700; }
+
+/* -------------------- галерея карт -------------------- */
+#gallery {
+  position: fixed; inset: 0; z-index: 60; display: flex;
+  flex-direction: column; background: #0b0d18f7;
+}
+#gallery[hidden] { display: none; }
+.gal-head {
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.gal-head h2 { margin: 0; color: var(--gold); font-size: 20px; }
+#galSearch {
+  flex: 1; max-width: 420px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: #10142a; color: var(--ink);
+  font-size: 14px; outline: none;
+}
+#galSearch:focus { border-color: var(--gold); }
+#galBody { flex: 1; overflow-y: auto; padding: 16px 20px 40px; }
+.gal-sec {
+  margin: 18px 0 10px; font-size: 13px; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+}
+.gal-sec:first-child { margin-top: 0; }
+.gal-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.gal-item {
+  width: 152px; flex: none; background: #141829; border-radius: 12px;
+  padding: 8px; border: 1px solid #2a2f45;
+}
+.gal-item.owned { border-color: var(--teal); }
+.gal-item .card { width: 136px; pointer-events: auto; }
+.gal-own-mark {
+  font-size: 10px; font-weight: 800; color: var(--teal);
+  text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 2px;
+}
+.gal-desc {
+  font-size: 11px; line-height: 1.35; opacity: .85; margin-top: 4px;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gal-link {
+  display: inline-block; margin-top: 6px; font-size: 11.5px;
+  font-weight: 700; color: var(--gold); text-decoration: none;
+}
+.gal-link:hover { text-decoration: underline; }
+
+/* -------------------- оборот карты (hover-детали, T4) -------------------- */
+#cardDetail {
+  position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+  z-index: 75; display: flex; gap: 14px; align-items: flex-start;
+  background: linear-gradient(#232842f2, #141829f2);
+  border: 1px solid var(--gold); border-radius: 16px;
+  padding: 16px; box-shadow: 0 18px 70px #000d;
+  pointer-events: none; max-width: 520px;
+}
+#cardDetail[hidden] { display: none; }
+#cardDetail .card {
+  width: 190px; flex: none; height: auto; aspect-ratio: 3 / 4;
+  pointer-events: none;
+}
+.cd-info { max-width: 280px; font-size: 13.5px; line-height: 1.45; }
+.cd-info p { margin: 4px 0; }
+.cd-sec {
+  margin: 8px 0 4px; font-size: 11px; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+}
+.cd-sec:first-child { margin-top: 0; }
+@media (max-width: 900px) {
+  #cardDetail { flex-direction: column; max-width: 320px; }
+}
+
+/* ------------------------------------------------------------------
+   Кнопки из арта (UI-023..028, 2026-12-11): образы поверх CSS-заглушек.
+   UI-023 основная, UI-024 вторичная, UI-025 опасная,
+   UI-026 кнопка-иконка, UI-027 таб, UI-028 панель модалки. */
+button {
+  background: transparent url("assets/ui/UI-024.webp") center / 100% 100% no-repeat;
+  border: none; border-radius: 0; box-shadow: none;
+  color: var(--ink); font-weight: 700; font-size: 15px;
+  text-shadow: 0 1px 3px #000, 0 0 10px #000a;
+  padding: 13px 34px;
+}
+button:hover:not(:disabled) { transform: none; filter: brightness(1.22); }
+button:disabled { opacity: .5; }
+.btn-primary {
+  background-image: url("assets/ui/UI-023.webp");
+  background-size: 100% 100%; /* старый shorthand .btn-primary выше сбрасывает size в auto */
+  color: var(--gold-hi); font-size: 16px; letter-spacing: .3px;
+  box-shadow: none;
+}
+.btn-danger {
+  background-image: url("assets/ui/UI-025.webp");
+  color: #ffe3dc; font-weight: 800;
+}
+/* маленькие кнопки-иконки: правила (?), закрыть (✕), перескан (⟳) */
+.btn-ghost {
+  background: transparent url("assets/ui/UI-026.webp") center / contain no-repeat;
+  border: none; border-radius: 0; width: 46px; height: 46px;
+  color: var(--gold-hi); font-size: 19px;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+}
+.btn-ghost.small { width: 36px; height: 36px; font-size: 15px; }
+.btn-ghost:hover:not(:disabled) { background: transparent url("assets/ui/UI-026.webp") center / contain no-repeat; }
+/* кнопки боя компактнее */
+#midBar button { padding: 10px 26px; font-size: 14px; }
+/* модалка правил — плашка UI-028 */
+.rules-card {
+  background: transparent url("assets/ui/UI-028.webp") center / 100% 100% no-repeat;
+  border: none; border-radius: 0; box-shadow: none;
+  padding: 90px 78px; max-width: 560px;
+}
+.rules-card h2 { text-align: center; }
+
+/* --- подгонка арт-кнопок по пропорциям образов (1916×623 ≈ 3.07) --- */
+.lobby-panel > button {
+  width: 280px; aspect-ratio: 3.07; padding: 0 40px;
+  font-size: 17px; line-height: 1.1;
+}
+#overlay button { width: 260px; aspect-ratio: 3.07; padding: 0 30px; }
+#midBar button { width: 200px; aspect-ratio: 3.07; padding: 0 18px;
+  font-size: 13px; }
+.rules-card button { width: 220px; aspect-ratio: 3.07; padding: 0 20px;
+  display: block; margin: 0 auto; }
+/* кнопки-иконки без текстовых полей */
+.btn-ghost, .btn-ghost.small { padding: 0; }
+.btn-ghost { width: 46px; height: 46px; }
+.btn-ghost.small { width: 36px; height: 36px; }
+
+/* --- состояния кнопок из арта (UI-029 hover / UI-030 pressed / UI-031 disabled) --- */
+.btn-primary:hover:not(:disabled) {
+  background-image: url("assets/ui/UI-029.webp"); background-size: 100% 100%; filter: none;
+}
+.btn-primary:active:not(:disabled) {
+  background-image: url("assets/ui/UI-030.webp"); background-size: 100% 100%; filter: none;
+}
+button:disabled {
+  background-image: url("assets/ui/UI-031.webp"); background-size: 100% 100%;
+  opacity: .85; filter: none;
+}
+
+/* --- без прямоугольных цветных ареолов карт (решение 2026-12-11) ---
+   Свечение-box-shadow вокруг карты читается как чужеродный прямоугольник
+   поверх арт-рамки. Индикация — рамка, яркость и подъём, без ореола. */
+/* зелёная подсветка легальных карт: drop-shadow повторяет контур карты
+   (альфа-канал рамки), а не прямоугольник, как box-shadow */
+.card.legal { box-shadow: 0 4px 14px #0009;
+  filter: brightness(1.08) drop-shadow(0 0 7px #4dd0a0cc)
+          drop-shadow(0 0 2px #4dd0a0); }
+/* «Конец хода» в состоянии «действий нет» — красный и при наведении */
+.btn-danger:hover:not(:disabled) {
+  background-image: url("assets/ui/UI-025.webp");
+  background-size: 100% 100%; filter: brightness(1.2);
+}
+.card.target { box-shadow: 0 4px 14px #0009; }
+.card.selected { box-shadow: 0 4px 14px #0009; }
+.card.r-common, .card.r-uncommon, .card.r-rare, .card.r-legendary {
+  box-shadow: 0 4px 14px #0009;
+}
+
+/* --- пошаговый иллюстрированный туториал --- */
+.rules-card.tutorial { position: relative; max-width: 640px;
+  width: min(640px, 92vw); }
+.tut-close { position: absolute; top: 26px; right: 26px; }
+.rules-card.tutorial h2 { font-size: 22px; margin: 0 0 12px; }
+.tut-art { min-height: 190px; display: flex; align-items: center;
+  justify-content: center; margin-bottom: 12px; }
+.tut-art img { object-fit: contain; }
+.tut-heroes { display: flex; gap: 34px; align-items: center; }
+.tut-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tut-hero img { width: 96px; height: 96px; border-radius: 50%; }
+.tut-hp { display: flex; align-items: center; gap: 6px; font-size: 22px;
+  font-weight: 800; color: #ff9a8a; }
+.tut-hp img { width: 22px; height: 22px; }
+.tut-vs { font-size: 26px; font-weight: 800; color: var(--gold); }
+.tut-mana { display: flex; align-items: center; gap: 8px; }
+.tut-mana img { width: 44px; height: 44px; }
+.tut-mana b { font-size: 26px; margin-left: 10px; color: #9ecbff; }
+.tut-phases { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  justify-content: center; font-size: 16px; }
+.tut-phases span { padding: 8px 12px; border: 1px solid var(--gold);
+  border-radius: 10px; background: #0006; color: var(--gold-hi); }
+.tut-phases i { color: var(--gold); font-style: normal; }
+.tut-card-anatomy, .tut-spells { display: flex; gap: 22px; align-items: center; }
+.tut-card-img { width: 128px; border-radius: 10px; }
+.tut-callouts p { display: flex; align-items: center; gap: 8px;
+  margin: 6px 0; font-size: 15px; }
+.tut-callouts img { width: 24px; height: 24px; }
+.tut-cost { width: 24px; height: 24px; border-radius: 50%; background: #2b6cb0;
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; }
+.tut-keywords { display: flex; gap: 18px; text-align: center; }
+.tut-keywords p { font-size: 13px; margin: 0; }
+.tut-keywords img { width: 54px; height: 54px; display: block; margin: 0 auto 6px; }
+.tut-logo { width: 150px; height: 150px; }
+.tut-banner { max-width: 340px; max-height: 190px; border-radius: 12px; }
+.tut-text { font-size: 15px; line-height: 1.5; min-height: 66px; }
+.tut-dots { display: flex; gap: 7px; justify-content: center; margin: 12px 0; }
+.tut-dot { width: 9px; height: 9px; border-radius: 50%; background: #ffffff2a; }
+.tut-dot.on { background: var(--gold); }
+.tut-nav { display: flex; gap: 14px; justify-content: center; }
+.tut-nav button { width: 170px; aspect-ratio: 3.07; padding: 0 16px;
+  font-size: 14px; margin: 0; }
+.rules-card.tutorial .tut-close { width: 36px; height: 36px; aspect-ratio: auto; }
+.tut-text { text-align: center; }
+
+
+/* -------------------- v26: вход / регистрация -------------------- */
+#auth {
+  position: fixed; inset: 0; z-index: 50; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px; padding: 20px;
+  background: var(--lobby-bg, radial-gradient(#1a1e33, #0b0d18)) center / cover;
+}
+#auth[hidden] { display: none; }
+#authLogo { width: 132px; height: 132px; object-fit: contain;
+  filter: drop-shadow(0 0 24px #d8b45a66); }
+.auth-panel {
+  width: min(390px, 94vw); display: flex; flex-direction: column; gap: 15px;
+  padding: 26px 34px 30px; background: #111629ed;
+  border: 1px solid var(--gold); border-radius: 18px;
+  box-shadow: 0 18px 60px #000c;
+}
+.auth-panel h1 { margin: 0 0 3px; text-align: center; color: var(--gold-hi);
+  font-size: 24px; }
+.auth-panel label { display: flex; flex-direction: column; gap: 6px;
+  color: var(--gold); font-size: 13px; font-weight: 700; text-align: left; }
+.auth-panel input, .server-label select, .server-custom {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--panel-br);
+  border-radius: 9px; outline: none; background: #0b1020; color: var(--ink);
+  font-size: 16px; user-select: text; -webkit-user-select: text;
+}
+.auth-panel input:focus, .server-label select:focus, .server-custom:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 2px #d8b45a22;
+}
+.auth-panel > .btn-primary { width: 100%; aspect-ratio: 3.07; padding: 0 28px; }
+#authMsg { min-height: 20px; color: #ffb0a4; text-align: center; font-size: 14px; }
+.auth-note { color: #aab0c8; text-align: center; font-size: 11.5px; line-height: 1.5; }
+.auth-tabs { display: flex; gap: 8px; }
+.auth-panel .auth-tab {
+  flex: 1; width: auto; padding: 8px 10px; aspect-ratio: auto;
+  background: #20263d; border: 1px solid #3a3f5a; border-radius: 8px;
+  color: #b9c1da; font-size: 14px; text-shadow: none;
+}
+.auth-panel .auth-tab.active { color: var(--gold-hi); border-color: var(--gold);
+  background: #4a3815; }
+
+/* -------------------- v26: лобби и колоды агентов -------------------- */
+#lobby { justify-content: flex-start; overflow-y: auto; padding: 22px 12px 30px; }
+#lobbyLogo { width: 106px; height: 106px; flex: none; }
+.lobby-panel { width: min(650px, 96vw); max-height: none; padding: 20px 34px 24px;
+  gap: 10px; }
+.account-row { width: 100%; min-height: 38px; display: flex; align-items: center;
+  justify-content: center; gap: 12px; color: var(--gold-hi); font-size: 16px; }
+.account-row .btn-ghost { flex: none; }
+.server-label { width: min(390px, 100%); display: flex; align-items: center;
+  gap: 12px; color: var(--gold); font-size: 14px; font-weight: 700; }
+.server-label select { flex: 1; min-width: 0; }
+.server-custom { width: min(390px, 100%); }
+.deck-heading { display: flex; align-items: center; gap: 8px; margin-top: 4px;
+  color: var(--gold); font-size: 15px; font-weight: 800; }
+#deckChoices { display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 12px; min-height: 142px; }
+#deckChoices .deck-choice {
+  position: relative; width: 138px; height: 142px; padding: 6px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  aspect-ratio: auto; background: #10162acc; border: 1px solid #38415f;
+  border-radius: 14px; color: var(--ink); text-shadow: none;
+}
+#deckChoices .deck-choice:hover:not(:disabled) { border-color: var(--gold);
+  filter: brightness(1.12); }
+#deckChoices .deck-choice.selected { border-color: var(--gold-hi);
+  background: #302744e6; }
+#deckChoices .deck-choice.selected::after { content: "ВЫБРАНО";
+  position: absolute; top: 5px; right: 6px; color: var(--gold-hi);
+  font-size: 8px; font-weight: 900; letter-spacing: .08em; }
+.deck-choice img { width: 96px; height: 96px; object-fit: contain;
+  pointer-events: none; }
+.deck-choice .deck-name { color: var(--gold-hi); font-size: 15px; font-weight: 800; }
+.deck-choice .deck-meta { color: #b7c2df; font-size: 11px; line-height: 1.15; }
+#deckHint { min-height: 16px; color: #9da8c4; font-size: 11.5px; }
+.lobby-panel > button { width: 280px; }
+
+#deckEditor {
+  position: fixed; inset: 0; z-index: 65; display: flex; flex-direction: column;
+  background: #0b0d18fa;
+}
+#deckEditor[hidden] { display: none; }
+.deck-editor-count { flex: none; color: var(--teal); font-size: 15px; font-weight: 800; }
+#deckEditSearch {
+  flex: 1; max-width: 420px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: #10142a; color: var(--ink);
+  font-size: 14px; outline: none;
+}
+#deckEditSearch:focus { border-color: var(--gold); }
+.deck-editor-note { padding: 10px 20px; color: #aab5d0; font-size: 12px;
+  border-bottom: 1px solid #ffffff12; }
+#deckEditorBody { flex: 1; overflow-y: auto; padding: 16px 20px 40px; }
+.deck-edit-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.deck-edit-item { width: 152px; flex: none; padding: 8px; border-radius: 12px;
+  background: #141829; border: 1px solid #2a2f45; text-align: center; }
+.deck-edit-item.removed { opacity: .82; border-color: #76519a; }
+.deck-edit-item .card { width: 136px; pointer-events: auto; }
+.deck-edit-name { min-height: 30px; margin-top: 6px; color: #e6e9f5;
+  font-size: 12px; line-height: 1.25; }
+.deck-edit-copy { color: var(--teal); font-size: 11px; font-weight: 800; }
+.deck-edit-action { width: 100%; height: 32px; margin-top: 6px; padding: 0 8px;
+  aspect-ratio: auto; background: #26304d; background-image: none;
+  border: 1px solid #53617e; border-radius: 7px; font-size: 11.5px;
+  text-shadow: none; }
+.deck-edit-action:hover:not(:disabled) { background: #354362; filter: none; }
+.deck-edit-item.removed .deck-edit-action { border-color: var(--gold); }
+.deck-class-title { margin: 13px 0 8px; color: var(--gold); font-size: 12px;
+  font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+.deck-preview-empty { padding: 24px 0; color: #b8c3df; text-align: center; }
+
+@media (max-width: 700px) {
+  #lobby { padding-top: 12px; gap: 10px; }
+  #lobbyLogo { width: 74px; height: 74px; }
+  .lobby-panel { padding: 16px; }
+  #deckChoices .deck-choice { width: 122px; height: 130px; }
+  .deck-choice img { width: 82px; height: 82px; }
+  #deckEditor .gal-head { flex-wrap: wrap; padding: 10px 12px; }
+  #deckEditSearch { order: 4; min-width: 180px; }
+  #deckEditorBody { padding: 12px; }
+  .deck-edit-item { width: 132px; }
+  .deck-edit-item .card { width: 116px; }
+}

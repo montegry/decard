@@ -1,0 +1,9 @@
+{
+ "done": 3,
+ "failed": 1,
+ "charged_rub": 32,
+ "errors": [
+  "1072: download failed <urlopen error [WinError 10054] Удаленный хост принудительно разорвал существующее подключение>"
+ ],
+ "stopped_by_budget": false
+}

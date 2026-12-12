@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://decard.local/schemas/card.schema.json",
+ "title": "Card",
+ "description": "Карта каталога Decard (AGENTS.md §3). Ровно один из двух видов: существо (attack/health/keywords) или заклинание (spell). Числа живут только в данных, не в логике движка.",
+ "type": "object",
+ "required": ["id", "name", "type", "cost"],
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "Стабильный идентификатор карты; изменение карты = новая запись в card_versions, id не переиспользуется."
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "type": {
+   "enum": ["model", "mcp", "subagent", "skill", "neutral"],
+   "description": "Категория карты; задаёт также визуальный стиль арта (AGENTS.md §7). neutral — карты-заполнители уравнивания колод (ADR-0004, id 9000+)."
+  },
+  "rarity": {
+   "enum": ["common", "uncommon", "rare", "legendary"],
+   "description": "Редкость карты (ADR-0004): версионируемое поле в card_versions, изменение ранга = новая версия. Провизорно — по cost: ≤4 common, 5–6 uncommon, 7–8 rare, 9+ legendary."
+  },
+  "cost": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 10,
+   "description": "Мана-стоимость; потолок 10 = потолок маны из правил §2."
+  },
+  "effects": {
+   "type": "array",
+   "items": {"$ref": "effects.schema.json"},
+   "description": "Опционально: нестандартные эффекты карты на DSL v0.1.0 (ADR-0003). Не используется в каталоге v0.2.0 — там эффекты выражены через spell/keywords; точка расширения для новых карт."
+  }
+ },
+ "oneOf": [
+  {
+   "title": "CreatureCard",
+   "description": "Карта-существо: выходит на стол и атакует.",
+   "required": ["attack", "health", "keywords"],
+   "not": {"required": ["spell"]},
+   "properties": {
+    "attack": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "health": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Существо с health 0 при розыгрыше не имеет смысла; минимум 1."
+    },
+    "keywords": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": ["taunt", "charge", "battlecry_draw"],
+      "description": "taunt — атаковать обязаны по нему; charge — атакует в ход выхода; battlecry_draw — добор 1 карты при розыгрыше."
+     }
+    }
+   }
+  },
+  {
+   "title": "SpellCard",
+   "description": "Карта-заклинание: разовый эффект одного из 5 видов (AGENTS.md §2).",
+   "required": ["spell"],
+   "not": {"required": ["attack"]},
+   "properties": {
+    "spell": {
+     "type": "object",
+     "required": ["kind"],
+     "oneOf": [
+      {
+       "description": "burn — урон цели.",
+       "properties": {
+        "kind": {"const": "burn"},
+        "dmg": {"type": "integer", "minimum": 1}
+       },
+       "required": ["dmg"],
+       "additionalProperties": false
+      },
+      {
+       "description": "buff — +atk/+hp одному своему существу.",
+       "properties": {
+        "kind": {"const": "buff"},
+        "atk": {"type": "integer"},
+        "hp": {"type": "integer"}
+       },
+       "required": ["atk", "hp"],
+       "additionalProperties": false
+      },
+      {
+       "description": "buff_all — +atk/+hp всем своим существам.",
+       "properties": {
+        "kind": {"const": "buff_all"},
+        "atk": {"type": "integer"},
+        "hp": {"type": "integer"}
+       },
+       "required": ["atk", "hp"],
+       "additionalProperties": false
+      },
+      {
+       "description": "draw — добор n карт.",
+       "properties": {
+        "kind": {"const": "draw"},
+        "n": {"type": "integer", "minimum": 1}
+       },
+       "required": ["n"],
+       "additionalProperties": false
+      },
+      {
+       "description": "removal — уничтожить целевое существо.",
+       "properties": {
+        "kind": {"const": "removal"}
+       },
+       "additionalProperties": false
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

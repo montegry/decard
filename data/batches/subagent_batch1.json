@@ -1,0 +1,239 @@
+{
+ "batch": "subagent_batch1",
+ "date": "2026-12-05",
+ "target_version": "0.6.0",
+ "note": "T7.4: 20 новых субагентов (id 3000-3019) по ADR-0004 — архетипы ролей агентов. Идентичность: субагент = существо с триггером, поэтому большинство — с ключевыми словами; статы по формуле §2 минус ценность ключей.",
+ "cards": [
+  {
+   "id": 3000,
+   "name": "Prompt Engineer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 3: добыча контекста"
+  },
+  {
+   "id": 3001,
+   "name": "Web Researcher",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3002,
+   "name": "Fact Checker",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 4,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 3: стена проверки фактов"
+  },
+  {
+   "id": 3003,
+   "name": "Editor",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 3004,
+   "name": "UX Designer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 3005,
+   "name": "Product Manager",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 4,
+   "health": 5,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 3006,
+   "name": "QA Lead",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 5,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3007,
+   "name": "Release Manager",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 5,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 3008,
+   "name": "Incident Responder",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 3: реагирует сразу"
+  },
+  {
+   "id": 3009,
+   "name": "Log Analyst",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 3010,
+   "name": "Migration Specialist",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 4,
+   "health": 6,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 3011,
+   "name": "Integration Builder",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 3012,
+   "name": "Schema Designer",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 4,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 3013,
+   "name": "Benchmark Runner",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 3,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3014,
+   "name": "Cost Analyst",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 3015,
+   "name": "Compliance Officer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 2,
+   "health": 6,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 3: не пропустит нарушение"
+  },
+  {
+   "id": 3016,
+   "name": "Onboarding Guide",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "battlecry_draw"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3017,
+   "name": "Ticket Triage",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 2,
+   "health": 2,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3018,
+   "name": "DevOps Engineer",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 5,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ],
+   "note": "батч 3"
+  },
+  {
+   "id": 3019,
+   "name": "SRE",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 4,
+   "health": 6,
+   "keywords": [
+    "taunt"
+   ],
+   "note": "батч 3: держит надёжность"
+  }
+ ]
+}

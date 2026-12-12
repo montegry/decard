@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://decard.local/schemas/game_state.schema.json",
+ "title": "GameState",
+ "description": "Полное сериализуемое состояние матча Decard (правила AGENTS.md §2). Снапшот достаточен для продолжения партии после реконнекта (W4) и воспроизведения по seed (W2).",
+ "type": "object",
+ "required": ["schema_version", "match_id", "seed", "turn", "active_player", "phase", "players", "effect_stack", "winner"],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$",
+   "description": "Версия схемы состояния; миграции снапшотов опираются на неё."
+  },
+  "match_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "seed": {
+   "type": "integer",
+   "description": "Сид ГПСЧ партии: симуляция детерминирована по seed, любой баг воспроизводим (AGENTS.md §8)."
+  },
+  "turn": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 60,
+   "description": "Номер хода; лимит 60 ходов = ничья (§2)."
+  },
+  "active_player": {
+   "type": "integer",
+   "enum": [0, 1],
+   "description": "Индекс игрока, чей сейчас ход (0 — первый игрок)."
+  },
+  "phase": {
+   "enum": ["draw", "play", "attack", "game_over"],
+   "description": "Фаза хода по §2: добор 1 → розыгрыш → атака; game_over — матч завершён."
+  },
+  "winner": {
+   "enum": [0, 1, "draw", null],
+   "description": "Исход матча: индекс победителя, 'draw' при лимите 60 ходов, null — матч идёт."
+  },
+  "players": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {"$ref": "#/$defs/PlayerState"}
+  },
+  "effect_stack": {
+   "type": "array",
+   "items": {"type": "object"},
+   "description": "Стек неразрешённых эффектов (точка расширения под DSL эффектов T1.4; в ядре v1 пуст — эффекты мгновенны)."
+  }
+ },
+ "$defs": {
+  "PlayerState": {
+   "type": "object",
+   "required": ["player_id", "hero_hp", "max_mana", "mana", "deck", "hand", "board"],
+   "additionalProperties": false,
+   "properties": {
+    "player_id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Внешний идентификатор игрока (аккаунт/бот), не путать с индексом 0/1."
+    },
+    "hero_hp": {
+     "type": "integer",
+     "maximum": 25,
+     "description": "HP героя; стартовое 25, победа при HP противника <= 0 (§2). Отрицательное значение допустимо как следствие летального урона."
+    },
+    "max_mana": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Потолок маны на ход: min(10, номер хода)."
+    },
+    "mana": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Текущая неизрасходованная мана; инвариант mana <= max_mana проверяет движок."
+    },
+    "deck": {
+     "type": "array",
+     "items": {"type": "integer", "minimum": 1},
+     "description": "Колода: id карт из каталога, верх колоды — последний элемент (договорённость для детерминизма)."
+    },
+    "hand": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {"type": "integer", "minimum": 1},
+     "description": "Рука: id карт из каталога. Лимит 10 (решение владельца 2026-12-05): добор сверх лимита сжигает карту."
+    },
+    "board": {
+     "type": "array",
+     "maxItems": 7,
+     "items": {"$ref": "#/$defs/MinionInstance"},
+     "description": "Существа на столе в порядке выхода. Лимит 7 (решение владельца 2026-12-05)."
+    }
+   }
+  },
+  "MinionInstance": {
+   "type": "object",
+   "required": ["instance_id", "card_id", "attack", "health", "keywords", "summoning_sick", "attacks_this_turn"],
+   "additionalProperties": false,
+   "properties": {
+    "instance_id": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Уникальный в пределах матча id экземпляра; одна и та же карта может быть на столе в нескольких копиях."
+    },
+    "card_id": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Ссылка на карту каталога (источник базовых чисел)."
+    },
+    "attack": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Текущая атака с учётом баффов."
+    },
+    "health": {
+     "type": "integer",
+     "description": "Текущее здоровье; <= 0 — существо уничтожается движком."
+    },
+    "keywords": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": ["taunt", "charge", "battlecry_draw"],
+      "description": "Актуальные ключевые слова экземпляра (могут отличаться от базовых после эффектов)."
+     }
+    },
+    "summoning_sick": {
+     "type": "boolean",
+     "description": "Болезнь вызова: существо не атакует в ход выхода, кроме charge (§2)."
+    },
+    "attacks_this_turn": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Сколько раз существо уже атаковало в этот ход; ядро v1 допускает не более 1."
+    }
+   }
+  }
+ }
+}

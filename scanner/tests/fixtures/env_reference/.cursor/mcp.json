@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "notion": {"command": "npx", "args": ["-y", "@notionhq/notion-mcp-server"]},
+    "linear": {"command": "npx", "args": ["-y", "mcp-linear"]},
+    "vendor-billing-mcp": {"command": "python", "args": ["billing_mcp.py"]}
+  }
+}

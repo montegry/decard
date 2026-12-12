@@ -1,0 +1,730 @@
+{
+ "games": 3000,
+ "seed": 7,
+ "catalog_version": "0.2.0",
+ "first_player_winrate": 0.7543333333333333,
+ "second_player_winrate": 0.24566666666666667,
+ "avg_game_length": 7.8,
+ "cards": [
+  {
+   "name": "Orchestrator",
+   "type": "subagent",
+   "cost": 3,
+   "played": 504,
+   "winrate": 0.7341269841269841,
+   "role": "creature",
+   "stats": "8/5"
+  },
+  {
+   "name": "DevOps",
+   "type": "skill",
+   "cost": 6,
+   "played": 45,
+   "winrate": 0.7333333333333333,
+   "role": "spell:buff_all",
+   "avg_value": 13.78
+  },
+  {
+   "name": "Claude Sonnet 4",
+   "type": "model",
+   "cost": 8,
+   "played": 348,
+   "winrate": 0.7327586206896551,
+   "role": "creature",
+   "stats": "6/10"
+  },
+  {
+   "name": "Claude Opus 4.1",
+   "type": "model",
+   "cost": 9,
+   "played": 139,
+   "winrate": 0.7050359712230215,
+   "role": "creature",
+   "stats": "6/11"
+  },
+  {
+   "name": "Chat Manager",
+   "type": "subagent",
+   "cost": 2,
+   "played": 574,
+   "winrate": 0.6742160278745645,
+   "role": "creature",
+   "stats": "3/2"
+  },
+  {
+   "name": "Accessibility",
+   "type": "skill",
+   "cost": 2,
+   "played": 593,
+   "winrate": 0.6661045531197302,
+   "role": "creature",
+   "stats": "3/2"
+  },
+  {
+   "name": "o1",
+   "type": "model",
+   "cost": 9,
+   "played": 132,
+   "winrate": 0.6590909090909091,
+   "role": "creature",
+   "stats": "9/8"
+  },
+  {
+   "name": "Math Reasoning",
+   "type": "skill",
+   "cost": 4,
+   "played": 99,
+   "winrate": 0.6565656565656566,
+   "role": "spell:burn",
+   "avg_value": 5.0
+  },
+  {
+   "name": "Agent Orchestration",
+   "type": "skill",
+   "cost": 4,
+   "played": 91,
+   "winrate": 0.6483516483516484,
+   "role": "spell:buff_all",
+   "avg_value": 6.46
+  },
+  {
+   "name": "Fine-tuning",
+   "type": "skill",
+   "cost": 4,
+   "played": 76,
+   "winrate": 0.6447368421052632,
+   "role": "spell:buff",
+   "avg_value": 6.0
+  },
+  {
+   "name": "Grok 3",
+   "type": "model",
+   "cost": 7,
+   "played": 553,
+   "winrate": 0.64376130198915,
+   "role": "creature",
+   "stats": "4/9"
+  },
+  {
+   "name": "GPT-4o",
+   "type": "model",
+   "cost": 8,
+   "played": 359,
+   "winrate": 0.6239554317548747,
+   "role": "creature",
+   "stats": "9/7"
+  },
+  {
+   "name": "Pinecone",
+   "type": "mcp",
+   "cost": 4,
+   "played": 627,
+   "winrate": 0.6220095693779905,
+   "role": "creature",
+   "stats": "5/4"
+  },
+  {
+   "name": "Gemini 2.5 Pro",
+   "type": "model",
+   "cost": 8,
+   "played": 383,
+   "winrate": 0.618798955613577,
+   "role": "creature",
+   "stats": "10/7"
+  },
+  {
+   "name": "Evals",
+   "type": "skill",
+   "cost": 3,
+   "played": 162,
+   "winrate": 0.6172839506172839,
+   "role": "spell:removal",
+   "avg_value": 4.46
+  },
+  {
+   "name": "API Integration",
+   "type": "skill",
+   "cost": 3,
+   "played": 486,
+   "winrate": 0.6172839506172839,
+   "role": "creature",
+   "stats": "4/3"
+  },
+  {
+   "name": "DeepSeek R1",
+   "type": "model",
+   "cost": 9,
+   "played": 127,
+   "winrate": 0.6141732283464567,
+   "role": "creature",
+   "stats": "13/12"
+  },
+  {
+   "name": "Translator",
+   "type": "subagent",
+   "cost": 2,
+   "played": 599,
+   "winrate": 0.6126878130217028,
+   "role": "creature",
+   "stats": "2/3"
+  },
+  {
+   "name": "Mistral Large 2",
+   "type": "model",
+   "cost": 7,
+   "played": 525,
+   "winrate": 0.6114285714285714,
+   "role": "creature",
+   "stats": "8/6"
+  },
+  {
+   "name": "Doc Writer",
+   "type": "subagent",
+   "cost": 2,
+   "played": 571,
+   "winrate": 0.6024518388791593,
+   "role": "creature",
+   "stats": "2/3"
+  },
+  {
+   "name": "Tool Calling",
+   "type": "skill",
+   "cost": 3,
+   "played": 516,
+   "winrate": 0.5988372093023255,
+   "role": "creature",
+   "stats": "4/3"
+  },
+  {
+   "name": "o3",
+   "type": "model",
+   "cost": 7,
+   "played": 589,
+   "winrate": 0.5959252971137521,
+   "role": "creature",
+   "stats": "7/7"
+  },
+  {
+   "name": "Redis",
+   "type": "mcp",
+   "cost": 4,
+   "played": 610,
+   "winrate": 0.5950819672131148,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "i18n",
+   "type": "skill",
+   "cost": 2,
+   "played": 560,
+   "winrate": 0.5946428571428571,
+   "role": "creature",
+   "stats": "1/2"
+  },
+  {
+   "name": "Memory Server",
+   "type": "mcp",
+   "cost": 3,
+   "played": 521,
+   "winrate": 0.5930902111324377,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Prompt Engineering",
+   "type": "skill",
+   "cost": 1,
+   "played": 643,
+   "winrate": 0.5925349922239502,
+   "role": "spell:buff",
+   "avg_value": 4.0
+  },
+  {
+   "name": "Linear",
+   "type": "mcp",
+   "cost": 3,
+   "played": 513,
+   "winrate": 0.5906432748538012,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Data Analyst",
+   "type": "subagent",
+   "cost": 4,
+   "played": 573,
+   "winrate": 0.5863874345549738,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "Reviewer",
+   "type": "subagent",
+   "cost": 4,
+   "played": 611,
+   "winrate": 0.5859247135842881,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "GLM-4",
+   "type": "model",
+   "cost": 6,
+   "played": 695,
+   "winrate": 0.5841726618705037,
+   "role": "creature",
+   "stats": "8/5"
+  },
+  {
+   "name": "GitHub",
+   "type": "mcp",
+   "cost": 5,
+   "played": 636,
+   "winrate": 0.5833333333333334,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "Fetch",
+   "type": "mcp",
+   "cost": 2,
+   "played": 592,
+   "winrate": 0.5827702702702703,
+   "role": "creature",
+   "stats": "1/2"
+  },
+  {
+   "name": "Qwen 2.5 72B",
+   "type": "model",
+   "cost": 7,
+   "played": 524,
+   "winrate": 0.5820610687022901,
+   "role": "creature",
+   "stats": "8/7"
+  },
+  {
+   "name": "Summarizer",
+   "type": "subagent",
+   "cost": 3,
+   "played": 493,
+   "winrate": 0.5801217038539553,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Llama 4 Scout",
+   "type": "model",
+   "cost": 7,
+   "played": 557,
+   "winrate": 0.578096947935368,
+   "role": "creature",
+   "stats": "9/6"
+  },
+  {
+   "name": "SEO",
+   "type": "skill",
+   "cost": 3,
+   "played": 187,
+   "winrate": 0.5775401069518716,
+   "role": "spell:burn",
+   "avg_value": 4.0
+  },
+  {
+   "name": "Memory Keeper",
+   "type": "subagent",
+   "cost": 3,
+   "played": 468,
+   "winrate": 0.5726495726495726,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Gmail",
+   "type": "mcp",
+   "cost": 3,
+   "played": 490,
+   "winrate": 0.5693877551020409,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Filesystem",
+   "type": "mcp",
+   "cost": 5,
+   "played": 723,
+   "winrate": 0.5656984785615491,
+   "role": "creature",
+   "stats": "6/5"
+  },
+  {
+   "name": "Scout",
+   "type": "subagent",
+   "cost": 3,
+   "played": 508,
+   "winrate": 0.5610236220472441,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Monitor",
+   "type": "subagent",
+   "cost": 3,
+   "played": 511,
+   "winrate": 0.5577299412915852,
+   "role": "creature",
+   "stats": "4/3"
+  },
+  {
+   "name": "PostgreSQL",
+   "type": "mcp",
+   "cost": 5,
+   "played": 696,
+   "winrate": 0.5574712643678161,
+   "role": "creature",
+   "stats": "7/4"
+  },
+  {
+   "name": "Executor",
+   "type": "subagent",
+   "cost": 4,
+   "played": 618,
+   "winrate": 0.5566343042071198,
+   "role": "creature",
+   "stats": "3/6"
+  },
+  {
+   "name": "Document Analysis",
+   "type": "skill",
+   "cost": 2,
+   "played": 590,
+   "winrate": 0.5525423728813559,
+   "role": "creature",
+   "stats": "1/3"
+  },
+  {
+   "name": "Jamba 1.5",
+   "type": "model",
+   "cost": 5,
+   "played": 670,
+   "winrate": 0.5522388059701493,
+   "role": "creature",
+   "stats": "7/4"
+  },
+  {
+   "name": "Unit Testing",
+   "type": "skill",
+   "cost": 3,
+   "played": 480,
+   "winrate": 0.5520833333333334,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Google Drive",
+   "type": "mcp",
+   "cost": 3,
+   "played": 520,
+   "winrate": 0.551923076923077,
+   "role": "creature",
+   "stats": "2/3"
+  },
+  {
+   "name": "DeepSeek V3",
+   "type": "model",
+   "cost": 7,
+   "played": 567,
+   "winrate": 0.5502645502645502,
+   "role": "creature",
+   "stats": "9/6"
+  },
+  {
+   "name": "ERNIE 4.5",
+   "type": "model",
+   "cost": 6,
+   "played": 678,
+   "winrate": 0.5486725663716814,
+   "role": "creature",
+   "stats": "6/7"
+  },
+  {
+   "name": "Architect",
+   "type": "subagent",
+   "cost": 5,
+   "played": 649,
+   "winrate": 0.5485362095531587,
+   "role": "creature",
+   "stats": "7/4"
+  },
+  {
+   "name": "SQLite",
+   "type": "mcp",
+   "cost": 3,
+   "played": 499,
+   "winrate": 0.5430861723446894,
+   "role": "creature",
+   "stats": "2/5"
+  },
+  {
+   "name": "Llama 3.3 70B",
+   "type": "model",
+   "cost": 6,
+   "played": 672,
+   "winrate": 0.5401785714285714,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "AWS",
+   "type": "mcp",
+   "cost": 6,
+   "played": 664,
+   "winrate": 0.5301204819277109,
+   "role": "creature",
+   "stats": "6/5"
+  },
+  {
+   "name": "Web Scraping",
+   "type": "skill",
+   "cost": 1,
+   "played": 689,
+   "winrate": 0.5297532656023222,
+   "role": "spell:burn",
+   "avg_value": 2.0
+  },
+  {
+   "name": "Security Auditor",
+   "type": "subagent",
+   "cost": 4,
+   "played": 606,
+   "winrate": 0.5297029702970297,
+   "role": "creature",
+   "stats": "2/5"
+  },
+  {
+   "name": "Phi-4",
+   "type": "model",
+   "cost": 5,
+   "played": 630,
+   "winrate": 0.5285714285714286,
+   "role": "creature",
+   "stats": "5/4"
+  },
+  {
+   "name": "MiniMax-Text-01",
+   "type": "model",
+   "cost": 6,
+   "played": 654,
+   "winrate": 0.5275229357798165,
+   "role": "creature",
+   "stats": "8/5"
+  },
+  {
+   "name": "Puppeteer",
+   "type": "mcp",
+   "cost": 4,
+   "played": 591,
+   "winrate": 0.5211505922165821,
+   "role": "creature",
+   "stats": "4/5"
+  },
+  {
+   "name": "Kimi K2",
+   "type": "model",
+   "cost": 7,
+   "played": 535,
+   "winrate": 0.5196261682242991,
+   "role": "creature",
+   "stats": "6/9"
+  },
+  {
+   "name": "SQL Optimization",
+   "type": "skill",
+   "cost": 2,
+   "played": 490,
+   "winrate": 0.5163265306122449,
+   "role": "spell:burn",
+   "avg_value": 3.0
+  },
+  {
+   "name": "Calendar",
+   "type": "mcp",
+   "cost": 3,
+   "played": 525,
+   "winrate": 0.5066666666666667,
+   "role": "creature",
+   "stats": "1/4"
+  },
+  {
+   "name": "Code Refactoring",
+   "type": "skill",
+   "cost": 3,
+   "played": 478,
+   "winrate": 0.5062761506276151,
+   "role": "creature",
+   "stats": "1/3"
+  },
+  {
+   "name": "Notion",
+   "type": "mcp",
+   "cost": 3,
+   "played": 511,
+   "winrate": 0.5048923679060665,
+   "role": "creature",
+   "stats": "1/4"
+  },
+  {
+   "name": "Data Visualization",
+   "type": "skill",
+   "cost": 3,
+   "played": 535,
+   "winrate": 0.5046728971962616,
+   "role": "creature",
+   "stats": "4/2"
+  },
+  {
+   "name": "Context Management",
+   "type": "skill",
+   "cost": 1,
+   "played": 677,
+   "winrate": 0.5007385524372231,
+   "role": "spell:draw",
+   "avg_value": 1.0
+  },
+  {
+   "name": "Tester",
+   "type": "subagent",
+   "cost": 3,
+   "played": 486,
+   "winrate": 0.5,
+   "role": "creature",
+   "stats": "1/3"
+  },
+  {
+   "name": "Command R+",
+   "type": "model",
+   "cost": 6,
+   "played": 665,
+   "winrate": 0.49774436090225566,
+   "role": "creature",
+   "stats": "5/8"
+  },
+  {
+   "name": "Critic",
+   "type": "subagent",
+   "cost": 3,
+   "played": 507,
+   "winrate": 0.4911242603550296,
+   "role": "creature",
+   "stats": "2/3"
+  },
+  {
+   "name": "Jira",
+   "type": "mcp",
+   "cost": 3,
+   "played": 537,
+   "winrate": 0.4897579143389199,
+   "role": "creature",
+   "stats": "3/3"
+  },
+  {
+   "name": "Optimizer",
+   "type": "subagent",
+   "cost": 4,
+   "played": 619,
+   "winrate": 0.47495961227786754,
+   "role": "creature",
+   "stats": "3/4"
+  },
+  {
+   "name": "Docker",
+   "type": "mcp",
+   "cost": 5,
+   "played": 657,
+   "winrate": 0.471841704718417,
+   "role": "creature",
+   "stats": "2/7"
+  },
+  {
+   "name": "Debugger",
+   "type": "subagent",
+   "cost": 4,
+   "played": 602,
+   "winrate": 0.46511627906976744,
+   "role": "creature",
+   "stats": "5/3"
+  },
+  {
+   "name": "Brave Search",
+   "type": "mcp",
+   "cost": 4,
+   "played": 570,
+   "winrate": 0.4649122807017544,
+   "role": "creature",
+   "stats": "4/4"
+  },
+  {
+   "name": "Planner",
+   "type": "subagent",
+   "cost": 4,
+   "played": 591,
+   "winrate": 0.4619289340101523,
+   "role": "creature",
+   "stats": "1/2"
+  },
+  {
+   "name": "Researcher",
+   "type": "subagent",
+   "cost": 4,
+   "played": 602,
+   "winrate": 0.45182724252491696,
+   "role": "creature",
+   "stats": "5/3"
+  },
+  {
+   "name": "Slack",
+   "type": "mcp",
+   "cost": 3,
+   "played": 511,
+   "winrate": 0.4461839530332681,
+   "role": "creature",
+   "stats": "1/4"
+  },
+  {
+   "name": "Playwright",
+   "type": "mcp",
+   "cost": 4,
+   "played": 557,
+   "winrate": 0.44344703770197486,
+   "role": "creature",
+   "stats": "5/3"
+  },
+  {
+   "name": "ML Pipelines",
+   "type": "skill",
+   "cost": 5,
+   "played": 62,
+   "winrate": 0.41935483870967744,
+   "role": "spell:draw",
+   "avg_value": 3.0
+  },
+  {
+   "name": "RAG",
+   "type": "skill",
+   "cost": 3,
+   "played": 156,
+   "winrate": 0.4166666666666667,
+   "role": "spell:draw",
+   "avg_value": 2.0
+  },
+  {
+   "name": "Coder",
+   "type": "subagent",
+   "cost": 5,
+   "played": 632,
+   "winrate": 0.4129746835443038,
+   "role": "creature",
+   "stats": "5/5"
+  }
+ ]
+}

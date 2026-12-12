@@ -1,0 +1,156 @@
+# Decard — арт-промпты: UI-ВИЗУАЛ (не карты)
+# Всё, что видит игрок помимо карт: стол, рубашки, иконки, рамки, экраны.
+# Стиль держим общий с картами: тёмный градиент, золото, neon-свечение.
+# Иконки — на прозрачном/однотонном фоне (для вырезания), без текста.
+
+[UI-001] Игровой стол (фон доски)
+wide fantasy-sci-fi game board table surface viewed from above, dark obsidian
+with golden circuit-like inlays dividing two player halves, glowing mana
+channels along the edges, subtle nebula in the depths, consistent with
+trading card game art direction, dark gradient, no text, no letters, 16:9
+
+[UI-002] Рубашка карты
+card back design, ornate golden frame around a glowing AI-core emblem
+(circuit brain inside a diamond), dark gradient background, violet and
+blue-white glow accents, symmetrical, no text, no letters, vertical 3:4
+
+[UI-003] Логотип игры
+emblem logo for "Decard": a stylized neural-network star inside an
+ornate golden hexagon, violet-turquoise glow, dark background, centered,
+badge style, no text, no letters, square 1:1
+
+[UI-004] Мана-кристалл (полный)
+a single luminous blue crystal gem, faceted, inner light swirling,
+game UI icon, centered, dark or transparent background, no text, square 1:1
+
+[UI-005] Мана-кристалл (пустой)
+the same blue crystal gem but dimmed, cracked and grey, inner light gone,
+game UI icon, centered, dark or transparent background, no text, square 1:1
+
+[UI-006] Иконка атаки (меч)
+crossed glowing amber sword icon, bold silhouette, game UI style,
+golden-orange glow, dark or transparent background, no text, square 1:1
+
+[UI-007] Иконка здоровья (сердце)
+glowing green heart icon with a shield outline, bold silhouette, game UI
+style, soft green glow, dark or transparent background, no text, square 1:1
+
+[UI-008] Иконка taunt (башенный щит)
+massive tower shield icon with a glowing golden wall-rune, bold silhouette,
+game UI style, dark or transparent background, no text, square 1:1
+
+[UI-009] Иконка charge (молния)
+a lightning bolt wrapped around a winged boot, bold silhouette, game UI
+style, turquoise glow, dark or transparent background, no text, square 1:1
+
+[UI-010] Иконка battlecry_draw (свиток)
+an unfurling scroll releasing a stream of glowing cards, bold silhouette,
+game UI style, violet glow, dark or transparent background, no text, square 1:1
+
+[UI-011] Рамка редкости common
+empty ornate card frame overlay, silver-blue metal filigree, soft blue-white
+inner glow, transparent center, vertical 3:4, no text
+
+[UI-012] Рамка редкости uncommon
+empty ornate card frame overlay, turquoise crystal filigree, turquoise inner
+glow, transparent center, vertical 3:4, no text
+
+[UI-013] Рамка редкости rare
+empty ornate card frame overlay, violet amethyst filigree, violet inner
+glow, transparent center, vertical 3:4, no text
+
+[UI-014] Рамка редкости legendary
+empty ornate card frame overlay, molten gold filigree with gem inlays,
+golden inner glow, transparent center, vertical 3:4, no text
+
+[UI-015] Аватар игрока (герой)
+bust portrait of a cyber-mage player avatar, hooded figure with glowing
+circuit tattoos, confident expression, dark gradient background, golden
+frame arc at the bottom, no text, square 1:1
+
+[UI-016] Аватар бота (оппонент)
+bust portrait of a robotic opponent avatar, sleek chrome head with a single
+glowing violet eye, dark gradient background, golden frame arc at the
+bottom, no text, square 1:1
+
+[UI-017] Экран победы
+victory banner background, golden laurel wreath exploding into light
+particles over a dark celebratory sky, space reserved in center for text,
+trading card game style, no text, no letters, 16:9
+
+[UI-018] Экран поражения
+defeat background, shattered dark crystal dissolving into grey mist,
+a faint hopeful ember in the center, space reserved for text, trading card
+game style, no text, no letters, 16:9
+
+[UI-019] Фон лобби/меню
+main menu background, a vast cosmic library of floating glowing cards
+around a central table, depth of field, dark gradient with golden accents,
+space reserved at center for menu items, no text, 16:9
+
+[UI-020] Кнопка «конец хода» (плашка)
+ornate golden UI button plate, elongated hexagonal shape, glowing amber
+core, empty center for label, dark background, no text, wide 3:1
+
+[UI-021] Плашка атаки (поле под значок и число атаки существа)
+small horizontal game UI stat plaque for creature ATTACK, ornate golden
+oval-shield badge with an embossed crossed-swords emblem in the center,
+warm amber metal with glowing edges, empty polished center area reserved
+for a number, vibrant digital painting, trading card game interface
+element, pure black background for cutout, no text, no numbers, no
+letters, horizontal 2:1
+
+[UI-022] Плашка здоровья (поле под значок и число здоровья существа)
+small horizontal game UI stat plaque for creature HEALTH, ornate golden
+oval-shield badge with an embossed heart emblem in the center, deep ruby
+red enamel with glowing edges, empty polished center area reserved for a
+number, vibrant digital painting, trading card game interface element,
+pure black background for cutout, no text, no numbers, no letters,
+horizontal 2:1
+
+# --- Кнопки интерфейса (концепция v2, 2026-12-06) ---
+# Единый стиль с рамками карт: тёмный металл + золото, пустой центр под текст.
+# Фон чисто чёрный (для вырезания по альфе), надписи клиент рисует сам.
+# Состояния hover/pressed/disabled делаются в CSS поверх базовой текстуры.
+
+[UI-023] Кнопка основная (primary: «Играть», «В лобби»)
+wide rectangular game UI button with softly rounded corners, dark obsidian
+metal plate with ornate golden trim along the edges, subtle amber inner
+glow, empty polished center area reserved for a label, vibrant digital
+painting, trading card game interface element, pure black background for
+cutout, no text, no letters, wide 3:1
+
+[UI-024] Кнопка вторичная (secondary: «Правила», «Назад»)
+wide rectangular game UI button with softly rounded corners, dark steel
+plate with thin silver-blue trim, calm cool glow, empty polished center
+area reserved for a label, vibrant digital painting, trading card game
+interface element, pure black background for cutout, no text, no letters,
+wide 3:1
+
+[UI-025] Кнопка опасная (danger: «Сдаться», «Завершить партию»)
+wide rectangular game UI button with softly rounded corners, dark iron
+plate with deep ruby red enamel inlays and warning-orange glowing seams,
+empty polished center area reserved for a label, vibrant digital painting,
+trading card game interface element, pure black background for cutout,
+no text, no letters, wide 3:1
+
+[UI-026] Кнопка-иконка малая (квадрат: «?», шестерёнка настроек)
+small square game UI icon button, dark obsidian metal with ornate golden
+corner rivets and a thin glowing rim, empty raised center medallion
+reserved for a symbol, vibrant digital painting, trading card game
+interface element, pure black background for cutout, no text, no letters,
+square 1:1
+
+[UI-027] Таб/переключатель лобби («Игра», «Коллекция», «Комната»)
+elongated game UI tab button, slightly tapered banner shape, dark obsidian
+metal with golden bottom edge that glows when active, empty center area
+reserved for a short label, vibrant digital painting, trading card game
+interface element, pure black background for cutout, no text, no letters,
+wide 3:1
+
+[UI-028] Плашка-панель модального окна (фон попапов: правила, комната)
+large ornate game UI panel plate, dark obsidian with golden filigree
+border and corner ornaments, calm dark inner area reserved for content,
+subtle violet ambient glow, vibrant digital painting, trading card game
+interface element, pure black background for cutout, no text, no letters,
+vertical 4:5

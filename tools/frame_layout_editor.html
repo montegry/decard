@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Decard — редактор зон рамок</title>
+<style>
+  :root { --bg:#0b0d18; --panel:#171b2e; --line:#2a2f45; --ink:#e8ecf8;
+          --gold:#e8c56a; --teal:#4dd0a0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
+  header { padding:10px 16px; border-bottom:1px solid var(--line);
+           display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; color:var(--gold); }
+  header .hint { opacity:.75; font-size:12.5px; }
+  main { display:flex; gap:16px; padding:16px; align-items:flex-start; }
+  #side { width:340px; flex:none; background:var(--panel);
+          border:1px solid var(--line); border-radius:12px; padding:12px; }
+  #side h2 { font-size:13px; margin:10px 0 6px; color:var(--gold); }
+  #frames { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  #frames button { font-size:11px; padding:4px 6px; border-radius:7px;
+    border:1px solid var(--line); background:#10142a; color:var(--ink);
+    cursor:pointer; text-align:left; }
+  #frames button.sel { border-color:var(--gold); color:var(--gold); }
+  #frames button.has-ovr::after { content:" ●"; color:var(--teal); }
+  #modeRow { margin:8px 0; display:flex; gap:8px; align-items:center;
+             font-size:12.5px; flex-wrap:wrap; }
+  #copyRow { display:flex; gap:6px; margin:0 0 8px; }
+  #copyRow .btn { font-size:11px; padding:5px 8px; flex:1; }
+  table.zones { width:100%; border-collapse:collapse; font-size:12px; }
+  table.zones td, table.zones th { padding:2px 3px; }
+  table.zones th { text-align:left; opacity:.7; font-weight:600; }
+  table.zones input { width:52px; background:#0e1226; color:var(--ink);
+    border:1px solid var(--line); border-radius:5px; padding:2px 4px;
+    font-size:12px; }
+  table.zones tr.sel td { color:var(--teal); }
+  table.zones tr td:first-child { cursor:pointer; }
+  .btn { padding:7px 12px; border-radius:9px; border:1px solid var(--gold);
+         background:#232842; color:var(--gold); cursor:pointer;
+         font-weight:700; font-size:13px; }
+  .btn.sec { border-color:var(--line); color:var(--ink); }
+  .btn.dan { border-color:#c05555; color:#ff9a8a; }
+  #actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  #stage { position:relative; user-select:none; }
+  #card { position:relative; width:375px; height:500px;
+          background:
+            repeating-conic-gradient(#1a1f38 0 25%, #12162c 0 50%) 0 0/24px 24px;
+          border-radius:8px; }
+  #frameImg { position:absolute; inset:0; width:100%; height:100%;
+              pointer-events:none; }
+  .zone { position:absolute; border:2px solid; border-radius:3px;
+          cursor:move; font-size:10px; font-weight:700; }
+  .zone.sel { z-index:10; border-style:solid; box-shadow:0 0 0 2px #fff4; }
+  .zone .tag { position:absolute; top:-16px; left:-2px; white-space:nowrap;
+               text-shadow:0 1px 2px #000; pointer-events:none; }
+  .zone .txt { position:absolute; inset:0; display:flex; align-items:center;
+               justify-content:center; overflow:hidden; text-align:center;
+               color:#fff; text-shadow:0 1px 3px #000; pointer-events:none; }
+  .zone .rz { position:absolute; right:-7px; bottom:-7px; width:12px;
+              height:12px; background:#fff; border:2px solid #000;
+              border-radius:50%; cursor:nwse-resize; }
+  #status { padding:0 16px 12px; font-size:12.5px; color:var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Редактор зон рамок (frame_layout.json)</h1>
+  <span class="hint">У каждой рамки СВОЙ маппинг: по умолчанию правится
+    выбранная рамка. «общие → во все рамки» — стартовая разметка всех 16.
+    Тяните зону мышью, за белый кружок — размер. «Скачать JSON» → заменить
+    <code>data/frame_layout.json</code> и обновить клиент (F5).</span>
+</header>
+<main>
+  <div id="side">
+    <h2>Рамка</h2>
+    <div id="frames"></div>
+    <div id="modeRow">
+      <label><input type="radio" name="mode" value="frame" checked> эта рамка</label>
+      <label><input type="radio" name="mode" value="class"> класс</label>
+      <label><input type="radio" name="mode" value="common"> общие</label>
+      <button class="btn dan" id="delOvr" style="display:none">удалить override</button>
+    </div>
+    <div id="copyRow">
+      <button class="btn sec" id="cpAllToFrames" title="Создать/перезаписать индивидуальные зоны всех 16 рамок текущими общими">общие → во все рамки</button>
+      <button class="btn sec" id="cpFrameToClass" title="Скопировать зоны текущей рамки в override всего класса">рамка → весь класс</button>
+    </div>
+    <h2>Зоны (доли 0–1)</h2>
+    <table class="zones" id="zt">
+      <tr><th>зона</th><th>x</th><th>y</th><th>w</th><th>h</th></tr>
+    </table>
+    <div id="actions">
+      <button class="btn" id="dl">Скачать JSON</button>
+      <button class="btn sec" id="cp">Копировать</button>
+      <button class="btn sec" id="resetAll">Сбросить всё к файлу</button>
+    </div>
+  </div>
+  <div id="stage"><div id="card"><img id="frameImg" alt=""></div></div>
+</main>
+<div id="status"></div>
+<script>
+"use strict";
+const CLASSES = ["MODEL", "MCP", "SUBAGENT", "SKILL"];
+const RARS = ["common", "uncommon", "rare", "legendary"];
+const COLORS = { art_window:"#ff00ff", mana:"#50a0ff", class_icon:"#ffc83c",
+                 keywords:"#78ff78", description:"#ff78c8", name:"#ffffff",
+                 attack:"#ff8c28", health:"#ff3c3c" };
+const SAMPLE = { mana:"7", class_icon:"MCP", name:"Имя карты",
+                 attack:"5", health:"4", description:"Текст эффекта карты.",
+                 keywords:"⚡", art_window:"" };
+let base = null;          // файл целиком (version, comment, zones, rules, overrides)
+let work = null;          // рабочая копия {zones, overrides}
+let curFrame = "FRAME-MCP-uncommon";
+let curZone = "mana";
+
+const $ = s => document.querySelector(s);
+const card = $("#card"), frameImg = $("#frameImg"), status = $("#status");
+
+function say(t) { status.textContent = t; }
+
+async function boot() {
+  const r = await fetch("../data/frame_layout.json", { cache: "no-store" });
+  base = await r.json();
+  work = { zones: structuredClone(base.zones),
+           overrides: structuredClone(base.overrides || {}) };
+  buildFrameButtons();
+  buildZoneTable();
+  render();
+  say("загружен data/frame_layout.json (версия " + (base.version || "?") + ")");
+}
+
+const curClass = () => curFrame.split("-")[1];   // FRAME-MCP-uncommon → MCP
+function mode() { return document.querySelector('input[name=mode]:checked').value; }
+
+function effZones() {
+  // как в клиенте: общие ← класс ← конкретная рамка
+  const oc = work.overrides[curClass()];
+  const of = work.overrides[curFrame];
+  return Object.assign(structuredClone(work.zones),
+    (oc && oc.zones) ? structuredClone(oc.zones) : {},
+    (of && of.zones) ? structuredClone(of.zones) : {});
+}
+function editingZones() {
+  // куда пишут правки: общие / override класса / override рамки
+  const m = mode();
+  if (m === "common") return work.zones;
+  const key = m === "class" ? curClass() : curFrame;
+  if (!work.overrides[key]) work.overrides[key] = { zones: {} };
+  const o = work.overrides[key].zones;
+  const eff = effZones();   // стартовая точка = эффективные зоны этой рамки
+  return new Proxy(o, { get: (t, z) => t[z] || (t[z] = structuredClone(eff[z])) });
+}
+
+function buildFrameButtons() {
+  const box = $("#frames"); box.innerHTML = "";
+  for (const c of CLASSES) for (const r of RARS) {
+    const id = `FRAME-${c}-${r}`;
+    const b = document.createElement("button");
+    b.textContent = id.replace("FRAME-", "").toLowerCase();
+    b.dataset.id = id;
+    b.onclick = () => { curFrame = id; syncSel(); render(); };
+    box.appendChild(b);
+  }
+  syncSel();
+}
+function syncSel(keepMode) {
+  document.querySelectorAll("#frames button").forEach(b => {
+    b.classList.toggle("sel", b.dataset.id === curFrame);
+    b.classList.toggle("has-ovr",
+      !!work.overrides[b.dataset.id] || !!work.overrides[b.dataset.id.split("-")[1]]);
+  });
+  frameImg.src = `../client/assets/frames/${curFrame}.webp`;
+  if (!keepMode) {
+    // по умолчанию редактируем САМУ РАМКУ (у каждой рамки свой маппинг);
+    // режим «класс»/«общие» выбирается вручную
+    document.querySelector('input[name=mode][value=frame]').checked = true;
+  }
+  syncDelBtn();
+}
+function syncDelBtn() {
+  const m = mode();
+  const key = m === "class" ? curClass() : m === "frame" ? curFrame : null;
+  $("#delOvr").style.display = key && work.overrides[key] ? "" : "none";
+  $("#delOvr").textContent = key
+    ? `удалить override ${m === "class" ? "класса" : "рамки"}` : "";
+}
+document.querySelectorAll('input[name=mode]').forEach(r =>
+  r.addEventListener("change", () => { syncDelBtn(); render(); }));
+$("#delOvr").onclick = () => {
+  const m = mode();
+  const key = m === "class" ? curClass() : curFrame;
+  delete work.overrides[key];
+  syncSel(); render(); markDirty();
+};
+// общие зоны → индивидуальные overrides всех 16 рамок (стартовая разметка)
+$("#cpAllToFrames").onclick = () => {
+  if (!confirm("Перезаписать индивидуальные зоны ВСЕХ 16 рамок текущими общими?"))
+    return;
+  for (const c of CLASSES) for (const r of RARS)
+    work.overrides[`FRAME-${c}-${r}`] = { zones: structuredClone(work.zones) };
+  syncSel(true); render(); markDirty();
+  say("созданы индивидуальные зоны для всех 16 рамок — теперь правьте каждую");
+};
+// зоны текущей рамки → override всего её класса (4 редкости)
+$("#cpFrameToClass").onclick = () => {
+  work.overrides[curClass()] = { zones: effZones() };
+  syncSel(true); render(); markDirty();
+  say(`зоны ${curFrame} скопированы в override класса ${curClass()}`);
+};
+
+function buildZoneTable() {
+  const t = $("#zt");
+  t.querySelectorAll("tr[data-z]").forEach(tr => tr.remove());
+  for (const z of Object.keys(base.zones)) {
+    const tr = document.createElement("tr");
+    tr.dataset.z = z;
+    tr.innerHTML = `<td style="color:${COLORS[z]}">${z}</td>` +
+      ["x","y","w","h"].map(k =>
+        `<td><input data-k="${k}" step="0.005"></td>`).join("");
+    tr.querySelector("td").onclick = () => { curZone = z; render(); };
+    tr.querySelectorAll("input").forEach(inp => {
+      inp.onchange = () => {
+        const v = parseFloat(inp.value);
+        if (!isFinite(v)) return;
+        editingZones()[z][inp.dataset.k] = Math.min(1, Math.max(0, v));
+        render(); markDirty();
+      };
+    });
+    t.appendChild(tr);
+  }
+}
+
+function syncTable() {
+  const zs = effZones();
+  document.querySelectorAll("#zt tr[data-z]").forEach(tr => {
+    const z = tr.dataset.z, r = zs[z];
+    tr.classList.toggle("sel", z === curZone);
+    tr.querySelectorAll("input").forEach(inp => {
+      inp.value = (+r[inp.dataset.k]).toFixed(3);
+    });
+  });
+}
+
+// ---------------------------------------------------------------- рендер зон
+function render() {
+  card.querySelectorAll(".zone").forEach(e => e.remove());
+  const zs = effZones();
+  const W = card.clientWidth, H = card.clientHeight;
+  for (const [z, r] of Object.entries(zs)) {
+    const d = document.createElement("div");
+    d.className = "zone" + (z === curZone ? " sel" : "");
+    d.dataset.z = z;
+    d.style.cssText = `left:${r.x*W}px;top:${r.y*H}px;width:${r.w*W}px;` +
+                      `height:${r.h*H}px;border-color:${COLORS[z]};` +
+                      `color:${COLORS[z]};background:${COLORS[z]}14;`;
+    const fs = Math.max(8, r.h * H * 0.45);
+    d.innerHTML = `<span class="tag">${z}</span>` +
+      `<span class="txt" style="font-size:${fs}px">${SAMPLE[z]||""}</span>` +
+      `<span class="rz"></span>`;
+    d.addEventListener("mousedown", ev => startDrag(ev, z, false));
+    d.querySelector(".rz").addEventListener("mousedown",
+      ev => { ev.stopPropagation(); startDrag(ev, z, true); });
+    card.appendChild(d);
+  }
+  syncTable();
+}
+
+function startDrag(ev, z, resize) {
+  ev.preventDefault();
+  curZone = z;
+  const ez = editingZones();
+  const r = ez[z];
+  const W = card.clientWidth, H = card.clientHeight;
+  const sx = ev.clientX, sy = ev.clientY;
+  const orig = { ...r };
+  const move = e2 => {
+    const dx = (e2.clientX - sx) / W, dy = (e2.clientY - sy) / H;
+    if (resize) {
+      r.w = clamp(orig.w + dx, 0.02, 1 - r.x);
+      r.h = clamp(orig.h + dy, 0.02, 1 - r.y);
+    } else {
+      r.x = clamp(orig.x + dx, -0.05, 1 - r.w + 0.05);
+      r.y = clamp(orig.y + dy, -0.05, 1 - r.h + 0.05);
+    }
+    render();
+  };
+  const up = () => {
+    window.removeEventListener("mousemove", move);
+    window.removeEventListener("mouseup", up);
+    markDirty();
+  };
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", up);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function markDirty() {
+  syncSel(true);
+  say("изменено — не забудьте «Скачать JSON» и заменить data/frame_layout.json");
+}
+
+// ---------------------------------------------------------------- экспорт
+function exportJson() {
+  return JSON.stringify({ ...base, zones: work.zones,
+                          overrides: work.overrides }, null, 2);
+}
+$("#dl").onclick = () => {
+  const blob = new Blob([exportJson()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "frame_layout.json";
+  a.click();
+  say("скачано — положите файл в data/frame_layout.json, затем F5 в клиенте");
+};
+$("#cp").onclick = async () => {
+  await navigator.clipboard.writeText(exportJson());
+  say("JSON скопирован в буфер обмена");
+};
+$("#resetAll").onclick = () => {
+  work = { zones: structuredClone(base.zones),
+           overrides: structuredClone(base.overrides || {}) };
+  syncSel(); render(); say("сброшено к содержимому файла");
+};
+window.addEventListener("resize", render);
+boot().catch(e => say("ОШИБКА загрузки: " + e.message +
+  " — редактор нужно открывать через сервер (http://localhost:7100/tools/frame_layout_editor.html)"));
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+ "done": 76,
+ "failed": 2,
+ "running": 0,
+ "total": 78,
+ "charged_rub": 624,
+ "errors": [
+  "3003: download failed <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+  "3012: download failed <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+ ]
+}

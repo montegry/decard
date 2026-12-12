@@ -1,0 +1,89 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://decard.local/schemas/effects.schema.json",
+ "title": "Effect",
+ "description": "Один эффект DSL v0.1.0 (ADR-0003): событие -> условие -> действия. События и действия закрыты перечислениями: новый вид эффекта = расширение этой схемы, а не if в движке (AGENTS.md §8).",
+ "type": "object",
+ "required": ["on", "do"],
+ "additionalProperties": false,
+ "properties": {
+  "on": {
+   "enum": ["on_play", "on_attack", "on_death", "on_turn_start", "on_turn_end"],
+   "description": "Событие-триггер: розыгрыш карты, объявление атаки этим существом, гибель этого существа, начало/конец хода контроллера."
+  },
+  "if": {
+   "type": "object",
+   "required": ["field", "op", "value"],
+   "additionalProperties": false,
+   "description": "Необязательное условие срабатывания: сравнение поля состояния с целым числом.",
+   "properties": {
+    "field": {
+     "enum": [
+      "self.attack", "self.health",
+      "controller.board.count", "controller.hand.count", "controller.hero_hp", "controller.mana",
+      "opponent.board.count", "opponent.hand.count", "opponent.hero_hp",
+      "turn"
+     ]
+    },
+    "op": {"enum": ["==", "!=", ">", ">=", "<", "<="]},
+    "value": {"type": "integer"}
+   }
+  },
+  "do": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Список действий, выполняются по порядку.",
+   "items": {
+    "type": "object",
+    "required": ["action"],
+    "oneOf": [
+     {
+      "description": "draw — контроллер добирает n карт.",
+      "properties": {
+       "action": {"const": "draw"},
+       "n": {"type": "integer", "minimum": 1}
+      },
+      "required": ["n"],
+      "additionalProperties": false
+     },
+     {
+      "description": "damage — урон цели (аналог spell burn).",
+      "properties": {
+       "action": {"const": "damage"},
+       "target": {
+        "enum": ["chosen_enemy_character", "chosen_enemy_minion", "chosen_friendly_minion", "all_enemy_minions", "self"]
+       },
+       "amount": {"type": "integer", "minimum": 1}
+      },
+      "required": ["target", "amount"],
+      "additionalProperties": false
+     },
+     {
+      "description": "buff — +atk/+hp цели (аналог spell buff / buff_all).",
+      "properties": {
+       "action": {"const": "buff"},
+       "target": {
+        "enum": ["chosen_friendly_minion", "all_friendly_minions", "self"]
+       },
+       "atk": {"type": "integer"},
+       "hp": {"type": "integer"}
+      },
+      "required": ["target", "atk", "hp"],
+      "additionalProperties": false
+     },
+     {
+      "description": "destroy — уничтожить целевое существо (аналог spell removal).",
+      "properties": {
+       "action": {"const": "destroy"},
+       "target": {
+        "enum": ["chosen_enemy_minion", "chosen_minion", "self"]
+       }
+      },
+      "required": ["target"],
+      "additionalProperties": false
+     }
+    ]
+   }
+  }
+ }
+}

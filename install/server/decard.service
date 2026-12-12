@@ -1,0 +1,16 @@
+[Unit]
+Description=Decard game server (alpha)
+After=network.target
+
+[Service]
+Type=simple
+User=decard
+Group=decard
+WorkingDirectory=/opt/decard
+ExecStart=/opt/decard/.venv/bin/python -m server.app --host 0.0.0.0 --port 8765
+Restart=always
+RestartSec=2
+# журнал: journalctl -u decard -f
+
+[Install]
+WantedBy=multi-user.target

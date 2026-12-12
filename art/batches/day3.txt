@@ -1,0 +1,96 @@
+# Decard — очередь генерации, day3. Модель: gpt-image-2.5-codex (8 ₽/изображение)
+# Изображений: 31; смета: 248 ₽
+
+[4009] CI/CD — common
+an abstract conveyor of light carrying code-parcels through gates of testing-fire into deployment-portals, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4010] Docker Mastery — common
+an abstract fleet of translucent containers sailing in formation on a sea of computation, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4011] Kubernetes Ops — uncommon
+an abstract conductor's podium above a swarm of container-lights arranging themselves into a living grid, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4012] Cloud Architecture — uncommon
+an abstract sky-city of interlinked cloud-spires, data flowing between them as luminous weather, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4013] Security Hardening — common
+an abstract fortress-core being wrapped in layered shields of runic light, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4014] Penetration Testing — common
+an abstract phantom-key probing a luminous fortress wall, weak seams glowing where it tests, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4015] Threat Modeling — common
+an abstract chessboard of light where shadow-pieces of threats are being mapped before they move, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4016] Log Analysis — common
+an abstract river of log-symbols parting to reveal a single golden anomaly, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4017] Performance Profiling — common
+an abstract heartbeat-graph of light pulsing through a machine-shaped constellation, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4018] Load Testing — common
+an abstract dam of light holding back a rising flood of request-particles, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4019] Chaos Engineering — common
+an abstract storm being deliberately released into an orderly light-machine, which adapts and re-knits, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4020] Documentation — common
+an abstract open book of light, pages writing themselves into clear glowing diagrams, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4021] Technical Writing — common
+an abstract quill of light turning chaotic sparks into ordered lines of meaning, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4022] UX Writing — common
+an abstract interface-panel whose words bloom into friendly guiding lights, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4023] Localization QA — common
+an abstract globe of text-streams, phrases shifting between scripts as mismatches flash gold, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4024] Accessibility Audit — common
+an abstract beam of inclusive light revealing hidden ramps and symbols across a crystalline interface, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4025] SEO Audit — common
+an abstract lighthouse beam sweeping a dark ocean of pages, lifting the most relevant ones upward, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4026] Content Strategy — common
+an abstract garden of content-seeds arranged into a blooming pattern by a gardener's light, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4027] Data Cleaning — common
+an abstract cascade of muddy data-drops passing through a sieve of light, emerging clear, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4028] Feature Engineering — common
+an abstract alchemist's crucible distilling raw data-ore into gleaming feature-crystals, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4029] Model Evaluation — common
+an abstract arena where candidate model-spirits are weighed on scales of metrics, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4030] Prompt Optimization — common
+an abstract spiral of words tightening into a single radiant imperative, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4031] Chain-of-Thought — common
+an abstract chain of glowing reasoning-links stretching step by step toward a bright conclusion, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4032] Few-shot Prompting — common
+an abstract handful of example-sparks igniting a full pattern of answers, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4033] Structured Output — common
+an abstract freeform mist condensing into a perfect crystalline schema, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4034] JSON Mode — common
+an abstract cascade of symbols snapping into braces and brackets of golden light, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4035] Function Calling Patterns — common
+an abstract switchboard of light routing intent-signals into labeled function-sockets, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4036] Agent Planning — common
+an abstract map of branching futures, one path lighting up as the plan, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4037] Multi-Agent Coordination — uncommon
+an abstract constellation of agent-stars exchanging beams of light in perfect synchrony, turquoise uncommon glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4038] Self-Critique — common
+an abstract mirror of light in which a thought-form examines and refines itself, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+
+[4039] Context Compression — common
+an abstract press of light folding a vast scroll of context into a small radiant capsule, soft blue-white common glow, trading card game illustration, consistent art direction, vibrant digital painting, dark gradient background, space reserved at bottom for name/stats, ornate golden frame, no text, no letters, vertical 3:4
+

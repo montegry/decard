@@ -1,0 +1,807 @@
+{
+ "version": "0.2.0",
+ "cards": [
+  {
+   "id": 1,
+   "name": "GPT-4o",
+   "type": "model",
+   "cost": 8,
+   "attack": 9,
+   "health": 7,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "o1",
+   "type": "model",
+   "cost": 9,
+   "attack": 9,
+   "health": 8,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "o3",
+   "type": "model",
+   "cost": 7,
+   "attack": 7,
+   "health": 7,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Claude Sonnet 4",
+   "type": "model",
+   "cost": 8,
+   "attack": 6,
+   "health": 10,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Claude Opus 4.1",
+   "type": "model",
+   "cost": 9,
+   "attack": 6,
+   "health": 11,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Gemini 2.5 Pro",
+   "type": "model",
+   "cost": 8,
+   "attack": 10,
+   "health": 7,
+   "keywords": []
+  },
+  {
+   "id": 7,
+   "name": "Llama 3.3 70B",
+   "type": "model",
+   "cost": 6,
+   "attack": 4,
+   "health": 5,
+   "keywords": [
+    "charge",
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Llama 4 Scout",
+   "type": "model",
+   "cost": 7,
+   "attack": 9,
+   "health": 6,
+   "keywords": []
+  },
+  {
+   "id": 9,
+   "name": "DeepSeek R1",
+   "type": "model",
+   "cost": 9,
+   "attack": 13,
+   "health": 12,
+   "keywords": []
+  },
+  {
+   "id": 10,
+   "name": "DeepSeek V3",
+   "type": "model",
+   "cost": 7,
+   "attack": 9,
+   "health": 6,
+   "keywords": []
+  },
+  {
+   "id": 11,
+   "name": "Mistral Large 2",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 6,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Grok 3",
+   "type": "model",
+   "cost": 7,
+   "attack": 4,
+   "health": 9,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Qwen 2.5 72B",
+   "type": "model",
+   "cost": 7,
+   "attack": 8,
+   "health": 7,
+   "keywords": []
+  },
+  {
+   "id": 14,
+   "name": "Kimi K2",
+   "type": "model",
+   "cost": 7,
+   "attack": 6,
+   "health": 9,
+   "keywords": []
+  },
+  {
+   "id": 15,
+   "name": "Command R+",
+   "type": "model",
+   "cost": 6,
+   "attack": 5,
+   "health": 8,
+   "keywords": []
+  },
+  {
+   "id": 16,
+   "name": "GLM-4",
+   "type": "model",
+   "cost": 6,
+   "attack": 8,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 17,
+   "name": "Phi-4",
+   "type": "model",
+   "cost": 5,
+   "attack": 5,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "ERNIE 4.5",
+   "type": "model",
+   "cost": 6,
+   "attack": 6,
+   "health": 7,
+   "keywords": []
+  },
+  {
+   "id": 19,
+   "name": "MiniMax-Text-01",
+   "type": "model",
+   "cost": 6,
+   "attack": 8,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 20,
+   "name": "Jamba 1.5",
+   "type": "model",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 21,
+   "name": "Filesystem",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 6,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 22,
+   "name": "Brave Search",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 4,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Fetch",
+   "type": "mcp",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "taunt",
+    "charge"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "GitHub",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 4,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "PostgreSQL",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 26,
+   "name": "SQLite",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 2,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 27,
+   "name": "Slack",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Puppeteer",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 29,
+   "name": "Playwright",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Memory Server",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 31,
+   "name": "Pinecone",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 5,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 32,
+   "name": "Docker",
+   "type": "mcp",
+   "cost": 5,
+   "attack": 2,
+   "health": 7,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "AWS",
+   "type": "mcp",
+   "cost": 6,
+   "attack": 6,
+   "health": 5,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Google Drive",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Notion",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Linear",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 37,
+   "name": "Jira",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Gmail",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 39,
+   "name": "Calendar",
+   "type": "mcp",
+   "cost": 3,
+   "attack": 1,
+   "health": 4,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Redis",
+   "type": "mcp",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 41,
+   "name": "Planner",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 1,
+   "health": 2,
+   "keywords": []
+  },
+  {
+   "id": 42,
+   "name": "Researcher",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Coder",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 5,
+   "health": 5,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Reviewer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 45,
+   "name": "Executor",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 6,
+   "keywords": []
+  },
+  {
+   "id": 46,
+   "name": "Critic",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 2,
+   "health": 3,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Summarizer",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 48,
+   "name": "Translator",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "keywords": []
+  },
+  {
+   "id": 49,
+   "name": "Data Analyst",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 4,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 50,
+   "name": "Debugger",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 5,
+   "health": 3,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Architect",
+   "type": "subagent",
+   "cost": 5,
+   "attack": 7,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 52,
+   "name": "Tester",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "taunt",
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Doc Writer",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 2,
+   "health": 3,
+   "keywords": []
+  },
+  {
+   "id": 54,
+   "name": "Scout",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 55,
+   "name": "Monitor",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": []
+  },
+  {
+   "id": 56,
+   "name": "Orchestrator",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 8,
+   "health": 5,
+   "keywords": []
+  },
+  {
+   "id": 57,
+   "name": "Memory Keeper",
+   "type": "subagent",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 58,
+   "name": "Security Auditor",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 2,
+   "health": 5,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Optimizer",
+   "type": "subagent",
+   "cost": 4,
+   "attack": 3,
+   "health": 4,
+   "keywords": [
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Chat Manager",
+   "type": "subagent",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "keywords": []
+  },
+  {
+   "id": 61,
+   "name": "Prompt Engineering",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "buff",
+    "atk": 2,
+    "hp": 2
+   }
+  },
+  {
+   "id": 62,
+   "name": "RAG",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "draw",
+    "n": 2
+   }
+  },
+  {
+   "id": 63,
+   "name": "Fine-tuning",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "buff",
+    "atk": 3,
+    "hp": 3
+   }
+  },
+  {
+   "id": 64,
+   "name": "Evals",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "removal"
+   }
+  },
+  {
+   "id": 65,
+   "name": "Agent Orchestration",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "buff_all",
+    "atk": 1,
+    "hp": 1
+   }
+  },
+  {
+   "id": 66,
+   "name": "Context Management",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "draw",
+    "n": 1
+   }
+  },
+  {
+   "id": 67,
+   "name": "Tool Calling",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": []
+  },
+  {
+   "id": 68,
+   "name": "Web Scraping",
+   "type": "skill",
+   "cost": 1,
+   "spell": {
+    "kind": "burn",
+    "dmg": 2
+   }
+  },
+  {
+   "id": 69,
+   "name": "Code Refactoring",
+   "type": "skill",
+   "cost": 3,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "charge",
+    "battlecry_draw"
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Unit Testing",
+   "type": "skill",
+   "cost": 3,
+   "attack": 3,
+   "health": 4,
+   "keywords": []
+  },
+  {
+   "id": 71,
+   "name": "Data Visualization",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 2,
+   "keywords": [
+    "taunt"
+   ]
+  },
+  {
+   "id": 72,
+   "name": "SQL Optimization",
+   "type": "skill",
+   "cost": 2,
+   "spell": {
+    "kind": "burn",
+    "dmg": 3
+   }
+  },
+  {
+   "id": 73,
+   "name": "Document Analysis",
+   "type": "skill",
+   "cost": 2,
+   "attack": 1,
+   "health": 3,
+   "keywords": [
+    "charge"
+   ]
+  },
+  {
+   "id": 74,
+   "name": "API Integration",
+   "type": "skill",
+   "cost": 3,
+   "attack": 4,
+   "health": 3,
+   "keywords": []
+  },
+  {
+   "id": 75,
+   "name": "i18n",
+   "type": "skill",
+   "cost": 2,
+   "attack": 1,
+   "health": 2,
+   "keywords": [
+    "taunt",
+    "charge"
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Accessibility",
+   "type": "skill",
+   "cost": 2,
+   "attack": 3,
+   "health": 2,
+   "keywords": []
+  },
+  {
+   "id": 77,
+   "name": "SEO",
+   "type": "skill",
+   "cost": 3,
+   "spell": {
+    "kind": "burn",
+    "dmg": 4
+   }
+  },
+  {
+   "id": 78,
+   "name": "DevOps",
+   "type": "skill",
+   "cost": 6,
+   "spell": {
+    "kind": "buff_all",
+    "atk": 2,
+    "hp": 2
+   }
+  },
+  {
+   "id": 79,
+   "name": "ML Pipelines",
+   "type": "skill",
+   "cost": 5,
+   "spell": {
+    "kind": "draw",
+    "n": 3
+   }
+  },
+  {
+   "id": 80,
+   "name": "Math Reasoning",
+   "type": "skill",
+   "cost": 4,
+   "spell": {
+    "kind": "burn",
+    "dmg": 5
+   }
+  }
+ ]
+}
