@@ -152,6 +152,28 @@ class TestGameStateSchema(unittest.TestCase):
         state["players"] = state["players"][:1]
         self.assertTrue(list(self.validator.iter_errors(state)))
 
+    def test_pre_start_turn_zero_valid(self):
+        state = sample_game_state()
+        state["turn"] = 0
+        state["players"][0]["max_mana"] = 0
+        state["players"][0]["mana"] = 0
+        self.assertEqual(list(self.validator.iter_errors(state)), [])
+
+    def test_coin_allowed_in_hand_but_not_deck(self):
+        state = sample_game_state()
+        state["players"][1]["hand"].append(0)
+        self.assertEqual(list(self.validator.iter_errors(state)), [])
+        state["players"][1]["deck"].append(0)
+        self.assertTrue(list(self.validator.iter_errors(state)))
+
+    def test_coin_mana_may_exceed_max_mana_but_not_global_cap(self):
+        state = sample_game_state()
+        state["players"][0]["max_mana"] = 1
+        state["players"][0]["mana"] = 2
+        self.assertEqual(list(self.validator.iter_errors(state)), [])
+        state["players"][0]["mana"] = 11
+        self.assertTrue(list(self.validator.iter_errors(state)))
+
 
 if __name__ == "__main__":
     unittest.main()

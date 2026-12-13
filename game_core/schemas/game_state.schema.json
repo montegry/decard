@@ -22,9 +22,9 @@
   },
   "turn": {
    "type": "integer",
-   "minimum": 1,
+   "minimum": 0,
    "maximum": 60,
-   "description": "Номер хода; лимит 60 ходов = ничья (§2)."
+   "description": "Номер хода; 0 — состояние до Engine.start(), лимит 60 ходов = ничья (§2)."
   },
   "active_player": {
    "type": "integer",
@@ -76,18 +76,19 @@
     "mana": {
      "type": "integer",
      "minimum": 0,
-     "description": "Текущая неизрасходованная мана; инвариант mana <= max_mana проверяет движок."
+     "maximum": 10,
+     "description": "Текущая мана, 0..10. gain_mana Монетки может временно поднять mana выше max_mana, но не выше общего потолка 10."
     },
     "deck": {
      "type": "array",
      "items": {"type": "integer", "minimum": 1},
-     "description": "Колода: id карт из каталога, верх колоды — последний элемент (договорённость для детерминизма)."
+     "description": "Колода: только id карт каталога; служебная Монетка id 0 в колоде запрещена. Верх колоды — последний элемент."
     },
     "hand": {
      "type": "array",
      "maxItems": 10,
-     "items": {"type": "integer", "minimum": 1},
-     "description": "Рука: id карт из каталога. Лимит 10 (решение владельца 2026-12-05): добор сверх лимита сжигает карту."
+     "items": {"type": "integer", "minimum": 0},
+     "description": "Рука: id карт каталога и служебная Монетка id 0 второго игрока. Лимит 10; добор сверх лимита сжигает карту."
     },
     "board": {
      "type": "array",

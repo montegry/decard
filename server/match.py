@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """Матч: авторитетная обёртка над Engine (ADR-0005).
 
-Единый счётчик seq, журнал событий, NDJSON-аудит, снапшот для реконнекта.
-Engine валидирует правила; Match валидирует протокол (seq, место, конец игры).
+Единый счётчик seq, журнал событий, NDJSON-аудит, детерминированный replay
+и версионированный снапшот для реконнекта. Engine валидирует правила;
+Match валидирует протокол (seq, место, конец игры).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -16,6 +18,9 @@ from game_core.state import GameState
 
 from . import protocol
 from .protocol import ProtocolError
+
+REPLAY_VERSION = "1.0.0"
+SNAPSHOT_VERSION = "1.0.0"
 
 
 class Reject(Exception):
@@ -40,12 +45,18 @@ class Match:
         audit_dir: str | Path | None = None,
         player_ids: tuple[str, str] = ("player-0", "player-1"),
         compensation: str = "hs_plus",  # правило ядра, ADR-0006
+        engine_config: dict | None = None,
     ):
         self.catalog = catalog
         self.match_id = match_id
         self.player_ids = player_ids
-        self.engine = Engine(catalog, deck0, deck1, seed, match_id=match_id,
-                             compensation=compensation)
+        initial_decks = [list(deck0), list(deck1)]
+        if engine_config is None:
+            config = {"compensation": compensation}
+        else:
+            config = dict(engine_config)
+            config.setdefault("compensation", compensation)
+        self.engine = Engine(catalog, deck0, deck1, seed, match_id=match_id, **config)
         self.seq = 0
         self.event_log: list[dict] = []  # {seq, kind, payload}
         self.over = False
@@ -55,8 +66,19 @@ class Match:
             d = Path(audit_dir)
             d.mkdir(parents=True, exist_ok=True)
             self._audit_path = d / f"match_{match_id}.ndjson"
-        self._audit({"type": "match_start", "seed": seed, "players": list(player_ids)})
         self.engine.start()
+        self._audit({
+            "type": "match_start",
+            "replay_version": REPLAY_VERSION,
+            "match_id": match_id,
+            "seed": seed,
+            "players": list(player_ids),
+            "decks": initial_decks,
+            "engine_config": self.engine.config,
+            "catalog_version": catalog.version,
+            "catalog_sha256": catalog.fingerprint(),
+            "state_hash": self.state_hash(),
+        })
         self._emit("start", {"turn": self.engine.state.turn})
 
     # ---------------------------------------------------------------- аудит
@@ -70,6 +92,14 @@ class Match:
         self.seq += 1
         self.event_log.append({"seq": self.seq, "kind": kind, "payload": payload})
         self._audit({"type": "event", "kind": kind, "payload": payload})
+
+    def state_hash(self) -> str:
+        """SHA256 канонического полного состояния матча."""
+        payload = json.dumps(
+            self.snapshot(), ensure_ascii=False,
+            sort_keys=True, separators=(",", ":"),
+        ).encode("utf-8")
+        return hashlib.sha256(payload).hexdigest()
 
     # ---------------------------------------------------------------- виды
     def view(self, seat: int) -> dict:
@@ -85,8 +115,25 @@ class Match:
 
     # ---------------------------------------------------------------- ходы
     def apply_intent(self, seat: int, action: dict, seq_expected: int) -> dict:
-        """Применить Intent игрока seat. Успех -> {"type": "state", ...};
-        отказ -> Reject с кодом (ADR-0005 §2)."""
+        """Применить Intent и записать его итоговый хеш для replay.
+
+        Любой Reject журналируется вместе с состоянием после отказа. Само
+        игровое состояние, seq и event_log при этом не меняются.
+        """
+        before_hash = self.state_hash()
+        try:
+            return self._apply_intent(seat, action, seq_expected)
+        except Reject as e:
+            self._audit({
+                "type": "rejected", "actor": seat, "action": action,
+                "seq_expected": seq_expected, "code": e.code,
+                "message": e.message, "before_state_hash": before_hash,
+                "state_hash": self.state_hash(),
+            })
+            raise
+
+    def _apply_intent(self, seat: int, action: dict, seq_expected: int) -> dict:
+        """Внутренняя реализация Intent; отказ единообразно логируется выше."""
         self._check_seat(seat)
         if seq_expected != self.seq:
             raise Reject(protocol.STALE_SEQ,
@@ -112,14 +159,16 @@ class Match:
             elif kind == "end_turn":
                 self.engine.end_turn(seat)
         except RuleError as e:
-            self._audit({"type": "rejected", "actor": seat, "action": action,
-                         "code": protocol.RULE_VIOLATION, "message": str(e)})
             raise Reject(protocol.RULE_VIOLATION, str(e)) from e
 
         new_entries = [list(t) for t in self.engine.log[before:]]
         self._emit("actions", {"actor": seat, "kind": kind, "engine_log": new_entries})
-        self._audit({"type": "intent", "actor": seat, "action": action})
         self._maybe_finish()
+        self._audit({
+            "type": "intent", "actor": seat, "action": action,
+            "seq_expected": seq_expected, "accepted": True,
+            "state_hash": self.state_hash(),
+        })
         return {"type": "state", "seq": self.seq, "view": self.view(seat)}
 
     # ---------------------------------------------------------------- финал
@@ -148,12 +197,16 @@ class Match:
 
     # ------------------------------------------------------- снапшот (W6)
     def snapshot(self) -> dict:
-        """Полное состояние для переживания рестарта сервера."""
+        """Полное версионированное состояние для replay и рестарта сервера."""
         eng = self.engine
         return {
+            "snapshot_version": SNAPSHOT_VERSION,
             "match_id": self.match_id,
             "player_ids": list(self.player_ids),
-            "compensation": eng.compensation,
+            "compensation": eng.compensation,  # совместимость с прежним форматом
+            "engine_config": eng.config,
+            "catalog_version": self.catalog.version,
+            "catalog_sha256": self.catalog.fingerprint(),
             "seq": self.seq,
             "over": self.over,
             "winner": self.winner,
@@ -167,14 +220,30 @@ class Match:
     @classmethod
     def restore(cls, catalog: Catalog, snap: dict,
                 audit_dir: str | Path | None = None) -> "Match":
-        """Матч из снапшота. Движок собирается без колод (тасовка не нужна:
-        порядок колод уже внутри state), состояние подменяется целиком."""
+        """Матч из снапшота с проверкой версии и фактического каталога.
+
+        Отсутствие snapshot_version означает legacy-формат альфы: конфигурация
+        восстанавливается по прежним умолчаниям, новые проверки не мешают
+        загрузить уже сохранённую партию.
+        """
+        snapshot_version = snap.get("snapshot_version")
+        if snapshot_version is None:
+            config = {"compensation": snap.get("compensation", "hs_plus")}
+        else:
+            if snapshot_version != SNAPSHOT_VERSION:
+                raise ValueError(f"неподдерживаемая версия снапшота: {snapshot_version}")
+            if snap.get("catalog_version") != catalog.version:
+                raise ValueError("версия каталога не совпадает со снапшотом")
+            if snap.get("catalog_sha256") != catalog.fingerprint():
+                raise ValueError("отпечаток каталога не совпадает со снапшотом")
+            config = dict(snap["engine_config"])
+
         m = cls.__new__(cls)
         m.catalog = catalog
         m.match_id = snap["match_id"]
         m.player_ids = tuple(snap["player_ids"])
         eng = Engine(catalog, [], [], seed=snap["state"]["seed"],
-                     match_id=m.match_id, compensation=snap["compensation"])
+                     match_id=m.match_id, **config)
         eng.state = GameState.from_dict(snap["state"])
         eng._next_instance_id = snap["next_instance_id"]
         eng._turn_counts = list(snap["turn_counts"])

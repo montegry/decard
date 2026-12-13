@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -40,6 +41,7 @@ class Catalog:
     def __init__(self, cards: list[Card], version: str):
         self.version = version
         self._by_id = {c.id: c for c in cards}
+        self._fingerprint: str | None = None
         if len(self._by_id) != len(cards):
             raise ValueError("В каталоге дублируются id карт")
 
@@ -77,3 +79,33 @@ class Catalog:
     @property
     def ids(self) -> list[int]:
         return sorted(self._by_id)
+
+    def canonical_gameplay(self) -> dict:
+        """Каноническое описание всех карт, влияющих на replay.
+
+        Generic-карты, добавленные сканером к базовому каталогу, также входят
+        в список: replay обязан различать фактический набор правил матча.
+        """
+        cards = []
+        for cid in self.ids:
+            c = self._by_id[cid]
+            raw = {
+                "id": c.id, "name": c.name, "type": c.type, "cost": c.cost,
+                "keywords": list(c.keywords),
+            }
+            if c.is_creature:
+                raw.update({"attack": c.attack, "health": c.health})
+            else:
+                raw["spell"] = {"kind": c.spell.kind, **c.spell.params}
+            cards.append(raw)
+        return {"version": self.version, "cards": cards}
+
+    def fingerprint(self) -> str:
+        """SHA256 канонического игрового каталога (вычисляется один раз)."""
+        if self._fingerprint is None:
+            payload = json.dumps(
+                self.canonical_gameplay(), ensure_ascii=False,
+                sort_keys=True, separators=(",", ":"),
+            ).encode("utf-8")
+            self._fingerprint = hashlib.sha256(payload).hexdigest()
+        return self._fingerprint

@@ -177,6 +177,19 @@ class Engine:
             return None
         return self.play_limit - self._plays_this_turn
 
+    @property
+    def config(self) -> dict:
+        """Полная конфигурация правил, необходимая для replay и restore."""
+        return {
+            "start_hand": self.start_hand,
+            "mana_mode": self.mana_mode,
+            "play_limit": self.play_limit,
+            "retaliation": self.retaliation,
+            "board_limit": self.board_limit,
+            "hand_limit": self.hand_limit,
+            "compensation": self.compensation,
+        }
+
     # ------------------------------------------------------------------ розыгрыш
     def play_card(self, p: int, hand_index: int, target=None) -> None:
         self._require_active(p)
