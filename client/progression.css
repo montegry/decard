@@ -10,6 +10,8 @@
 .lobby-profile[role="button"] { cursor: pointer; }
 .lobby-profile[role="button"]:focus-visible { outline: 3px solid #d0afff; outline-offset: 4px; }
 .queue-mode-info { max-width: 760px; margin-top: 14px; color: #d4c6e4; font-size: 13px; line-height: 1.5; }
+.presence-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; margin-top: 8px; color: #bba9cc; font-size: 13px; line-height: 1.5; }
+.presence-stats strong { color: #f3e9ff; font-size: 14px; font-variant-numeric: tabular-nums; }
 .profile-tabs { display: flex; gap: 6px; margin: 0 0 20px; padding: 5px; overflow-x: auto; border: 1px solid #352740; border-radius: 11px; background: #100d18; }
 .profile-tabs button { flex: 1 0 auto; min-height: 44px; padding: 9px 18px; border: 0; border-radius: 7px; color: #c6b7d5; background: transparent; font-weight: 700; cursor: pointer; }
 .profile-tabs button.active { color: #fff; background: #5b3489; box-shadow: inset 0 0 0 1px #a679d8; }

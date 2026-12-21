@@ -374,6 +374,8 @@ class Server:
                 await self._on_queue_join(ws, msg)
             elif mtype == "queue_leave":
                 self.queue = [q for q in self.queue if q["ws"] is not ws]
+            elif mtype == "presence_get":
+                await self._on_presence(ws)
             elif mtype == "play_bot":
                 await self._on_play_bot(ws, msg)
             elif mtype == "surrender":
@@ -455,6 +457,21 @@ class Server:
         if s is None:
             raise protocol.ProtocolError("no_session", "сначала hello")
         return s
+
+    async def _on_presence(self, ws) -> None:
+        """Публичные счётчики без логинов; аккаунт считается один раз."""
+        self._require_session(ws)
+        online = len({
+            session["player_id"]
+            for other_ws, session in self.sessions.items()
+            if self._is_open(other_ws)
+        })
+        pvp_queue = len({
+            entry["player_id"] for entry in self.queue
+            if self._queue_eligible(entry)
+        })
+        await self._send(ws, {
+            "type": "presence", "online": online, "pvp_queue": pvp_queue})
 
     @staticmethod
     def _request_fields(msg: dict) -> dict:

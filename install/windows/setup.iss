@@ -1,9 +1,9 @@
-; Decard — установщик Windows (альфа v1.0.7)
+; Decard — установщик Windows (альфа v1.0.8)
 ; Сборка: ISCC.exe install/windows/setup.iss
 ; Полный цикл: установка в %LOCALAPPDATA%\Programs\Decard,
 ; ярлыки (меню «Пуск» + рабочий стол), деинсталлятор. Без прав админа.
 
-#define AppVersion "1.0.7"
+#define AppVersion "1.0.8"
 #define GameServer "186.246.61.123:8765"
 
 [Setup]

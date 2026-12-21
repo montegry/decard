@@ -716,6 +716,29 @@ function onTargetClick(t) {
 }
 
 // ---------------------------------------------------------------- очередь PvP
+let presenceRequestPending = false;
+let presenceUnsupported = false;
+const PRESENCE_POLL_MS = 10000;
+
+function renderPresence(online, pvpQueue) {
+  const valid = Number.isSafeInteger(online) && online >= 0
+    && Number.isSafeInteger(pvpQueue) && pvpQueue >= 0;
+  const onlineText = valid ? String(online) : "—";
+  const queueText = valid ? String(pvpQueue) : "—";
+  if ($("onlineCount").textContent !== onlineText)
+    $("onlineCount").textContent = onlineText;
+  if ($("pvpQueueCount").textContent !== queueText)
+    $("pvpQueueCount").textContent = queueText;
+}
+
+function requestPresence() {
+  if (!session || !wsGreeted || !ws || ws.readyState !== 1
+      || presenceRequestPending || presenceUnsupported) return;
+  presenceRequestPending = true;
+  send({ type: "presence_get" });
+}
+setInterval(requestPresence, PRESENCE_POLL_MS);
+
 function setQueueUI(on) {
   inQueue = on;
   const b = $("btnQueue");
@@ -782,6 +805,7 @@ function handleMessage(ev) {
         pendingGameMessage = null;
       }
       requestProfile();
+      requestPresence();
       if (typeof requestSeason === "function") requestSeason();
       if (typeof requestAchievements === "function") requestAchievements();
       if (typeof requestInventory === "function") requestInventory();
@@ -828,9 +852,14 @@ function handleMessage(ev) {
     case "notifications_ack":
       if (typeof handleProgressionMessage === "function") handleProgressionMessage(msg);
       break;
+    case "presence":
+      presenceRequestPending = false;
+      renderPresence(msg.online, msg.pvp_queue);
+      break;
     case "queue_joined":
       setQueueUI(true);
       $("lobbyMsg").textContent = "в очереди…";
+      requestPresence();
       break;
     case "match_found":
       if (typeof cancelAnimations === "function") cancelAnimations();
@@ -841,6 +870,7 @@ function handleMessage(ev) {
       selected = null;
       setQueueUI(false);
       $("lobbyMsg").textContent = "";
+      requestPresence();
       break;
     case "state": {
       if (!match) break;
@@ -943,6 +973,13 @@ function handleMessage(ev) {
       break;
     }
     case "error":
+      if (msg.code === "bad_type" && presenceRequestPending
+          && String(msg.message || "").includes("presence_get")) {
+        presenceRequestPending = false;
+        presenceUnsupported = true;
+        renderPresence(null, null);
+        break;
+      }
       clientLog("warning", "server", `Ошибка сервера: ${cleanLogText(msg.code, 100)}`);
       if (typeof handleProgressionError === "function" && handleProgressionError(msg)) break;
       if (msg.code === "bad_type" && profileRequestPending) {
@@ -1024,6 +1061,9 @@ function connect() {
   clearTimeout(reconnectTimer);
   if (!session && !pendingAuth) return;
   wsGreeted = false;
+  presenceRequestPending = false;
+  presenceUnsupported = false;
+  renderPresence(null, null);
   const target = wsUrl();
   const safeTarget = cleanLogText(target.replace(/[?].*$/, ""), 300);
   let socket;
@@ -1763,6 +1803,7 @@ async function init() {
   $("btnQueue").onclick = async () => {
     if (inQueue) {
       send({ type: "queue_leave" });
+      requestPresence();
       setQueueUI(false);
       $("lobbyMsg").textContent = "вы вышли из очереди";
       return;
