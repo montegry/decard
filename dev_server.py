@@ -113,7 +113,9 @@ class Handler(SimpleHTTPRequestHandler):
         from urllib.parse import urlparse, parse_qs
         from game_core.cards import Catalog
         from scanner.deck_builder import (build_deck, catalog_with_generics,
-                                          collection_pool, deck_power)
+                                          collection_pool, deck_power,
+                                          deck_source_fingerprint,
+                                          stable_deck_rng)
         from scanner.hosts import scan_host
         host = parse_qs(urlparse(self.path).query).get("host", [None])[0]
         try:
@@ -123,9 +125,10 @@ class Handler(SimpleHTTPRequestHandler):
                 collection = Handler._store.load() if Handler._store else []
             cat = catalog_with_generics(
                 Catalog.load(ROOT / "data" / "card_catalog.json"))
-            import random
+            fingerprint = deck_source_fingerprint(collection, host or "all",
+                                                  cat.version)
             deck, mask = build_deck(collection_pool(collection), cat,
-                                    rng=random.Random())
+                                    rng=stable_deck_rng(fingerprint))
             grouped = {}
             for entry in collection:
                 grouped.setdefault(entry["card_id"], []).append(
@@ -140,7 +143,8 @@ class Handler(SimpleHTTPRequestHandler):
             self._json({"deck": deck, "power": deck_power(deck, cat),
                         "own_cards": sum(1 for f in mask if not f),
                         "collection_size": len(collection),
-                        "found_cards": found, "host": host or "all"})
+                        "found_cards": found, "host": host or "all",
+                        "source_fingerprint": fingerprint})
         except Exception as e:
             self._json({"error": str(e)}, 500)
 

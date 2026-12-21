@@ -1,0 +1,684 @@
+{
+  "suite": "matchmaking_repeat_limit",
+  "seed": 20261221,
+  "rounds": 12,
+  "tick_seconds": 2.0,
+  "scenarios": [
+    {
+      "active_players": 4,
+      "repeat_pair_limit": 3,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 48,
+      "matches_completed": 18,
+      "rounds_with_matches": 10,
+      "matched_player_rounds": 36,
+      "matched_share": 0.75,
+      "repeat_refusal_player_rounds": 11,
+      "repeat_refusal_share": 0.22916666666666666,
+      "other_unmatched_player_rounds": 1,
+      "other_unmatched_share": 0.020833333333333332,
+      "successful_wait_seconds": {
+        "mean": 2.111111111111111,
+        "p50": 2.0,
+        "p95": 2.5,
+        "max": 4.0
+      },
+      "initial_rating_range": [
+        920,
+        1065
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 1,
+          "unmatched": 2,
+          "repeat_refusals": 1
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 1,
+          "unmatched": 2,
+          "repeat_refusals": 2
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 0,
+          "unmatched": 4,
+          "repeat_refusals": 4
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 0,
+          "unmatched": 4,
+          "repeat_refusals": 4
+        }
+      ]
+    },
+    {
+      "active_players": 4,
+      "repeat_pair_limit": 0,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 48,
+      "matches_completed": 22,
+      "rounds_with_matches": 12,
+      "matched_player_rounds": 44,
+      "matched_share": 0.9166666666666666,
+      "repeat_refusal_player_rounds": 0,
+      "repeat_refusal_share": 0.0,
+      "other_unmatched_player_rounds": 4,
+      "other_unmatched_share": 0.08333333333333333,
+      "successful_wait_seconds": {
+        "mean": 2.090909090909091,
+        "p50": 2.0,
+        "p95": 2.0,
+        "max": 4.0
+      },
+      "initial_rating_range": [
+        930,
+        1091
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 1,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 2,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 1,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        }
+      ]
+    },
+    {
+      "active_players": 20,
+      "repeat_pair_limit": 3,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 240,
+      "matches_completed": 118,
+      "rounds_with_matches": 12,
+      "matched_player_rounds": 236,
+      "matched_share": 0.9833333333333333,
+      "repeat_refusal_player_rounds": 0,
+      "repeat_refusal_share": 0.0,
+      "other_unmatched_player_rounds": 4,
+      "other_unmatched_share": 0.016666666666666666,
+      "successful_wait_seconds": {
+        "mean": 2.016949152542373,
+        "p50": 2.0,
+        "p95": 2.0,
+        "max": 4.0
+      },
+      "initial_rating_range": [
+        904,
+        1091
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 9,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 9,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        }
+      ]
+    },
+    {
+      "active_players": 20,
+      "repeat_pair_limit": 0,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 240,
+      "matches_completed": 118,
+      "rounds_with_matches": 12,
+      "matched_player_rounds": 236,
+      "matched_share": 0.9833333333333333,
+      "repeat_refusal_player_rounds": 0,
+      "repeat_refusal_share": 0.0,
+      "other_unmatched_player_rounds": 4,
+      "other_unmatched_share": 0.016666666666666666,
+      "successful_wait_seconds": {
+        "mean": 2.0338983050847457,
+        "p50": 2.0,
+        "p95": 2.0,
+        "max": 4.0
+      },
+      "initial_rating_range": [
+        907,
+        1099
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 9,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 9,
+          "unmatched": 2,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 10,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        }
+      ]
+    },
+    {
+      "active_players": 100,
+      "repeat_pair_limit": 3,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 1200,
+      "matches_completed": 600,
+      "rounds_with_matches": 12,
+      "matched_player_rounds": 1200,
+      "matched_share": 1.0,
+      "repeat_refusal_player_rounds": 0,
+      "repeat_refusal_share": 0.0,
+      "other_unmatched_player_rounds": 0,
+      "other_unmatched_share": 0.0,
+      "successful_wait_seconds": {
+        "mean": 2.0,
+        "p50": 2.0,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "initial_rating_range": [
+        902,
+        1100
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        }
+      ]
+    },
+    {
+      "active_players": 100,
+      "repeat_pair_limit": 0,
+      "rounds": 12,
+      "tick_seconds": 2.0,
+      "player_rounds": 1200,
+      "matches_completed": 600,
+      "rounds_with_matches": 12,
+      "matched_player_rounds": 1200,
+      "matched_share": 1.0,
+      "repeat_refusal_player_rounds": 0,
+      "repeat_refusal_share": 0.0,
+      "other_unmatched_player_rounds": 0,
+      "other_unmatched_share": 0.0,
+      "successful_wait_seconds": {
+        "mean": 2.0,
+        "p50": 2.0,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "initial_rating_range": [
+        904,
+        1100
+      ],
+      "per_round": [
+        {
+          "round": 1,
+          "virtual_time": 1798416002.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 2,
+          "virtual_time": 1798416004.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 3,
+          "virtual_time": 1798416006.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 4,
+          "virtual_time": 1798416008.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 5,
+          "virtual_time": 1798416010.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 6,
+          "virtual_time": 1798416012.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 7,
+          "virtual_time": 1798416014.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 8,
+          "virtual_time": 1798416016.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 9,
+          "virtual_time": 1798416018.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 10,
+          "virtual_time": 1798416020.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 11,
+          "virtual_time": 1798416022.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        },
+        {
+          "round": 12,
+          "virtual_time": 1798416024.0,
+          "matches": 50,
+          "unmatched": 0,
+          "repeat_refusals": 0
+        }
+      ]
+    }
+  ],
+  "small_audience_setting": {
+    "path": "data/progression.json → matchmaking.repeat_pair_limit",
+    "suggested_value_for_small_audience": 0,
+    "effect": "repeat rated pairs allowed; Elo windows and outcome rules unchanged",
+    "tradeoff": "less opponent diversity; enable only when repeat limit blocks the queue"
+  },
+  "limitations": [
+    "Cohorts complete matches instantly and immediately rejoin; waits are virtual ticks, not live-user latency.",
+    "All players remain active for all 12 rounds; arrivals, leaves and match duration are outside this stress model."
+  ]
+}

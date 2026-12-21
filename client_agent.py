@@ -56,7 +56,8 @@ from game_core.cards import Catalog  # noqa: E402
 from client_diagnostics import (create_client_diagnostics,  # noqa: E402
                                 setup_client_logging, write_browser_logs)
 from scanner.deck_builder import (build_deck, catalog_with_generics,  # noqa: E402
-                                  collection_pool, deck_power)
+                                  collection_pool, deck_power,
+                                  deck_source_fingerprint, stable_deck_rng)
 from scanner.hosts import HOST_NAMES, detect_hosts, scan_host  # noqa: E402
 from scanner.sync import CollectionStore, default_roots, sync_once, watch  # noqa: E402
 
@@ -69,6 +70,7 @@ class State:
     store: CollectionStore | None = None
     catalog: Catalog | None = None      # каталог + generic 9000+
     server_addr: str = ""               # host:port игрового сервера
+    cache_only: bool = False            # --no-scan запрещает любое обращение к окружению
 
 
 def _found_cards(collection: list[dict]) -> list[dict]:
@@ -87,28 +89,35 @@ def _found_cards(collection: list[dict]) -> list[dict]:
 
 
 def _deck_payload(host: str | None = None) -> dict:
-    """Колода из коллекции. host=None — вся машина (кэш store);
-    иначе host — идентификатор из scanner.hosts.HOST_NAMES."""
+    """Детерминированный предпросмотр колоды из коллекции или кэша."""
     if host:
+        if State.cache_only:
+            raise ValueError("Колода отдельного хоста недоступна в режиме только кэша")
         collection = scan_host(host)
     else:
         collection = State.store.load()
-    pool = collection_pool(collection)
-    import random
-    deck, mask = build_deck(pool, State.catalog, rng=random.Random())
+    fingerprint = deck_source_fingerprint(
+        collection, host or "all", State.catalog.version)
+    deck, mask = build_deck(collection_pool(collection), State.catalog,
+                            rng=stable_deck_rng(fingerprint))
     own = sum(1 for f in mask if not f)
     return {"deck": deck, "power": deck_power(deck, State.catalog),
             "own_cards": own, "collection_size": len(collection),
-            "found_cards": _found_cards(collection), "host": host or "all"}
+            "found_cards": _found_cards(collection), "host": host or "all",
+            "source_fingerprint": fingerprint, "cache_only": State.cache_only}
 
 
 def _hosts_payload() -> list[dict]:
     """Установленные агент-хосты с размером коллекции (для выбора колоды)."""
+    if State.cache_only:
+        return []
+    from scanner.normalize import Normalizer
+    normalizer = Normalizer()
     out = []
     for hid, roots in detect_hosts().items():
         if roots is None:
             continue
-        collection = scan_host(hid)
+        collection = scan_host(hid, roots=roots, normalizer=normalizer)
         out.append({"id": hid, "name": HOST_NAMES.get(hid, hid),
                     "tools": len(collection),
                     "cards": len({c["card_id"] for c in collection})})
@@ -147,6 +156,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):  # noqa: N802
         path = self.path.split("?")[0]
         if path == "/api/rescan":
+            if State.cache_only:
+                self._json({"error": "Пересканирование отключено: агент запущен с --no-scan",
+                            "cache_only": True}, 409)
+                return
             try:
                 logger.info("environment_rescan_started")
                 mapped = sync_once(default_roots(), State.store)
@@ -179,6 +192,32 @@ class Handler(SimpleHTTPRequestHandler):
                 logger.exception("diagnostics_archive_failed")
                 self._json({"error": str(e)}, 500)
             return
+        if path == "/api/update":
+            try:
+                # JSON + same-origin: чужая web-страница не должна запускать
+                # загрузку исполняемого файла через локальный агент.
+                content_type = self.headers.get("Content-Type", "").split(";", 1)[0]
+                origin = self.headers.get("Origin", "").rstrip("/")
+                expected_origin = "http://" + self.headers.get("Host", "")
+                if content_type != "application/json" or (
+                        origin and origin != expected_origin):
+                    raise ValueError("Недопустимый источник запроса обновления")
+                if self._read_json_body().get("action") != "install":
+                    raise ValueError("Ожидается действие install")
+                from client_update import install_latest
+                logger.info("client_update_install_requested")
+                self._json(install_latest())
+            except ValueError as e:
+                self._json({"error": str(e)}, 400)
+            except Exception as e:
+                from client_update import UpdateError
+                if isinstance(e, UpdateError):
+                    logger.warning("client_update_failed error=%s", e)
+                    self._json({"error": str(e)}, 503)
+                else:
+                    logger.exception("client_update_unexpected_failure")
+                    self._json({"error": "Не удалось запустить обновление"}, 500)
+            return
         self._json({"error": "unknown endpoint"}, 404)
 
     def do_GET(self):  # noqa: N802
@@ -188,6 +227,19 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(302)
             self.send_header("Location", f"/client/{q}")
             self.end_headers()
+            return
+        if path == "/api/update":
+            try:
+                from client_update import check_for_update
+                self._json(check_for_update().as_dict())
+            except Exception as e:
+                from client_update import UpdateError
+                if isinstance(e, UpdateError):
+                    logger.warning("client_update_check_failed error=%s", e)
+                    self._json({"error": str(e)}, 503)
+                else:
+                    logger.exception("client_update_check_unexpected_failure")
+                    self._json({"error": "Не удалось проверить обновление"}, 500)
             return
         if path == "/api/deck":
             from urllib.parse import parse_qs, urlparse
@@ -285,17 +337,27 @@ def start_server(host: str = "127.0.0.1", port: int = 7100,
     base_catalog = Catalog.load(ROOT / "data" / "card_catalog.json")
     State.catalog = catalog_with_generics(base_catalog)
     (DATA_DIR / "db").mkdir(parents=True, exist_ok=True)
+    State.cache_only = not scan
     State.store = CollectionStore(DB_PATH)
 
     if scan:
         try:
-            mapped = sync_once(default_roots(), State.store)
-            logger.info("environment_scan tools=%d aliases=%d", len(mapped),
-                        sum(1 for m in mapped if m["via"] == "alias"))
-        except Exception:  # сканирование не должно ронять клиент
-            logger.exception("environment_scan_failed_using_cache")
-    watch(default_roots(), State.store,
-          on_update=lambda mm: logger.info("collection_updated tools=%d", len(mm)))
+            roots = default_roots()
+        except Exception:
+            logger.exception("environment_discovery_failed_using_cache")
+            roots = None
+        if roots is not None:
+            try:
+                mapped = sync_once(roots, State.store)
+                logger.info("environment_scan tools=%d aliases=%d", len(mapped),
+                            sum(1 for m in mapped if m["via"] == "alias"))
+            except Exception:  # сканирование не должно ронять клиент
+                logger.exception("environment_scan_failed_using_cache")
+            watch(roots, State.store,
+                  on_update=lambda mm: logger.info(
+                      "collection_updated tools=%d", len(mm)))
+    else:
+        logger.info("environment_cache_only")
 
     port = _pick_port(port)
     # лаунчер читает фактический порт из файла (мог быть автоподбор)

@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:7189/client/?ws=8875",
+  "screenshots": [],
+  "layouts": [],
+  "checks": {
+    "equipment_after_restart": "void_ascension_frame_flow",
+    "inventory_count_after_restart": 1,
+    "layout_errors": []
+  },
+  "runtime_exceptions": []
+}

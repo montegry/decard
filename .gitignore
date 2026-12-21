@@ -30,6 +30,8 @@ __pycache__/
 /art/incoming/
 /docs/pdf-qa/
 /card_catalog.json
+/artifacts/**/runtime/
+/working files/
 
 # Секреты и настройки машины
 .env

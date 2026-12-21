@@ -1,0 +1,145 @@
+/* Серверный профиль и сезон: адаптивные контейнеры, без новых внешних ресурсов. */
+#season[hidden], .profile-tab-panel[hidden], .result-line[hidden] { display: none; }
+#season { background: #090913; }
+.profile-summary { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.profile-stat small { display: block; margin-top: 6px; color: #b9a8cb; font-size: 11px; line-height: 1.35; }
+.xp-track, .mini-track { overflow: hidden; border-radius: 99px; background: #090711; box-shadow: inset 0 0 0 1px #39284a; }
+.xp-track { height: 8px; margin: 12px 0 0; }
+.xp-track > span, .mini-track > span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7140c9, #c199ff); transition: width .3s ease; }
+.lobby-level { display: flex; justify-content: space-between; gap: 10px; color: #d7c6e9; font-size: 12px; }
+.lobby-profile[role="button"] { cursor: pointer; }
+.lobby-profile[role="button"]:focus-visible { outline: 3px solid #d0afff; outline-offset: 4px; }
+.queue-mode-info { max-width: 760px; margin-top: 14px; color: #d4c6e4; font-size: 13px; line-height: 1.5; }
+.profile-tabs { display: flex; gap: 6px; margin: 0 0 20px; padding: 5px; overflow-x: auto; border: 1px solid #352740; border-radius: 11px; background: #100d18; }
+.profile-tabs button { flex: 1 0 auto; min-height: 44px; padding: 9px 18px; border: 0; border-radius: 7px; color: #c6b7d5; background: transparent; font-weight: 700; cursor: pointer; }
+.profile-tabs button.active { color: #fff; background: #5b3489; box-shadow: inset 0 0 0 1px #a679d8; }
+.profile-tabs button:focus-visible, .profile-filters button:focus-visible, .result-actions button:focus-visible { outline: 3px solid #d0afff; outline-offset: 2px; }
+.profile-tab-panel { display: grid; gap: 20px; }
+.rating-history-block { margin-top: 20px; }
+.rating-chart { position: relative; min-height: 210px; padding: 24px; border: 1px solid #32233f; border-radius: 9px; background: repeating-linear-gradient(0deg, transparent 0 45px, #ffffff09 46px), #0c0913; color: #a99bb9; }
+.rating-point { position: absolute; width: 22px; height: 22px; min-width: 22px; min-height: 22px; aspect-ratio: 1; padding: 0; border: 3px solid #e6d8f5; border-radius: 50%; background: #8c55cf; transform: translate(-50%, 50%); cursor: pointer; z-index: 2; }
+.rating-point.rating-win { background: #4ab99b; }
+.rating-point.rating-loss { background: #d96882; }
+.rating-point.rating-draw { background: #c3a761; }
+.rating-point:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.rating-chart-detail { position: absolute; inset: auto 14px 10px; color: #e2d5ee; font-size: 12px; text-align: center; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.profile-pins { display: grid; gap: 10px; }
+.profile-pin { display: flex; justify-content: space-between; gap: 14px; padding: 12px; border-left: 3px solid #a66ce0; background: #171020; }
+.profile-pin strong { overflow-wrap: anywhere; }
+.profile-pin span { flex: none; color: #cdb4e4; }
+.profile-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.profile-filters label { display: grid; gap: 6px; color: #bcaacb; font-size: 12px; }
+.profile-filters select, .profile-filters input { min-height: 44px; padding: 8px 12px; border: 1px solid #4c365e; border-radius: 7px; color: #f1e8fa; background: #15101e; }
+.profile-filters .btn-secondary { min-height: 44px; }
+.achievement-grid, .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.achievement-card, .inventory-card, .history-row { min-width: 0; padding: 16px; border: 1px solid #392946; border-radius: 11px; background: linear-gradient(145deg, #181020, #100d18); }
+.achievement-card { display: grid; align-content: start; gap: 10px; }
+.achievement-card.opened { border-color: #547d70; }
+.achievement-head { display: flex; align-items: start; gap: 10px; }
+.achievement-head strong { overflow-wrap: anywhere; }
+.achievement-badge { flex: none; color: #cfadf2; font-size: 22px; }
+.achievement-condition { min-height: 42px; margin: 0; color: #c4b5d1; font-size: 13px; line-height: 1.45; }
+.achievement-progress { color: #eee3fa; font-weight: 700; }
+.achievement-card time, .inventory-card small { color: #a99bb6; font-size: 11px; }
+.achievement-card .btn-secondary, .inventory-card .btn-secondary { min-height: 44px; margin-top: 4px; }
+.mini-track { height: 6px; }
+.type-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.type-checks span { padding: 4px 7px; border: 1px solid #4b385b; border-radius: 5px; color: #b8a9c5; font-size: 11px; }
+.type-checks span.done { border-color: #5c9e88; color: #91e2c6; }
+.inventory-card { display: grid; justify-items: center; gap: 9px; text-align: center; }
+.inventory-empty { grid-column: 1 / -1; margin: 0; }
+.inventory-card.equipped { border-color: #9364c6; box-shadow: inset 0 0 22px #8a4fd11a; }
+.inventory-slot { color: #bba5cd; font-size: 11px; text-transform: uppercase; }
+.cosmetic-preview { display: grid; place-items: center; width: 90px; height: 90px; border: 2px solid #765392; border-radius: 18px; color: #e2caff; background: radial-gradient(circle, #4f326c, #171020 70%); font: 800 31px var(--title); }
+.preview-back { aspect-ratio: 3 / 4; height: 116px; border-radius: 9px; background: repeating-linear-gradient(45deg, #1d142b 0 8px, #37204d 8px 10px); }
+.preview-frame { border-radius: 50%; box-shadow: 0 0 0 6px #8150a855; }
+.preview-badge { clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
+.history-list { display: grid; gap: 10px; }
+.history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.history-main, .history-values { display: grid; gap: 5px; }
+.history-main small { color: #a697b5; overflow-wrap: anywhere; }
+.history-values { color: #d8c2ec; text-align: right; }
+.history-row details { grid-column: 1 / -1; }
+.history-row summary { min-height: 36px; color: #cdb2e3; cursor: pointer; }
+.history-detail { display: grid; gap: 6px; padding: 10px; color: #d6c8e2; background: #0d0a14; }
+#btnHistoryMore, #btnLeaderboardMore { min-height: 44px; justify-self: center; }
+.season-scroll { display: grid; gap: 20px; }
+.season-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.season-summary h3 { margin: 7px 0; font: italic 800 28px var(--title); overflow-wrap: anywhere; }
+.season-summary p { margin: 0; color: #b6a7c4; }
+.season-points { flex: none; display: grid; justify-items: end; }
+.season-points strong { color: #d7b4ff; font: 800 45px var(--title); }
+.season-points small { max-width: 300px; color: #c3b2d2; text-align: right; }
+.season-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.season-reward { display: grid; align-content: start; justify-items: center; gap: 8px; min-width: 0; padding: 13px 8px; border: 1px solid #3f2d4e; border-radius: 9px; background: #14101c; text-align: center; }
+.season-reward.claimed { border-color: #5d8e7c; background: #102019; }
+.season-reward strong { overflow-wrap: anywhere; font-size: 12px; }
+.season-reward small { color: #ad9cbb; }
+.season-reward-icon { color: #c89cf2; font-size: 22px; }
+.season-columns { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.quest-list, .league-list { display: grid; gap: 9px; }
+.quest { display: grid; gap: 7px; padding: 12px; border-left: 3px solid #6a4786; background: #15101d; }
+.quest.claimed { border-left-color: #63a58c; }
+.quest-period { color: #aa8fc1; font-size: 10px; text-transform: uppercase; }
+.quest-claimed { color: #8dd8ba; font-size: 12px; }
+.league-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px; border-bottom: 1px solid #312339; }
+.league-row small { grid-column: 1 / -1; color: #c09bdd; }
+.leaderboard-table-wrap { overflow-x: auto; }
+.leaderboard-table { width: 100%; border-collapse: collapse; color: #e8def1; font-size: 13px; }
+.leaderboard-table th, .leaderboard-table td { padding: 11px 10px; border-bottom: 1px solid #34253f; text-align: left; white-space: nowrap; }
+.leaderboard-table th { color: #ad9aba; font-size: 11px; text-transform: uppercase; }
+.leaderboard-own { display: grid; gap: 8px; margin-bottom: 12px; padding: 12px; border: 1px solid #745095; border-radius: 8px; background: #21152e; }
+.leaderboard-own:empty { display: none; }
+#leaderboardStatus { color: #b7a7c4; }
+/* Результат: кнопки всегда доступны, длинный список прокручивается внутри диалога. */
+#overlay { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: auto; }
+.result-card { display: flex; flex-direction: column; align-items: center; gap: 13px; width: min(680px, 100%); max-height: calc(100dvh - 24px); padding: 18px; overflow-y: auto; border: 1px solid #6b478b; border-radius: 16px; background: #0d0a14f5; box-shadow: 0 20px 80px #000b; }
+.result-card #overlayBanner { max-width: min(360px, 80vw); max-height: 24vh; object-fit: contain; }
+.result-card #overlayMsg { font-size: clamp(30px, 5vw, 46px); text-align: center; }
+.result-progression { display: grid; gap: 7px; width: 100%; }
+.result-line { padding: 9px 12px; border-left: 3px solid #9661ca; border-radius: 4px; color: #eee2fa; background: #191120; font-size: 16px; opacity: 0; transform: translateY(5px); transition: opacity .18s ease, transform .18s ease; }
+.result-line.visible { opacity: 1; transform: none; }
+.result-details { width: 100%; padding: 12px; border: 1px solid #3c2c49; border-radius: 8px; color: #cbbbd8; background: #09070e; font-size: 13px; overflow-wrap: anywhere; }
+.result-actions { position: sticky; bottom: -18px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; padding: 12px 18px 18px; background: #0d0a14; z-index: 3; }
+#overlay .result-actions button, #overlay button { width: auto; min-width: 120px; min-height: 44px; aspect-ratio: auto; padding: 9px 15px; font-size: 13px; }
+@media (max-width: 1150px) {
+  .profile-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .achievement-grid, .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .season-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .season-columns { grid-template-columns: 1fr; }
+  .season-summary { align-items: start; }
+  .season-points strong { font-size: 36px; }
+  .history-row { grid-template-columns: 1fr; }
+  .history-values { grid-auto-flow: column; justify-content: start; text-align: left; }
+}
+@media (max-width: 560px) {
+  .profile-head { flex-wrap: wrap; height: auto; min-height: 0; gap: 8px; padding: 10px 12px; }
+  .profile-head .page-brand { flex: 1 1 100%; font-size: 22px; }
+  .profile-head h2 { display: block; flex: 1 1 100%; font-size: 18px; white-space: normal; }
+  .profile-head .profile-title-user { order: initial; flex: 1 1 100%; margin: 0; }
+  .profile-head .btn-secondary { min-width: 0; min-height: 40px; padding: 7px 8px; font-size: 12px; }
+  #profile .profile-head .btn-secondary { flex: 1 1 0; }
+  .profile-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-rating { grid-column: auto; }
+  .profile-tabs { gap: 4px; margin-inline: -4px; }
+  .profile-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: 12px; }
+  .achievement-grid, .inventory-grid { grid-template-columns: 1fr; }
+  .season-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .season-summary { display: grid; }
+  .season-points { justify-items: start; }
+  .season-points small { text-align: left; }
+  .leaderboard-filters { display: grid; grid-template-columns: 1fr; }
+  .leaderboard-filters > * { width: 100%; }
+  .result-card { padding: 13px; gap: 10px; }
+  .result-card #overlayBanner { max-height: 18vh; }
+  .result-line { padding: 8px 10px; font-size: 14px; }
+  .result-actions { bottom: -13px; width: 100%; padding: 10px 13px 13px; }
+  #overlay .result-actions button { flex: 1 1 42%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-line, .xp-track > span, .mini-track > span { transition: none !important; transform: none !important; }
+}
+body.reduce-motion .result-line { transition: none !important; transform: none !important; }

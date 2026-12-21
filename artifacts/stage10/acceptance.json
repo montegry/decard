@@ -1,0 +1,136 @@
+{
+  "suite": "stage10_acceptance",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scenarios": [
+    {
+      "test": "__main__.Stage10Acceptance.test_01_legacy_migration_backup_repeat_and_restore",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_02_new_player_four_draws_then_win",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_03_sixth_bot_next_day_and_local_win",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_04_threshold_repeat_reconnect_and_restart",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_05_atomic_combined_rewards_and_lost_delivery",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_06_close_uses_peak_and_new_season_recalibrates",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_07_real_ws_compatibility_reconnect_and_queue_recovery",
+      "status": "passed"
+    },
+    {
+      "test": "__main__.Stage10Acceptance.test_08_real_archive_clean_upgrade_and_separate_restore",
+      "status": "passed"
+    }
+  ],
+  "observations": {
+    "01_migration": {
+      "rating": 1187,
+      "games": 40,
+      "wins": 19,
+      "repeat_changed": false,
+      "backup_restored": true
+    },
+    "02_new_player": {
+      "elo": 1016,
+      "league": "silver",
+      "games": 5,
+      "wins": 1,
+      "draws": 4,
+      "winrate": 0.2,
+      "xp": 220,
+      "level": 2,
+      "xp_in_level": 120,
+      "xp_for_next": 125,
+      "base_points": 110,
+      "quest_points": 15,
+      "total_points": 125,
+      "required_achievements_opened": true
+    },
+    "03_bot_limit": {
+      "sixth_xp": 0,
+      "sixth_points": 0,
+      "progression_unchanged": true,
+      "next_day_xp": 20,
+      "local_rating": 1000.0,
+      "local_progression_unchanged": true
+    },
+    "04_threshold": {
+      "before": 249,
+      "after": 279,
+      "season_track_grants": 1,
+      "repeat_same": true,
+      "reconnect_same": true,
+      "restart_same": true
+    },
+    "05_combined_final": {
+      "transaction_begin_immediate": 1,
+      "game_over_messages": 1,
+      "notification_windows": 1,
+      "level": "1→2",
+      "league": "gold",
+      "achievements": [
+        "A01",
+        "A02",
+        "A03",
+        "B04",
+        "D01",
+        "D05"
+      ],
+      "delivery_lost_recovered": true,
+      "history_complete": true,
+      "repeat_changed": false
+    },
+    "06_season_close": {
+      "old_place": 1,
+      "old_peak": "gold",
+      "old_current": "silver",
+      "frame": "void_ascension_frame_gold",
+      "new_season_elo": 1090,
+      "new_calibration": "0/5",
+      "old_place_changed": false
+    },
+    "07_ws_compatibility": {
+      "completed": [
+        "old-old",
+        "old-new",
+        "new-new"
+      ],
+      "duplicate_after_reconnect": true,
+      "turn_advanced_twice": false,
+      "queue_recovered_after_departure": true
+    },
+    "08_archive_install": {
+      "archive_bytes": 47235244,
+      "clean_required_files": true,
+      "offline_wheels_present": true,
+      "isolated_archive_import": true,
+      "db_preserved": true,
+      "audit_preserved": true,
+      "matches_preserved": true,
+      "installer_backup": true,
+      "separate_restore": true,
+      "linux_systemd_venv_tested": false
+    }
+  },
+  "failure_details": [],
+  "limitations": [
+    "На Windows проверен файловый этап install.sh; root, systemd, venv и реальный Linux-запуск не проверялись.",
+    "Совместимость завершения проверена через настоящий WS и surrender; полный lethal-матч покрыт server.tests.test_ws_integration."
+  ]
+}

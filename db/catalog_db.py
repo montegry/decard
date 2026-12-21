@@ -180,10 +180,11 @@ class CatalogDB:
         self._conn.commit()
         return new_version
 
-    def add_card(self, c: dict) -> int:
+    def add_card(self, c: dict, *, commit: bool = True) -> int:
         """Новая карта каталога (версия 1). id обязан быть свободным (§0.5, ADR-0004).
 
         rarity отсутствует — провизорно по cost (rarity_for_cost).
+        commit=False используется только внешней атомарной транзакцией батча.
         Возвращает id карты.
         """
         self._validate_card(c)
@@ -207,14 +208,16 @@ class CatalogDB:
                 c.get("note", "новая карта"),
             ),
         )
-        self._conn.commit()
+        if commit:
+            self._conn.commit()
         return c["id"]
 
-    def set_catalog_version(self, version: str) -> None:
+    def set_catalog_version(self, version: str, *, commit: bool = True) -> None:
         self._conn.execute(
             "INSERT OR REPLACE INTO meta (key, value) VALUES ('catalog_version', ?)",
             (version,))
-        self._conn.commit()
+        if commit:
+            self._conn.commit()
 
     def card_history(self, card_id: int) -> list[dict]:
         """Все версии карты, старые первыми."""
@@ -246,14 +249,34 @@ def seed_from_json(
     catalog_path: str | Path = ROOT / "data" / "card_catalog.json",
     db_path: str | Path = DEFAULT_DB_PATH,
 ) -> CatalogDB:
-    """Сид БД из JSON-файла каталога (одноразовая миграция T3.1)."""
+    """Сид через временную БД; ошибка не изменяет существующий каталог."""
+    import os
+    import shutil
+    import tempfile
+
     db_path = Path(db_path)
-    if db_path.exists():
-        db_path.unlink()
+    # Разбор выполняется ДО любых операций с рабочей БД.
     doc = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
-    db = CatalogDB(db_path)
-    db.import_catalog(doc)
-    return db
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{db_path.name}.", suffix=".tmp", dir=db_path.parent)
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    seeded = None
+    try:
+        seeded = CatalogDB(tmp_path)
+        seeded.import_catalog(doc)
+        seeded.close()
+        seeded = None
+        if db_path.exists():
+            # Сид — одноразовая миграция, не операция над живой БД сервера.
+            shutil.copy2(db_path, Path(f"{db_path}.bak"))
+        os.replace(tmp_path, db_path)
+    finally:
+        if seeded is not None:
+            seeded.close()
+        tmp_path.unlink(missing_ok=True)
+    return CatalogDB(db_path)
 
 
 def migrate_001_rarity(db_path: str | Path = DEFAULT_DB_PATH) -> None:

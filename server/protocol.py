@@ -15,6 +15,7 @@ STALE_SEQ = "stale_seq"
 NOT_IN_MATCH = "not_in_match"
 MATCH_OVER = "match_over"
 BAD_ACTION = "bad_action"
+INTENT_CONFLICT = "intent_conflict"
 
 
 class ProtocolError(Exception):
@@ -24,6 +25,16 @@ class ProtocolError(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+def parse_intent_id(raw) -> str | None:
+    """Необязательный ключ идемпотентности; None сохраняет протокол v1."""
+    if raw is None:
+        return None
+    if (not isinstance(raw, str) or not 1 <= len(raw) <= 128
+            or not raw.isascii() or any(not 33 <= ord(ch) <= 126 for ch in raw)):
+        raise ProtocolError(BAD_ACTION, "некорректный intent_id")
+    return raw
 
 
 def parse_target(raw) -> object:

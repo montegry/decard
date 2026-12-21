@@ -190,6 +190,47 @@ class Engine:
             "compensation": self.compensation,
         }
 
+    # ------------------------------------------------------- сохранение RNG
+    def rng_snapshot(self) -> dict:
+        """Состояние MT19937 как plain data; живой Random не сериализуется."""
+        def jsonable(value):
+            if isinstance(value, tuple):
+                return [jsonable(item) for item in value]
+            return value
+
+        return {
+            "algorithm": "python-random-mt19937",
+            "state": (jsonable(self._rng.getstate())
+                      if self._rng is not None else None),
+            "legacy_unavailable": self._rng is None,
+        }
+
+    def restore_rng_snapshot(self, payload: dict) -> None:
+        """Восстановить точное состояние RNG либо честный legacy-маркер."""
+        if not isinstance(payload, dict) or payload.get("algorithm") != "python-random-mt19937":
+            raise ValueError("неподдерживаемый формат RNG")
+        state = payload.get("state")
+        if state is None:
+            if not payload.get("legacy_unavailable"):
+                raise ValueError("состояние RNG отсутствует")
+            # В legacy-снимке исходное состояние невосстановимо. Текущие
+            # правила не используют RNG после start; None не маскирует это под
+            # искусственно созданный новый генератор.
+            self._rng = None
+            return
+
+        def tuplify(value):
+            if isinstance(value, list):
+                return tuple(tuplify(item) for item in value)
+            return value
+
+        try:
+            restored = random.Random()
+            restored.setstate(tuplify(state))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("повреждённое состояние RNG") from exc
+        self._rng = restored
+
     # ------------------------------------------------------------------ розыгрыш
     def play_card(self, p: int, hand_index: int, target=None) -> None:
         self._require_active(p)

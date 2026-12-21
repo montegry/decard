@@ -36,8 +36,13 @@ def normalize_id(source_id: str) -> str:
 
 class Normalizer:
     def __init__(self, aliases_path: Path = ALIASES_PATH,
-                 generic_path: Path = GENERIC_PATH):
+                 generic_path: Path = GENERIC_PATH,
+                 catalog_path: Path = ROOT / "data" / "card_catalog.json"):
         doc = json.loads(aliases_path.read_text(encoding="utf-8"))
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        self.types = {c["id"]: c["type"] for c in catalog["cards"]}
+        self.by_name = {(c["type"], normalize_id(c["name"])): c["id"]
+                        for c in catalog["cards"]}
         self.aliases = doc["aliases"]
         self.model_aliases = doc["model_aliases"]
         self.generic_by_kind = doc["generic_by_kind"]
@@ -45,13 +50,21 @@ class Normalizer:
         self.generic_cards = {c["id"]: c for c in gen["cards"]}
 
     def map_tool(self, tool: ToolRef) -> dict:
-        """ToolRef → запись коллекции {card_id, via, ...}. Промахов нет."""
+        """ToolRef → запись коллекции; алиас не может пересечь тип карты."""
         key = normalize_id(tool.source_id)
         card_id: int | None = None
         if tool.kind == "model":
             card_id = self._map_model(key)
         else:
-            card_id = self.aliases.get(key)
+            for candidate in dict.fromkeys(
+                    (key, normalize_id(tool.display_name))):
+                aliased = self.aliases.get(candidate)
+                if self.types.get(aliased) == tool.kind:
+                    card_id = aliased
+                else:
+                    card_id = self.by_name.get((tool.kind, candidate))
+                if card_id is not None:
+                    break
         if card_id is not None:
             via = "alias"
         else:

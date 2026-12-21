@@ -63,6 +63,7 @@ foreach ($d in $dirs) {
 }
 Copy-Item -Force (Join-Path $SrcDir "client_agent.py") $AppDir
 Copy-Item -Force (Join-Path $SrcDir "client_diagnostics.py") $AppDir
+Copy-Item -Force (Join-Path $SrcDir "client_update.py") $AppDir
 Copy-Item -Force (Join-Path $SrcDir "log_support.py") $AppDir
 Copy-Item -Force (Join-Path $SrcDir "VERSION") $AppDir
 New-Item -ItemType Directory -Force -Path (Join-Path $AppDir "db") | Out-Null

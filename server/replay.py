@@ -7,7 +7,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -16,11 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from game_core.cards import Catalog  # noqa: E402
-from server.match import REPLAY_VERSION, Match, Reject  # noqa: E402
+from server.match import (  # noqa: E402
+    HASH_VERSION,
+    LEGACY_HASH_VERSION,
+    LEGACY_REPLAY_VERSION,
+    SUPPORTED_REPLAY_VERSIONS,
+    Match,
+    Reject,
+    _digest,
+)
 
 
 class ReplayError(Exception):
-    """Формат, версия или каталог не позволяют выполнить replay."""
+    """Формат, версия или каталог не позволяет выполнить replay."""
 
 
 class ReplayDivergence(Exception):
@@ -85,10 +92,13 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
     header = records[0]
     if header.get("type") != "match_start":
         raise ReplayError("первая запись не match_start")
-    if header.get("replay_version") != REPLAY_VERSION:
-        raise ReplayError(
-            f"неподдерживаемая replay_version: {header.get('replay_version')!r}"
-        )
+    replay_version = header.get("replay_version")
+    if replay_version not in SUPPORTED_REPLAY_VERSIONS:
+        raise ReplayError(f"неподдерживаемая replay_version: {replay_version!r}")
+    hash_version = header.get(
+        "hash_version",
+        LEGACY_HASH_VERSION if replay_version == LEGACY_REPLAY_VERSION else HASH_VERSION,
+    )
     if any(r.get("type") == "match_start" for r in records[1:]):
         raise ReplayError("в файле больше одной записи match_start")
 
@@ -103,6 +113,8 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
             match_id=str(_require(header, "match_id", 0)),
             player_ids=tuple(_require(header, "players", 0)),
             engine_config=_require(header, "engine_config", 0),
+            replay_version=replay_version,
+            hash_version=hash_version,
             audit_dir=None,
         )
     except ReplayError:
@@ -110,16 +122,14 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
     except (KeyError, TypeError, ValueError) as e:
         raise ReplayError(f"некорректный match_start: {e}") from e
 
-    # match_start фиксирует состояние до события start, поэтому его seq=0,
-    # а после конструктора Match уже имеет seq=1. Хешируем именно контрактную
-    # предстартовую точку, не изменяя восстановленное игровое состояние.
-    initial_snapshot = match.snapshot()
+    # match_start фиксирует состояние до события start, при seq=0.
+    initial_snapshot = (match._snapshot_v1()
+                        if hash_version == LEGACY_HASH_VERSION else match.snapshot())
     initial_snapshot["seq"] = _require(header, "seq", 0)
-    initial_payload = json.dumps(
-        initial_snapshot, ensure_ascii=False,
-        sort_keys=True, separators=(",", ":"),
-    ).encode("utf-8")
-    actual_initial_hash = hashlib.sha256(initial_payload).hexdigest()
+    if hash_version != LEGACY_HASH_VERSION:
+        initial_snapshot["event_log"] = []
+        initial_snapshot["intent_receipts"] = []
+    actual_initial_hash = _digest(initial_snapshot)
     if actual_initial_hash != _require(header, "state_hash", 0):
         raise ReplayDivergence("начальное состояние не совпадает с match_start")
 
@@ -128,6 +138,8 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
         rtype = rec.get("type")
         if rtype not in ("intent", "rejected"):
             continue
+        if rec.get("hash_version", hash_version) != hash_version:
+            raise ReplayError(f"запись {index}: смешаны версии state_hash")
         actor = _require(rec, "actor", index)
         action = _require(rec, "action", index)
         seq_expected = _require(rec, "seq_expected", index)
@@ -138,7 +150,11 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
                     f"запись {index}: состояние перед отклонённым Intent не совпадает"
                 )
         try:
-            match.apply_intent(actor, action, seq_expected)
+            result = match.apply_intent(
+                actor, action, seq_expected, intent_id=rec.get("intent_id"))
+            if result.get("duplicate"):
+                raise ReplayDivergence(
+                    f"запись {index}: принятый Intent продублирован в журнале")
         except Reject as e:
             if rtype != "rejected":
                 raise ReplayDivergence(
@@ -150,7 +166,7 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
                 )
             rejected += 1
         else:
-            if rtype != "intent":
+            if rtype == "rejected":
                 raise ReplayDivergence(
                     f"запись {index}: отклонённый в журнале Intent неожиданно принят"
                 )
@@ -186,10 +202,10 @@ def verify_replay(path: str | Path, catalog: Catalog) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Проверка детерминированного replay")
     sub = parser.add_subparsers(dest="command", required=True)
-    verify = sub.add_parser("verify", help="проиграть NDJSON и сверить все хеши")
+    verify = sub.add_parser("verify", help="проверить и сверить все хеши")
     verify.add_argument("path", type=Path)
-    verify.add_argument("--catalog", type=Path,
-                        default=ROOT / "data" / "card_catalog.json")
+    verify.add_argument(
+        "--catalog", type=Path, default=ROOT / "data" / "card_catalog.json")
     args = parser.parse_args()
 
     try:

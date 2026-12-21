@@ -268,3 +268,46 @@ class MigrationTest(unittest.TestCase):
         conn.execute("INSERT INTO cards (id, name, type) VALUES (9000, 'Filler', 'neutral')")
         conn.commit()
         conn.close()
+
+
+class SeedSafetyTest(unittest.TestCase):
+    """Неуспешный сид не имеет права изменять существующий каталог."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.db_path = base / "agentcards.db"
+        self.bad_catalog = base / "bad_catalog.json"
+        db = seed_from_json(CATALOG_PATH, self.db_path)
+        self.expected = db.export_catalog()
+        db.close()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_malformed_json_preserves_existing_db(self):
+        before = self.db_path.read_bytes()
+        self.bad_catalog.write_text("{", encoding="utf-8")
+        with self.assertRaises(json.JSONDecodeError):
+            seed_from_json(self.bad_catalog, self.db_path)
+        self.assertEqual(self.db_path.read_bytes(), before)
+        db = CatalogDB(self.db_path)
+        try:
+            self.assertEqual(db.export_catalog(), self.expected)
+        finally:
+            db.close()
+
+    def test_invalid_card_preserves_existing_db(self):
+        before = self.db_path.read_bytes()
+        self.bad_catalog.write_text(json.dumps({
+            "version": "9.9.9",
+            "cards": [{"id": 999, "name": "Bad", "type": "model", "cost": 1}],
+        }), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            seed_from_json(self.bad_catalog, self.db_path)
+        self.assertEqual(self.db_path.read_bytes(), before)
+        db = CatalogDB(self.db_path)
+        try:
+            self.assertEqual(db.export_catalog(), self.expected)
+        finally:
+            db.close()

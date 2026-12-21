@@ -154,6 +154,8 @@ let session = null;        // {playerId, token}
 let match = null;          // {id, seat, seq, view}
 let selected = null;       // {kind: "hand"|"attacker", index|instanceId, card?}
 let reconnectTimer = null;
+let gameOverTimer = null;
+let feedbackReturnFocus = null;
 
 // ---------------------------------------------------------------- helpers
 const oppSeat = () => 1 - match.seat;
@@ -170,29 +172,55 @@ function intent(action) {
 
 // ------------------------------------------------------- легальные действия
 // Клиентская подсветка: дублирует правила §2 (сервер всё равно валидирует).
+const BOARD_LIMIT = 7;
 function legalHandTargets(card) {
   // null — цель не нужна; массив — легальные цели заклинания
   if (!card.spell) return null;
   const k = card.spell.kind;
-  if (k === "buff_all" || k === "draw") return null;
+  if (k === "buff_all" || k === "draw" || k === "gain_mana") return null;
   if (k === "buff") return me().board.map(m => m.instance_id);
   if (k === "burn") return ["hero", ...op().board.map(m => m.instance_id)];
   if (k === "removal") return op().board.map(m => m.instance_id);
   return null;
 }
 
+// Единый клиентский селектор: и подсветка, и текст причины используют один
+// результат проверки. Порядок причин повторяет Engine.play_card/attack.
+function playAvailability(card) {
+  if (phase() === "game_over") return { legal: false, reason: "Матч завершён" };
+  if (!myTurn()) return { legal: false, reason: "Сейчас ход оппонента" };
+  if (phase() !== "play")
+    return { legal: false, reason: "Розыгрыш доступен только в фазе розыгрыша" };
+  if (card.cost > me().mana)
+    return { legal: false, reason: `Не хватает маны: ${card.cost} > ${me().mana}` };
+  if (!card.spell && me().board.length >= BOARD_LIMIT)
+    return { legal: false, reason: `Стол полон (лимит ${BOARD_LIMIT})` };
+  const targets = legalHandTargets(card);
+  if (Array.isArray(targets) && targets.length === 0)
+    return { legal: false, reason: "Для этого заклинания нет легальной цели" };
+  return { legal: true, reason: "" };
+}
+
 function canPlay(card) {
-  if (!myTurn() || phase() !== "play") return false;
-  if (card.cost > me().mana) return false;
-  if (!card.spell && me().board.length >= 7) return false;
-  const t = legalHandTargets(card);
-  if (Array.isArray(t) && t.length === 0) return false; // некуда целить
-  return true;
+  return playAvailability(card).legal;
+}
+
+function attackAvailability(mn) {
+  if (phase() === "game_over") return { legal: false, reason: "Матч завершён" };
+  if (!myTurn()) return { legal: false, reason: "Сейчас ход оппонента" };
+  if (phase() !== "attack")
+    return { legal: false, reason: "Атака доступна только в фазе атаки" };
+  if (mn.attacks_this_turn >= 1)
+    return { legal: false, reason: "Существо уже атаковало в этот ход" };
+  if (mn.summoning_sick)
+    return { legal: false, reason: "Болезнь вызова: существо не атакует в ход выхода" };
+  if (mn.attack <= 0)
+    return { legal: false, reason: "Существо с атакой 0 не атакует" };
+  return { legal: true, reason: "" };
 }
 
 function canAttack(mn) {
-  return myTurn() && phase() === "attack" && !mn.summoning_sick
-    && mn.attack > 0 && mn.attacks_this_turn === 0;
+  return attackAvailability(mn).legal;
 }
 
 function legalAttackTargets() {
@@ -303,6 +331,15 @@ fetch("../data/card_descriptions.json").then(r => r.ok ? r.json() : {})
   .catch(() => fetch("/data/card_descriptions.json").then(r => r.json())
     .then(d => { CARD_DESCR = d; }).catch(() => {}));
 
+// Проверенные выдержки и ссылки на официальную документацию. Если записи
+// пока нет, галерея честно обозначает краткое описание как текст каталога.
+let CARD_DOCS = {};
+fetch("../data/card_documentation.json").then(r => r.ok ? r.json() : {})
+  .then(d => { CARD_DOCS = d; if (galSelectedId) renderGalleryPanel(); })
+  .catch(() => fetch("/data/card_documentation.json").then(r => r.json())
+    .then(d => { CARD_DOCS = d; if (galSelectedId) renderGalleryPanel(); })
+    .catch(() => {}));
+
 // ссылки «установить/подробнее» для галереи (tools/build_card_links.py)
 let CARD_LINKS = {};
 fetch("../data/card_links.json").then(r => r.ok ? r.json() : {})
@@ -339,11 +376,14 @@ function gameTextLines(card, stats) {
   return lines;
 }
 
-function showDetail(el) {
+function showDetail(el, pinned = false) {
   const card = el._card, stats = el._stats;
   if (!card) return;
   const d = $("cardDetail");
   d.innerHTML = "";
+  d.classList.toggle("pinned", pinned);
+  d.setAttribute("role", pinned ? "dialog" : "tooltip");
+  d.setAttribute("aria-label", `Карта: ${card.name}`);
   const big = cardEl(card, stats);
   d.appendChild(big);
   const info = document.createElement("div");
@@ -354,6 +394,16 @@ function showDetail(el) {
     gameTextLines(card, stats).map(t => `<p>${t}</p>`).join("") +
     (real ? `<div class="cd-sec">В реальном ИИ-стеке</div><p>${real}</p>` : "");
   d.appendChild(info);
+  if (pinned) {
+    const close = document.createElement("button");
+    close.id = "btnCardDetailClose";
+    close.className = "header-icon";
+    close.type = "button";
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "Закрыть подробности карты");
+    close.onclick = hideDetail;
+    d.appendChild(close);
+  }
   d.hidden = false;
 }
 
@@ -361,14 +411,14 @@ function hideDetail() {
   if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
   hoverEl = null;
   const d = $("cardDetail");
-  if (d) d.hidden = true;
+  if (d) { d.hidden = true; d.classList.remove("pinned"); }
 }
 let hoverTimer = null, hoverEl = null;
 document.addEventListener("mouseover", (e) => {
   const c = e.target.closest(".card");
   if (c === hoverEl) return;
   hideDetail();
-  if (!c || !c._card || $("cardDetail").contains(c)) return;
+  if (!c || !c._card || $("cardDetail").contains(c) || c.closest("#gallery")) return;
   hoverEl = c;
   hoverTimer = setTimeout(() => showDetail(c), 500);
 });
@@ -377,6 +427,55 @@ document.addEventListener("mouseout", (e) => {
 });
 document.addEventListener("mousedown", hideDetail);
 document.addEventListener("wheel", hideDetail, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("cardDetail").hidden) hideDetail();
+});
+
+// Единый обёрточный обработчик: клавиатура и touch используют тот же action,
+// что и обычный клик. Просмотр карты не вызывает action и не отправляет Intent.
+function bindMatchCard(el, action) {
+  const card = el._card;
+  el.setAttribute("role", "button");
+  el.tabIndex = 0;
+  el.setAttribute("aria-keyshortcuts", "i");
+  el.setAttribute("aria-label", `${card.name}. ${gameTextLines(card, el._stats).join(" ")} ` +
+    "Действие: Enter или пробел. Подробности: I или долгое нажатие.");
+  el.title = "Действие: клик / Enter. Подробности: I / долгое нажатие";
+  el.onclick = () => {
+    if (el._suppressAction) { el._suppressAction = false; return; }
+    action();
+  };
+  el.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault(); el.onclick();
+    } else if (e.key && e.key.toLowerCase() === "i") {
+      e.preventDefault(); showDetail(el, true);
+    }
+  };
+  el.oncontextmenu = (e) => { e.preventDefault(); showDetail(el, true); };
+  let touchTimer = null, touchStart = null;
+  const cancelTouch = () => {
+    if (touchTimer) clearTimeout(touchTimer);
+    touchTimer = null; touchStart = null;
+  };
+  el.onpointerdown = (e) => {
+    if (e.pointerType !== "touch") return;
+    cancelTouch();
+    touchStart = { x: e.clientX, y: e.clientY };
+    touchTimer = setTimeout(() => {
+      touchTimer = null;
+      el._suppressAction = true;
+      showDetail(el, true);
+      setTimeout(() => { el._suppressAction = false; }, 800);
+    }, 480);
+  };
+  el.onpointermove = (e) => {
+    if (!touchStart) return;
+    if (Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > 12) cancelTouch();
+  };
+  el.onpointerup = cancelTouch;
+  el.onpointercancel = cancelTouch;
+}
 
 function renderMana(elId, mana, maxMana) {
   const el = $(elId); el.innerHTML = "";
@@ -408,11 +507,21 @@ function renderOppHand(count) {
   }
 }
 
-function render() {
+function addJournalEntries(entries) {
+  if (!match || !entries || !entries.length) return;
+  const current = Array.isArray(match.journal) ? match.journal : [];
+  match.journal = current.concat(entries).slice(-60);
+  if (typeof renderMatchJournal === "function") renderMatchJournal(match.journal);
+}
+
+function render(options = {}) {
   if (!match) return;
+  const previousLayout = options.animateLayout === false || typeof captureLayout !== "function"
+    ? null : captureLayout();
   const v = match.view;
   $("table").hidden = false;
   $("lobby").hidden = true;
+  syncAudioMode();
 
   // панели
   $("oppName").textContent = match.oppName;
@@ -448,6 +557,7 @@ function render() {
   op().board.forEach(mn => {
     const el = cardEl(catalog[mn.card_id], mn);
     el.dataset.iid = mn.instance_id;
+    el.dataset.slide = `unit-${mn.instance_id}`;
     if (selected && selected.kind === "hand" && selected.targets.includes(mn.instance_id))
       el.classList.add("target");
     if (selected && selected.kind === "attacker" && selected.targets.includes(mn.instance_id))
@@ -464,6 +574,7 @@ function render() {
   me().board.forEach(mn => {
     const el = cardEl(catalog[mn.card_id], mn);
     el.dataset.iid = mn.instance_id;
+    el.dataset.slide = `unit-${mn.instance_id}`;
     if (selected && selected.kind === "attacker" && selected.instanceId === mn.instance_id)
       el.classList.add("selected");
     else if (canAttack(mn)) el.classList.add("legal");
@@ -473,11 +584,16 @@ function render() {
     mb.appendChild(el);
   });
 
-  // рука
+  // рука: номер копии отличает одинаковые карты при FLIP-перестановке.
   const hd = $("myHand"); hd.innerHTML = "";
+  const handCopies = {};
   me().hand.forEach((cid, hi) => {
     const card = catalog[cid];
     const el = cardEl(card, card.spell ? null : { attack: card.attack, health: card.health, keywords: card.keywords || [] });
+    const copy = handCopies[cid] || 0;
+    handCopies[cid] = copy + 1;
+    el.dataset.cid = cid;
+    el.dataset.slide = `hand-${cid}-${copy}`;
     if (selected && selected.kind === "hand" && selected.index === hi)
       el.classList.add("selected");
     else if (canPlay(card)) el.classList.add("legal");
@@ -485,22 +601,26 @@ function render() {
     hd.appendChild(el);
   });
 
+  document.querySelectorAll("#myHand .card, #myBoard .card, #oppBoard .card")
+    .forEach(el => bindMatchCard(el, el.onclick));
   $("hint").textContent = hintText();
+  if (previousLayout && typeof runLayoutAnimations === "function")
+    runLayoutAnimations(previousLayout);
 }
 
 function hintText() {
   if (!match || phase() === "game_over") return "";
   if (!myTurn()) return "ждём хода оппонента…";
   if (selected) {
-    if (selected.kind === "attacker") return "выберите цель атаки (подсвечено красным) или кликните существо снова для отмены";
-    return "выберите цель заклинания (подсвечено красным) или кликните карту снова для отмены";
+    if (selected.kind === "attacker") return "выберите цель атаки или кликните существо снова для отмены";
+    return "выберите цель заклинания или кликните карту снова для отмены";
   }
-  if (phase() === "play") return "зелёным подсвечены карты, которые можно разыграть";
-  if (phase() === "attack") return "зелёным подсвечены существа, которые могут атаковать";
+  if (phase() === "play") return "выберите карту; недоступная покажет причину · подробности: I / долгое нажатие";
+  if (phase() === "attack") return "выберите существо; недоступное покажет причину · подробности: I / долгое нажатие";
   return "";
 }
 
-// контекст для Tier-1 анимаций (anim.js)
+// Визуальный контекст не входит в GameState и существует только до конца FX.
 function animCtx(capturePrev) {
   return {
     seat: match.seat,
@@ -508,11 +628,29 @@ function animCtx(capturePrev) {
     el: (iid) => document.querySelector(`.board .card[data-iid="${iid}"]`),
     heroEl: (seat) => $(seat === match.seat ? "myBar" : "oppBar"),
     boardEl: (seat) => $(seat === match.seat ? "myBoard" : "oppBoard"),
+    tableEl: () => $("table"),
+    turnEl: () => $("turnInfo"),
+    actionEls: () => [...document.querySelectorAll(
+      "#myHand .card.legal, #myBoard .card.legal, #midBar button:not(:disabled)")],
     deckEl: (seat) => document.querySelector(
       seat === match.seat ? "#myBar .deck-wrap" : "#oppBar .deck-wrap"),
     handEls: (n) => {
       const kids = [...$("myHand").children];
       return n < 0 ? kids.slice(n) : kids.slice(0, n);
+    },
+    playCard: (ev) => {
+      const card = catalog[ev.card_id];
+      if (card) return cardEl(card, card.spell ? null : {
+        attack: card.attack, health: card.health, keywords: card.keywords || [] });
+      const back = document.createElement("div");
+      back.className = "card card-back-play";
+      const src = uiImg("UI-002");
+      if (src) {
+        const img = document.createElement("img");
+        img.src = src; img.alt = ""; img.draggable = false;
+        back.appendChild(img);
+      }
+      return back;
     },
     deathCard: (ev) => {
       const card = catalog[ev.card_id] || { name: "?", type: "?", cost: 0 };
@@ -523,8 +661,14 @@ function animCtx(capturePrev) {
 }
 
 // ---------------------------------------------------------------- клики
+function showUnavailable(status) {
+  $("hint").textContent = status.reason;
+  if (typeof audioUi === "function") audioUi("error");
+}
+
 function onHandClick(hi, card) {
-  if (!myTurn() || phase() !== "play" || !canPlay(card)) return;
+  const availability = playAvailability(card);
+  if (!availability.legal) { showUnavailable(availability); return; }
   if (selected && selected.kind === "hand" && selected.index === hi) {
     selected = null; render(); return;           // отмена выбора
   }
@@ -539,12 +683,16 @@ function onHandClick(hi, card) {
 
 function onBoardClick(mn) {
   // клик по своему существу: выбор атакующего ИЛИ цель баффа
-  if (selected && selected.kind === "hand" && selected.targets.includes(mn.instance_id)) {
-    onTargetClick(mn.instance_id); return;
+  if (selected && selected.kind === "hand") {
+    if (selected.targets.includes(mn.instance_id)) onTargetClick(mn.instance_id);
+    else showUnavailable({ reason: "Эта цель недоступна для выбранного действия" });
+    return;
   }
-  if (!canAttack(mn) && !(selected && selected.kind === "attacker"
-      && selected.instanceId === mn.instance_id)) return;
-  if (selected && selected.kind === "attacker" && selected.instanceId === mn.instance_id) {
+  const availability = attackAvailability(mn);
+  const cancelling = selected && selected.kind === "attacker"
+    && selected.instanceId === mn.instance_id;
+  if (!availability.legal && !cancelling) { showUnavailable(availability); return; }
+  if (cancelling) {
     selected = null;                              // отмена
   } else {
     selected = { kind: "attacker", instanceId: mn.instance_id,
@@ -554,7 +702,11 @@ function onBoardClick(mn) {
 }
 
 function onTargetClick(t) {
-  if (!selected || !selected.targets.includes(t)) return;
+  if (!selected) return;
+  if (!selected.targets.includes(t)) {
+    showUnavailable({ reason: "Эта цель недоступна для выбранного действия" });
+    return;
+  }
   const target = t === "hero" ? { type: "hero" } : { type: "minion", instance_id: t };
   if (selected.kind === "hand")
     intent({ kind: "play_card", hand_index: selected.index, target });
@@ -612,15 +764,29 @@ function handleMessage(ev) {
       break;
     case "welcome":
       wsGreeted = true;
+      if (typeof serverCapabilities !== "undefined")
+        serverCapabilities = Array.isArray(msg.capabilities) ? msg.capabilities : [];
+      profileRequestPending = false;
+      profileUnsupported = false;
+      lobbyProfileRecord = null;
       showLobby(false);
       setLobbyStats({ rating: msg.rating, games: msg.games, wins: msg.wins });
       localStorage.setItem("agentcards_ws", WS_CANDIDATES[wsPortIndex]);
       $("conn").textContent = "online"; $("conn").classList.add("on");
-      if (match) send({ type: "rejoin", match_id: match.id, last_seq: match.seq });
+      if (match) {
+        match.restore = true;  // rejoin = snapshot, не повторная история анимаций
+        send({ type: "rejoin", match_id: match.id, last_seq: match.seq });
+      }
       if (pendingGameMessage) {
         send(pendingGameMessage);
         pendingGameMessage = null;
       }
+      requestProfile();
+      if (typeof requestSeason === "function") requestSeason();
+      if (typeof requestAchievements === "function") requestAchievements();
+      if (typeof requestInventory === "function") requestInventory();
+      if (typeof requestHistory === "function") requestHistory();
+      if (typeof requestNotifications === "function") requestNotifications();
       // незавершённые партии (W6): предложить продолжить
       const parked = msg.active_matches || [];
       const btnResume = $("btnResume");
@@ -628,10 +794,10 @@ function handleMessage(ev) {
         const pm = parked[0];
         btnResume.hidden = false;
         btnResume.textContent =
-          `Продолжить партию vs ${pm.opponent} (ход ${pm.turn})`;
+          `Продолжить партию vs ${pm.opponent_label || pm.opponent} (ход ${pm.turn})`;
         btnResume.onclick = () => {
           match = { id: pm.match_id, seat: null, seq: 0, view: null,
-                    oppName: pm.opponent };
+                    oppName: pm.opponent_label || pm.opponent };
           send({ type: "rejoin", match_id: pm.match_id, last_seq: 0 });
           btnResume.hidden = true;
         };
@@ -639,64 +805,160 @@ function handleMessage(ev) {
         btnResume.hidden = true;
       }
       break;
+    case "profile":
+      // Ответ на superseded profile_get не должен перезаписать свежие значения.
+      if (msg.request_id && typeof progressionResponseAccepted === "function"
+          && !progressionResponseAccepted(msg)) break;
+      profileRequestPending = false;
+      if (!session || msg.player_id !== session.playerId) break;
+      profileUnsupported = false;
+      lobbyProfileRecord = msg.record || null;
+      setLobbyStats(msg.stats);
+      if (msg.level && typeof renderProgressionProfile === "function")
+        renderProgressionProfile(msg);
+      if (!$("profile").hidden) renderProfile(msg);
+      break;
+    case "season":
+    case "leaderboard":
+    case "achievements":
+    case "achievement_pin_updated":
+    case "inventory":
+    case "history":
+    case "notifications":
+    case "notifications_ack":
+      if (typeof handleProgressionMessage === "function") handleProgressionMessage(msg);
+      break;
+    case "queue_joined":
+      setQueueUI(true);
+      $("lobbyMsg").textContent = "в очереди…";
+      break;
     case "match_found":
+      if (typeof cancelAnimations === "function") cancelAnimations();
+      clearTimeout(gameOverTimer);
+      $("overlay").hidden = true;
       match = { id: msg.match_id, seat: msg.seat, seq: -1, view: null,
-                oppName: msg.opponent.player_id };
+                oppName: msg.opponent.label || msg.opponent.player_id };
       selected = null;
       setQueueUI(false);
       $("lobbyMsg").textContent = "";
       break;
     case "state": {
       if (!match) break;
-      const prevView = match.view;
-      // захват координат ДО перерисовки — для анимаций смерти/рывка
+      const prevView = match.view, prevSeq = match.seq, wasRestore = match.restore;
+      const snapshotOnly = !prevView || match.restore || msg.duplicate || msg.seq <= prevSeq;
+      // Координаты нужны только визуальному слою; view здесь не изменяется.
       const capturePrev = {};
       document.querySelectorAll(".board .card[data-iid]").forEach(el => {
         capturePrev[el.dataset.iid] = el.getBoundingClientRect();
       });
+      capturePrev.hand = Array.from($("myHand").children || [])
+        .map(el => el.getBoundingClientRect());
+      const oppHand = $("oppHand");
+      if (oppHand && oppHand.getBoundingClientRect)
+        capturePrev.oppHand = oppHand.getBoundingClientRect();
       match.seq = msg.seq; match.view = msg.view;
       if (match.seat === null || match.seat === undefined)
         match.seat = msg.view.seat;  // восстановление после rejoin (W6)
-      const events = (typeof diffStates === "function" && prevView)
-        ? diffStates(prevView, match.view) : [];
-      render();
+      const events = (!snapshotOnly && typeof diffStates === "function")
+        ? diffStates(prevView, match.view, msg.events || [], catalog) : [];
+      if (snapshotOnly) {
+        if (typeof cancelAnimations === "function") cancelAnimations();
+        if (typeof cancelAudioSfx === "function") cancelAudioSfx();
+      }
+      if (!snapshotOnly && typeof journalEntriesForEvents === "function") {
+        addJournalEntries(journalEntriesForEvents(events, {
+          prevView, nextView: match.view, catalog, seat: match.seat, oppName: match.oppName,
+        }));
+      } else if (!msg.duplicate && !prevView) {
+        addJournalEntries([{ kind: "system", text: prevSeq === -1
+          ? `Матч начался · ход ${match.view.turn}`
+          : `Снимок матча восстановлен · ход ${match.view.turn}` }]);
+      } else if (!msg.duplicate && wasRestore && msg.seq > prevSeq) {
+        addJournalEntries([{ kind: "system", text: `Синхронизировано · ход ${match.view.turn}` }]);
+      }
+      render({ animateLayout: !snapshotOnly });
+      match.restore = false;
       if (events.length && typeof runAnimations === "function")
         runAnimations(events, animCtx(capturePrev));
+      if (events.length && typeof runAudio === "function")
+        runAudio(events, { seat: match.seat, catalog });
+      // Новый матч: стингер идёт после очистки первого snapshot, а не до него.
+      if (prevSeq === -1 && !prevView && typeof audioMatchFound === "function")
+        audioMatchFound();
       break;
     }
     case "intent_rejected":
       clientLog("info", "game", `Действие отклонено: ${cleanLogText(msg.code, 100)}`);
       $("hint").textContent = `отклонено: ${msg.message}`;
-      if (msg.code === "stale_seq" && match)
+      if (typeof audioUi === "function") audioUi("error");
+      if (msg.code === "stale_seq" && match) {
+        match.restore = true;
         send({ type: "rejoin", match_id: match.id, last_seq: match.seq });
+      }
       break;
     case "game_over": {
+      if (!match) break;  // повторный финал не создаёт конкурирующий оверлей
       const w = msg.winner_seat;
       const won = w !== null && w === match.seat;
+      if (typeof audioGameOver === "function")
+        audioGameOver(w === null ? "draw" : won ? "victory" : "defeat");
       if (msg.stats && msg.stats[session.playerId])
         setLobbyStats(msg.stats[session.playerId]);
+      clearTimeout(gameOverTimer);
       const showOverlay = () => {
+        if (typeof cancelAnimations === "function") cancelAnimations();
         $("overlayMsg").textContent =
           w === null ? "Ничья!" : (won ? "Победа!" : "Поражение");
+        const overlay = $("overlay");
+        overlay.classList.remove("victory", "defeat", "draw");
+        overlay.classList.add(w === null ? "draw" : won ? "victory" : "defeat");
         const banner = w === null ? null : uiImg(won ? "UI-017" : "UI-018");
         const bEl = $("overlayBanner");
         if (banner) { bEl.src = banner; bEl.hidden = false; }
         else bEl.hidden = true;
-        $("overlay").hidden = false;
+        overlay.hidden = false;
+        $("btnAgain").hidden = !(typeof progressionCapable === "function" && progressionCapable("profile_v1"));
+        $("btnResultDetails").hidden = !msg.progression;
+        $("btnResultSkip").hidden = true;
+        $("btnResultEquip").hidden = true;
+        if (msg.progression && typeof showProgressionResult === "function")
+          showProgressionResult(msg.progression);
+        else if (typeof progressionCapable === "function" && progressionCapable("progression_v1")) {
+          $("overlayMsg").textContent = "Результат уточняется";
+          if (typeof requestNotifications === "function") requestNotifications();
+        }
+        $("btnLobby").focus();
       };
-      if (w !== null && typeof fxSprite === "function") {
-        // сначала летал-взрыв поверх стола, потом полупрозрачный оверлей
+      const prefs = typeof feedbackPreferences === "function"
+        ? feedbackPreferences() : { reduceMotion: false, reduceFlash: false };
+      if (w !== null && !prefs.reduceMotion && !prefs.reduceFlash
+          && typeof fxSprite === "function") {
         fxSprite("FX-010", { left: innerWidth / 2 - 1, top: innerHeight / 2 - 60,
-                             width: 2, height: 2 }, "lethal");
-        setTimeout(showOverlay, 1000);
+                             width: 2, height: 2 }, "lethal", "game-over");
+        gameOverTimer = setTimeout(showOverlay, 650);
       } else showOverlay();
+      addJournalEntries([{ kind: "system", text: w === null ? "Матч завершён · ничья"
+        : won ? "Матч завершён · победа" : "Матч завершён · поражение" }]);
       match = null; selected = null;
       break;
     }
     case "error":
       clientLog("warning", "server", `Ошибка сервера: ${cleanLogText(msg.code, 100)}`);
+      if (typeof handleProgressionError === "function" && handleProgressionError(msg)) break;
+      if (msg.code === "bad_type" && profileRequestPending) {
+        profileRequestPending = false;
+        profileUnsupported = true;
+        if (!$("profile").hidden) {
+          $("profileHistoryStatus").hidden = false;
+          $("profileHistoryStatus").textContent = PROFILE_UNSUPPORTED_MESSAGE;
+        }
+        renderLobbyProfile();
+        break;
+      }
       if (msg.code === "no_session") { showAuth("нужен вход в аккаунт"); break; }
+      if (inQueue) setQueueUI(false);
       $("hint").textContent = `ошибка: ${msg.message}`;
+      if (typeof audioUi === "function") audioUi("error");
       // в лобби hint не виден — показываем причину (напр., отклонённая колода)
       if ($("table").hidden) $("lobbyMsg").textContent = `ошибка: ${msg.message}`;
       break;
@@ -727,16 +989,21 @@ function showAuth(message = "") {
   session = null;
   pendingGameMessage = null;
   authBusy = false;
+  clearTimeout(gameOverTimer);
+  if (typeof cancelAnimations === "function") cancelAnimations();
   localStorage.removeItem("agentcards");
   $("auth").hidden = false;
   $("lobby").hidden = true;
   $("table").hidden = true;
   $("gallery").hidden = true;
+  $("profile").hidden = true;
+  profileDeckRequest++;
   $("overlay").hidden = true;
   closeDeckEditor();
   setAuthMode(authMode);
   $("authSubmit").disabled = false;
   $("authMsg").textContent = message;
+  syncAudioMode();
 }
 
 function showLobby(refreshDecks = false) {
@@ -748,6 +1015,7 @@ function showLobby(refreshDecks = false) {
     $("lobby").hidden = false;
   }
   $("lobbyUser").textContent = session.playerId;
+  syncAudioMode();
   if (refreshDecks || wasHidden) loadDeckChoices();
 }
 
@@ -829,29 +1097,99 @@ function savedDeckForHost(host) {
   const value = readDeckEdits()[deckHostKey(host)];
   return validDeckEdit(value) ? value : null;
 }
+function saveDeckEdit(host, deck, removed, sourceFingerprint) {
+  const all = readDeckEdits();
+  all[deckHostKey(host)] = { deck: deck.slice(), removed: { ...removed },
+    source_fingerprint: sourceFingerprint };
+  localStorage.setItem(DECK_EDIT_KEY, JSON.stringify(all));
+}
 function saveDeckDraft() {
   if (!deckDraft || deckDraft.deck.length !== 30) return;
-  const all = readDeckEdits();
-  all[deckHostKey(deckDraft.host)] = {
-    deck: deckDraft.deck.slice(), removed: { ...deckDraft.removed } };
-  localStorage.setItem(DECK_EDIT_KEY, JSON.stringify(all));
+  saveDeckEdit(deckDraft.host, deckDraft.deck, deckDraft.removed,
+    deckDraft.source_fingerprint);
+}
+function resolveDeckSource(host, data, hostName) {
+  const base = { deck: data.deck.slice(), removed: {},
+    source_fingerprint: data.source_fingerprint };
+  const saved = savedDeckForHost(host);
+  if (!saved) return base;
+  // Старый агент без отпечатка не заставляем считать правки несовместимыми.
+  if (!data.source_fingerprint ||
+      saved.source_fingerprint === data.source_fingerprint)
+    return { deck: saved.deck.slice(), removed: { ...saved.removed },
+      source_fingerprint: saved.source_fingerprint };
+  const rebuild = confirm(
+    `Окружение колоды «${hostName || deckHostKey(host)}» изменилось.\n\n` +
+    "ОК — пересобрать колоду из актуальных карт (локальные правки будут заменены).\n" +
+    "Отмена — оставить сохранённую колоду и правки.");
+  const chosen = rebuild ? base : { deck: saved.deck.slice(),
+    removed: { ...saved.removed }, source_fingerprint: data.source_fingerprint };
+  saveDeckEdit(host, chosen.deck, chosen.removed, chosen.source_fingerprint);
+  return chosen;
+}
+async function requestDeckData(host) {
+  try {
+    const r = await fetch("/api/deck" + (host ? `?host=${host}` : ""));
+    if (!r.ok) return null;
+    const data = await r.json();
+    return data && Array.isArray(data.deck) && data.deck.length === 30 ? data : null;
+  } catch (e) { return null; }
+}
+
+let featuredRequest = 0;
+function renderFeaturedCards(data) {
+  const box = $("featuredCards");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!data) {
+    box.innerHTML = "<div class=\"deck-preview-empty\">Данные сканирования недоступны.</div>";
+    return;
+  }
+  const ids = [];
+  for (const found of data.found_cards || []) {
+    const cid = Number(found && found.card_id);
+    if (catalog[cid] && !ids.includes(cid)) ids.push(cid);
+  }
+  if (!ids.length) {
+    box.innerHTML = "<div class=\"deck-preview-empty\">В выбранном профиле карты не найдены.</div>";
+    return;
+  }
+  for (const cid of ids.slice(0, 6)) {
+    const card = catalog[cid];
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "featured-item";
+    item.setAttribute("aria-label", `Открыть карту ${card.name} в коллекции`);
+    item.appendChild(cardEl(card, card.spell ? null : {
+      attack: card.attack, health: card.health, keywords: card.keywords || [] }));
+    item.onclick = async () => { await openGallery(); selectGalleryCard(card, false); };
+    box.appendChild(item);
+  }
+}
+async function updateFeaturedCards(host, data) {
+  const seq = ++featuredRequest;
+  const payload = data === undefined ? await requestDeckData(host) : data;
+  if (seq === featuredRequest) renderFeaturedCards(payload);
 }
 
 async function loadDeckChoices() {
   const box = $("deckChoices");
   if (!box) return;
-  box.innerHTML = "<div class=\"deck-preview-empty\">Сканируем агентов…</div>";
+  box.innerHTML = "<div class=\"deck-preview-empty\">Загружаем колоды…</div>";
+  const allPromise = requestDeckData("");
   let hosts = [];
   try {
     const r = await fetch("/api/hosts");
     if (r.ok) hosts = await r.json();
   } catch (e) {}
-  deckHosts = [{ id: "", name: "Вся машина", tools: 0, cards: 0,
-                 icon: "UI-038" }];
+  const allData = await allPromise;
+  const allIds = new Set(((allData && allData.found_cards) || [])
+    .map(found => found.card_id));
+  deckHosts = [{ id: "", name: "Вся машина",
+    tools: allData ? allData.collection_size || 0 : 0,
+    cards: allIds.size, icon: "UI-038" }];
   for (const h of hosts) {
     deckHosts.push({ ...h, icon: DECK_HOST_ICONS[h.id] || "UI-003" });
-    deckHosts[0].tools += h.tools || 0;
-    deckHosts[0].cards += h.cards || 0;
   }
   if (!deckHosts.some(h => h.id === selectedDeckHost)) selectedDeckHost = "";
   box.innerHTML = "";
@@ -867,16 +1205,19 @@ async function loadDeckChoices() {
     b.innerHTML = `${icon ? `<img src="${icon}" alt="" draggable="false">` : ""}
       <span class="deck-name">${host.name}</span>
       <span class="deck-meta">${host.cards} карт</span>`;
-    b.onclick = () => {
+    b.onclick = async () => {
       selectedDeckHost = host.id;
       if (host.id) localStorage.setItem("agentcards_deck_host", host.id);
       else localStorage.removeItem("agentcards_deck_host");
       box.querySelectorAll(".deck-choice").forEach(el =>
         el.classList.toggle("selected", el.dataset.host === host.id));
+      await updateFeaturedCards(host.id);
     };
     b.ondblclick = (e) => { e.preventDefault(); openDeckEditor(host); };
     box.appendChild(b);
   }
+  await updateFeaturedCards(selectedDeckHost,
+    selectedDeckHost ? undefined : allData);
 }
 
 function deckIdCounts(ids) {
@@ -1023,11 +1364,11 @@ async function openDeckEditor(host) {
       "<div class=\"deck-preview-empty\">Локальный агент не отвечает. Нажми «Готово» и пересканируй окружение.</div>";
     return;
   }
-  const saved = savedDeckForHost(host.id);
+  const choice = resolveDeckSource(host.id, data, host.name);
   deckDraft = { host: host.id, name: host.name,
     base: data.deck.slice(), found: data.found_cards || [],
-    deck: saved ? saved.deck.slice() : data.deck.slice(),
-    removed: saved ? { ...saved.removed } : {} };
+    deck: choice.deck.slice(), removed: { ...choice.removed },
+    source_fingerprint: choice.source_fingerprint };
   saveDeckDraft();
   renderDeckEditor();
 }
@@ -1039,22 +1380,21 @@ function closeDeckEditor() {
 }
 
 async function myDeck() {
+  const data = await requestDeckData(selectedDeckHost);
+  if (data) {
+    const host = deckHosts.find(h => h.id === selectedDeckHost);
+    const choice = resolveDeckSource(selectedDeckHost, data,
+      host ? host.name : selectedDeckHost);
+    return choice.deck.slice();
+  }
+  // Если агент недоступен, сохранённая колода остаётся офлайн-fallback.
   const saved = savedDeckForHost(selectedDeckHost);
-  if (saved) return saved.deck.slice();
-  try {
-    const r = await fetch("/api/deck" +
-      (selectedDeckHost ? `?host=${selectedDeckHost}` : ""));
-    if (r.ok) {
-      const d = await r.json();
-      if (Array.isArray(d.deck) && d.deck.length === 30) return d.deck;
-    }
-  } catch (e) {}
-  return null;
+  return saved ? saved.deck.slice() : null;
 }
 
-async function sendWithDeck(type) {
+async function sendWithDeck(type, extra = {}) {
   if (!session) { showAuth("сначала войдите в аккаунт"); return; }
-  const msg = { type };
+  const msg = { type, ...extra };
   const deck = await myDeck();
   if (deck) msg.deck = deck;
   if (ws && ws.readyState === 1 && wsGreeted) send(msg);
@@ -1085,8 +1425,235 @@ async function collectDiagnostics() {
   }
 }
 
+// ------------------------------------------------------- звук и доступность
+function syncAudioMode() {
+  const player = $("audioPlayer");
+  if (!player) return;
+  player.hidden = !$("auth").hidden;
+  const inMatch = !$("table").hidden;
+  player.classList.toggle("in-match", inMatch);
+  document.body.classList.toggle("audio-docked", !player.hidden && !inMatch);
+  if (!inMatch) {
+    player.classList.remove("expanded");
+    $("btnAudio").setAttribute("aria-expanded", "false");
+  }
+}
+function audioClock(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+function syncAudioUi(snapshot) {
+  if (typeof audioGetState !== "function") return;
+  const value = snapshot || audioGetState();
+  const statusLabels = {
+    playing: value.source === "radio" ? "Прямой эфир" : "Играет",
+    paused: "Пауза", loading: "Подключение…", empty: "Нет треков",
+    disabled: "Выключено", radio_blocked: "Нужно разрешение",
+    error: "Ошибка", stopped: "Остановлено",
+  };
+  $("audioTrackTitle").textContent = value.title;
+  $("audioTrackStatus").textContent = statusLabels[value.status] || "Пауза";
+  const hasMedia = value.source === "local" ? value.trackCount > 0
+    : value.source === "radio" && value.radioStations.length > 0;
+  $("audioPlay").disabled = value.playing || value.source === "none" || !hasMedia;
+  $("audioPause").disabled = !value.playing;
+  $("audioPrev").disabled = !value.canPrevious;
+  $("audioNext").disabled = !value.canNext;
+  const timed = value.source === "local" && value.duration > 0;
+  $("audioTime").textContent = timed
+    ? `${audioClock(value.currentTime)} / ${audioClock(value.duration)}` : "";
+  $("audioProgressFill").style.width = timed
+    ? `${Math.min(100, value.currentTime / value.duration * 100)}%` : "0%";
+  $("audioError").hidden = !value.error;
+  $("audioError").textContent = value.error || "";
+  $("audioEnabled").checked = value.enabled;
+  $("audioSource").value = value.source;
+  $("audioAllowRadio").checked = value.radioAllowed;
+  $("audioRadioStation").value = value.radioId;
+  $("audioRadioStation").disabled = !value.radioStations.length;
+  [["audioMusicVolume", "audioMusicValue", value.musicVolume],
+   ["audioSfxVolume", "audioSfxValue", value.sfxVolume],
+   ["audioUiVolume", "audioUiValue", value.uiVolume]].forEach(([input, output, volume]) => {
+    $(input).value = Math.round(volume * 100);
+    $(output).textContent = `${Math.round(volume * 100)}%`;
+  });
+}
+function setupAudioControls() {
+  if (typeof initAudio !== "function") return;
+  const value = initAudio();
+  const stations = $("audioRadioStation");
+  if (!stations.children.length) value.radioStations.forEach(station => {
+    const option = document.createElement("option");
+    option.value = station.id; option.textContent = station.title;
+    stations.appendChild(option);
+  });
+  syncAudioUi(value); syncAudioMode();
+  document.addEventListener("agentcards:audio", event => syncAudioUi(event.detail));
+  $("audioPlay").onclick = () => audioControl("play");
+  $("audioPause").onclick = () => audioControl("pause");
+  $("audioPrev").onclick = () => audioControl("previous");
+  $("audioNext").onclick = () => audioControl("next");
+  $("audioSettings").onclick = openFeedbackSettings;
+  $("btnAudio").onclick = () => {
+    const expanded = !$("audioPlayer").classList.contains("expanded");
+    $("audioPlayer").classList.toggle("expanded", expanded);
+    $("btnAudio").setAttribute("aria-expanded", String(expanded));
+  };
+  $("audioEnabled").onchange = () => configureAudio({ enabled: $("audioEnabled").checked });
+  $("audioSource").onchange = () => configureAudio({ source: $("audioSource").value });
+  $("audioAllowRadio").onchange = () =>
+    configureAudio({ radioAllowed: $("audioAllowRadio").checked });
+  $("audioRadioStation").onchange = () =>
+    configureAudio({ radioId: $("audioRadioStation").value });
+  [["audioMusicVolume", "musicVolume"], ["audioSfxVolume", "sfxVolume"],
+   ["audioUiVolume", "uiVolume"]].forEach(([id, key]) => {
+    $(id).oninput = () => configureAudio({ [key]: Number($(id).value) / 100 });
+  });
+  $("btnAudioTest").onclick = () => audioUi();
+}
+
+// ------------------------------------------------------- обновление клиента
+let updateOperation = null;
+function renderUpdateInfo(data) {
+  if (!data || typeof data.current !== "string" || typeof data.latest !== "string")
+    throw new Error("локальный агент вернул некорректную версию");
+  $("updateCurrent").textContent = `Установлено: ${data.current}. Последний стабильный релиз GitHub: ${data.latest}.`;
+  const available = data.update_available === true;
+  $("btnInstallUpdate").hidden = !(available && data.can_install === true);
+  $("btnInstallUpdate").textContent = available ? `Установить ${data.latest}` : "Установить обновление";
+  const release = $("updateRelease");
+  release.hidden = !available;
+  if (available && typeof data.release_url === "string" &&
+      data.release_url.startsWith("https://github.com/montegry/decard/releases/tag/"))
+    release.href = data.release_url;
+  if (data.status === "newer_than_release")
+    $("updateStatus").textContent = "Установленная версия новее опубликованного релиза. Откат не предлагается.";
+  else if (!available)
+    $("updateStatus").textContent = "У вас последняя опубликованная версия.";
+  else if (data.can_install === true)
+    $("updateStatus").textContent = "Доступно обновление. Установщик будет проверен по SHA-256 перед запуском.";
+  else
+    $("updateStatus").textContent = "Доступна новая версия. Откройте релиз и установите пакет для вашей системы вручную.";
+}
+async function checkClientUpdate() {
+  if (updateOperation) return updateOperation;
+  const check = $("btnCheckUpdate"), install = $("btnInstallUpdate");
+  check.disabled = true; install.disabled = true;
+  $("updateStatus").textContent = "Проверяем последний стабильный релиз GitHub…";
+  updateOperation = (async () => {
+    const response = await fetch("/api/update");
+    const data = await response.json().catch(() => {
+      throw new Error("локальный агент не поддерживает проверку; перезапустите клиент");
+    });
+    if (!response.ok) throw new Error(data.error || "проверка недоступна");
+    renderUpdateInfo(data);
+  })();
+  try { await updateOperation; }
+  catch (error) {
+    $("updateStatus").textContent = `Не удалось проверить обновление: ${cleanLogText(error.message, 300)}`;
+    $("btnInstallUpdate").hidden = true;
+  } finally {
+    updateOperation = null; check.disabled = false; install.disabled = false;
+  }
+}
+async function installClientUpdate() {
+  if (updateOperation) return;
+  const check = $("btnCheckUpdate"), install = $("btnInstallUpdate");
+  check.disabled = true; install.disabled = true;
+  $("updateStatus").textContent = "Скачиваем установщик и проверяем SHA-256…";
+  updateOperation = (async () => {
+    const response = await fetch("/api/update", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "install" }),
+    });
+    const data = await response.json().catch(() => {
+      throw new Error("локальный агент не поддерживает обновление; перезапустите клиент");
+    });
+    if (!response.ok || data.installer_started !== true)
+      throw new Error(data.error || "установщик не был запущен");
+    $("updateStatus").textContent = `Установщик ${data.filename} проверен и запущен. Завершите установку в открывшемся окне.`;
+    install.hidden = true;
+  })();
+  try { await updateOperation; }
+  catch (error) {
+    $("updateStatus").textContent = `Не удалось установить обновление: ${cleanLogText(error.message, 300)}`;
+  } finally {
+    updateOperation = null; check.disabled = false; install.disabled = false;
+  }
+}
+function setupUpdateControls() {
+  $("btnCheckUpdate").onclick = checkClientUpdate;
+  $("btnInstallUpdate").onclick = installClientUpdate;
+}
+
+const FEEDBACK_SETTINGS_KEY = "agentcards_feedback";
+function readFeedbackSettings() {
+  try {
+    const value = JSON.parse(localStorage.getItem(FEEDBACK_SETTINGS_KEY) || "null");
+    return value && typeof value === "object" ? value : {};
+  } catch (e) { return {}; }
+}
+function applyFeedbackSettings(next, persist = true) {
+  if (typeof configureFeedback !== "function") return;
+  const prefs = configureFeedback(next);
+  $("reduceMotion").checked = prefs.reduceMotion;
+  $("reduceFlash").checked = prefs.reduceFlash;
+  $("reduceShake").checked = prefs.reduceShake;
+  if (persist) localStorage.setItem(FEEDBACK_SETTINGS_KEY, JSON.stringify(prefs));
+}
+function openFeedbackSettings() {
+  feedbackReturnFocus = document.activeElement;
+  $("feedbackSettings").hidden = false;
+  $("audioEnabled").focus();
+}
+function closeFeedbackSettings() {
+  $("feedbackSettings").hidden = true;
+  if (feedbackReturnFocus && typeof feedbackReturnFocus.focus === "function")
+    feedbackReturnFocus.focus();
+  feedbackReturnFocus = null;
+}
+function setupFeedbackSettings() {
+  const stored = readFeedbackSettings();
+  const systemReduce = typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  applyFeedbackSettings({
+    reduceMotion: typeof stored.reduceMotion === "boolean" ? stored.reduceMotion : systemReduce,
+    reduceFlash: stored.reduceFlash === true,
+    reduceShake: stored.reduceShake === true,
+  }, false);
+  ["reduceMotion", "reduceFlash", "reduceShake"].forEach(id => {
+    $(id).onchange = () => applyFeedbackSettings({
+      reduceMotion: $("reduceMotion").checked,
+      reduceFlash: $("reduceFlash").checked,
+      reduceShake: $("reduceShake").checked,
+    });
+  });
+  $("btnFeedback").onclick = openFeedbackSettings;
+  $("btnFeedback2").onclick = openFeedbackSettings;
+  $("btnFeedbackClose").onclick = closeFeedbackSettings;
+  const panel = $("feedbackSettings");
+  panel.onclick = (event) => { if (event.target === panel) closeFeedbackSettings(); };
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { event.preventDefault(); closeFeedbackSettings(); return; }
+    if (event.key !== "Tab") return;
+    const focusable = [...panel.querySelectorAll("input, button, select, a[href]")];
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  });
+  setupUpdateControls();
+}
+
 // ---------------------------------------------------------------- старт
 async function init() {
+  setupAudioControls();
+  setupFeedbackSettings();
+  if (typeof setupProgressionUI === "function") setupProgressionUI();
   const cat = await fetch("../data/card_catalog.json").then(r => r.json())
     .catch(() => fetch("/data/card_catalog.json").then(r => r.json()));
   cat.cards.forEach(c => catalog[c.id] = c);
@@ -1174,31 +1741,44 @@ async function init() {
     $("lobbyMsg").textContent = "сканирую окружение…";
     try {
       const r = await fetch("/api/rescan", { method: "POST" });
-      const d = r.ok ? await r.json() : null;
-      $("lobbyMsg").textContent = d && d.tools !== undefined
+      let d = null;
+      try { d = await r.json(); } catch (e) {}
+      $("lobbyMsg").textContent = r.ok && d && d.tools !== undefined
         ? `найдено инструментов: ${d.tools} (по алиасам: ${d.aliases})`
-        : "агент не отвечает — колода из кэша";
+        : (d && d.error) || "агент не отвечает — колода из кэша";
     } catch (e) {
       $("lobbyMsg").textContent = "агент не отвечает — колода из кэша";
     }
     $("btnRescan").disabled = false;
     loadDeckChoices();
   };
-  $("btnBot").onclick = () => sendWithDeck("play_bot");
-  $("btnQueue").onclick = () => {
+  const difficulty = $("botDifficulty");
+  const storedDifficulty = localStorage.getItem("agentcards_bot_difficulty");
+  difficulty.value = ["basic", "normal"].includes(storedDifficulty)
+    ? storedDifficulty : "basic";
+  difficulty.onchange = () =>
+    localStorage.setItem("agentcards_bot_difficulty", difficulty.value);
+  $("btnBot").onclick = () =>
+    sendWithDeck("play_bot", { bot_difficulty: difficulty.value });
+  $("btnQueue").onclick = async () => {
     if (inQueue) {
       send({ type: "queue_leave" });
       setQueueUI(false);
       $("lobbyMsg").textContent = "вы вышли из очереди";
       return;
     }
-    sendWithDeck("queue_join");
-    setQueueUI(true);
-    $("lobbyMsg").textContent = "в очереди…";
+    $("btnQueue").disabled = true;
+    $("lobbyMsg").textContent = "проверяю колоду…";
+    try { await sendWithDeck("queue_join"); }
+    finally { $("btnQueue").disabled = false; }
+    // Активное состояние включает только подтверждение queue_joined.
   };
   $("btnEndPlay").onclick = () => { intent({ kind: "end_play_phase" }); selected = null; };
   $("btnEndTurn").onclick = () => { intent({ kind: "end_turn" }); selected = null; };
   $("btnLobby").onclick = () => {
+    clearTimeout(gameOverTimer);
+    if (typeof cancelAnimations === "function") cancelAnimations();
+    if (typeof cancelAudioSfx === "function") cancelAudioSfx();
     $("overlay").hidden = true;
     showLobby(true);
     if (session && (!ws || ws.readyState !== 1)) connect();
@@ -1214,13 +1794,51 @@ async function init() {
   };
   $("rules").onclick = (e) => { if (e.target.id === "rules") rulesToggle(false); };
   $("btnGallery").onclick = openGallery;
+  $("btnFeaturedGallery").onclick = openGallery;
+  $("btnDeckEditor").onclick = () => {
+    const host = deckHosts.find(h => h.id === selectedDeckHost) || deckHosts[0];
+    if (host) openDeckEditor(host);
+  };
+  $("btnNavProfile").onclick = openProfile;
+  $("btnLobbyProfile").onclick = openProfile;
+  $("btnProfileClose").onclick = closeProfile;
+  $("btnProfileRefresh").onclick = () => { renderProfileDeck(); requestProfile(); };
+  $("btnProfileDeckEdit").onclick = () => {
+    const host = deckHosts.find(h => h.id === selectedDeckHost) || deckHosts[0];
+    if (host) { closeProfile(); openDeckEditor(host); }
+  };
+  $("btnNavArena").onclick = () => {
+    const scroller = document.querySelector(".lobby-scroll");
+    if (scroller) scroller.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  // Витрина наполняется из /api/deck в loadDeckChoices, без фиксированных ID.
   $("btnGalleryClose").onclick = closeGallery;
+  $("btnGalPanelClose").onclick = () => $("galPanel").classList.remove("mobile-open");
   $("galSearch").addEventListener("input",
     (e) => renderGallery(e.target.value.trim().toLowerCase()));
+  const galleryQuery = () => $("galSearch").value.trim().toLowerCase();
+  $("galCost").onchange = e => {
+    galFilters.cost = e.target.value; renderGallery(galleryQuery());
+  };
+  $("galType").onchange = e => {
+    galFilters.type = e.target.value; renderGallery(galleryQuery());
+  };
+  $("galOwnedFilter").onchange = e => {
+    galFilters.owned = e.target.value; renderGallery(galleryQuery());
+  };
+  $("galFiltersReset").onclick = resetGalleryFilters;
+  $("galCompact").onclick = () => {
+    galCompact = !galCompact;
+    localStorage.setItem("agentcards_gallery_compact", galCompact ? "1" : "0");
+    renderGallery(galleryQuery());
+  };
   $("btnDeckEditorClose").onclick = closeDeckEditor;
   $("deckEditSearch").addEventListener("input", renderDeckEditor);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("gallery").hidden) closeGallery();
+    if (e.key === "Escape" && !$("profile").hidden) closeProfile();
+    else if (e.key === "Escape" && $("galPanel").classList.contains("mobile-open"))
+      $("galPanel").classList.remove("mobile-open");
+    else if (e.key === "Escape" && !$("gallery").hidden) closeGallery();
     if (e.key === "Escape" && !$("deckEditor").hidden) closeDeckEditor();
   });
 
@@ -1237,10 +1855,35 @@ async function init() {
 }
 
 // ---------------------------------------------------------------- галерея карт
-// Все карты каталога: сначала установленные у игрока, потом остальные.
-// Описание из card_descriptions.json, ссылки — card_links.json.
+// Слева — компактный каталог, справа — чистый арт и два разделённых описания:
+// игровые свойства и документированное назначение реального инструмента.
 let galOwned = new Set();
+let galSelectedId = null;
+const galFilters = { cost: "all", type: "all", owned: "all" };
+let galCompact = localStorage.getItem("agentcards_gallery_compact") === "1";
 const GAL_TYPE_ORDER = { model: 0, mcp: 1, subagent: 2, skill: 3 };
+
+function galleryCardPasses(card, q) {
+  if (q && !card.name.toLowerCase().includes(q)) return false;
+  if (galFilters.type !== "all" && card.type !== galFilters.type) return false;
+  if (galFilters.cost !== "all") {
+    const matchesCost = galFilters.cost === "10plus"
+      ? card.cost >= 10 : card.cost === Number(galFilters.cost);
+    if (!matchesCost) return false;
+  }
+  if (galFilters.owned === "owned" && !galOwned.has(card.id)) return false;
+  if (galFilters.owned === "missing" && galOwned.has(card.id)) return false;
+  return true;
+}
+
+function resetGalleryFilters() {
+  galFilters.cost = "all"; galFilters.type = "all"; galFilters.owned = "all";
+  $("galCost").value = "all"; $("galType").value = "all";
+  $("galOwnedFilter").value = "all"; $("galSearch").value = "";
+  renderGallery("");
+}
+const GAL_RARITY = { common: "Обычная", uncommon: "Необычная",
+                     rare: "Редкая", legendary: "Легендарная" };
 
 async function openGallery() {
   hideDetail();
@@ -1254,38 +1897,153 @@ async function openGallery() {
 
 function closeGallery() {
   hideDetail();
+  $("galPanel").classList.remove("mobile-open");
   $("gallery").hidden = true;
   $("lobby").hidden = false;
 }
 
+function galText(parent, tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+function galAbilityLines(card) {
+  if (card.spell) {
+    const format = SPELL_DESCR[card.spell.kind];
+    return [format ? format(card.spell) : "Особый эффект заклинания."];
+  }
+  const lines = (card.keywords || []).filter(k => KW_DESCR[k]).map(k => KW_DESCR[k]);
+  return lines.length ? lines : ["Особых способностей нет."];
+}
+
+function renderGalleryPanel() {
+  const content = $("galPanelContent");
+  content.innerHTML = "";
+  const card = catalog[galSelectedId];
+  if (!card) {
+    galText(content, "p", "gal-panel-empty",
+      "Выберите карту, чтобы увидеть её арт, характеристики и описание инструмента.");
+    return;
+  }
+
+  const art = document.createElement("img");
+  art.className = "gal-panel-art";
+  art.src = cardArt(card.id);
+  art.alt = `Арт карты «${card.name}»`;
+  art.draggable = false;
+  content.appendChild(art);
+  galText(content, "h3", "gal-panel-title", card.name);
+  const badges = galText(content, "div", "gal-panel-badges", "");
+  galText(badges, "span", "gal-badge", TYPE_LABELS[card.type] || card.type);
+  galText(badges, "span", `gal-badge rarity-${card.rarity || "common"}`,
+    GAL_RARITY[card.rarity] || card.rarity || "Без редкости");
+  if (galOwned.has(card.id)) galText(badges, "span", "gal-badge owned", "✓ Установлено");
+
+  galText(content, "h4", "gal-panel-section", "Как карта");
+  const stats = galText(content, "dl", "gal-panel-stats", "");
+  const addStat = (name, value) => {
+    galText(stats, "dt", "", name);
+    galText(stats, "dd", "", String(value));
+  };
+  addStat("Форма", card.spell ? "Заклинание" : "Существо");
+  addStat("Стоимость", `${card.cost} маны`);
+  if (!card.spell) {
+    addStat("Атака", card.attack);
+    addStat("Защита (здоровье)", card.health);
+  }
+  galText(content, "h5", "gal-panel-subtitle",
+    card.spell ? "Эффект" : "Способности и дополнительные действия");
+  const abilities = galText(content, "ul", "gal-panel-abilities", "");
+  galAbilityLines(card).forEach(text => galText(abilities, "li", "", text));
+
+  galText(content, "h4", "gal-panel-section", "Как инструмент");
+  const doc = CARD_DOCS[String(card.id)] || {};
+  const link = CARD_LINKS[String(card.id)] || {};
+  const description = doc.description_ru || CARD_DESCR[String(card.id)] ||
+    "Описание инструмента пока не добавлено.";
+  if (doc.official_excerpt) {
+    galText(content, "h5", "gal-panel-subtitle", "Официальная документация");
+    const quote = galText(content, "blockquote", "gal-panel-quote", doc.official_excerpt);
+    quote.setAttribute("cite", doc.source_url || "");
+  }
+  galText(content, "h5", "gal-panel-subtitle", "Краткая справка Decard");
+  galText(content, "p", "gal-panel-description", description);
+  const sourceUrl = doc.source_url || link.url;
+  if (sourceUrl && sourceUrl.startsWith("https://")) {
+    const source = galText(content, "a", "gal-panel-source",
+      doc.source_title || link.label || "Официальная документация ↗");
+    source.href = sourceUrl;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+  }
+  galText(content, "p", "gal-panel-provenance", doc.verified
+    ? (doc.card_specific
+      ? "Выдержка взята из официальной документации инструмента; русское краткое описание — редакционная справка Decard."
+      : "Официальная выдержка описывает общий механизм или семейство; роль и краткое описание карты — из каталога Decard.")
+    : "Краткое описание из каталога Decard; официальный источник текста пока не подтверждён.");
+}
+
+function selectGalleryCard(card, revealPanel) {
+  galSelectedId = card.id;
+  document.querySelectorAll("#galBody .gal-item").forEach(el => {
+    const selected = Number(el.dataset.cardId) === card.id;
+    el.classList.toggle("selected", selected);
+    el.setAttribute("aria-pressed", String(selected));
+  });
+  renderGalleryPanel();
+  if (revealPanel) $("galPanel").classList.add("mobile-open");
+}
+
 function galCardEntry(card) {
   const wrap = document.createElement("div");
-  wrap.className = "gal-item" + (galOwned.has(card.id) ? " owned" : "");
+  wrap.className = "gal-item" + (galOwned.has(card.id) ? " owned" : "") +
+    (galSelectedId === card.id ? " selected" : "");
+  wrap.dataset.cardId = String(card.id);
+  wrap.setAttribute("role", "button");
+  wrap.setAttribute("tabindex", "0");
+  wrap.setAttribute("aria-pressed", String(galSelectedId === card.id));
+  wrap.setAttribute("aria-label", `Подробнее о карте ${card.name}`);
   const el = cardEl(card, card.spell ? null : {
     attack: card.attack, health: card.health, keywords: card.keywords || [] });
   wrap.appendChild(el);
-  const link = CARD_LINKS[String(card.id)];
   const info = document.createElement("div");
   info.innerHTML =
     (galOwned.has(card.id)
       ? `<div class="gal-own-mark">✓ установлено</div>` : "") +
-    `<div class="gal-desc">${CARD_DESCR[String(card.id)] || ""}</div>` +
-    (link ? `<a class="gal-link" href="${link.url}" target="_blank" ` +
-      `rel="noopener noreferrer">${link.label}</a>` : "");
+    `<div class="gal-desc">${CARD_DESCR[String(card.id)] || ""}</div>`;
   wrap.appendChild(info);
+  wrap.onclick = () => selectGalleryCard(card, true);
+  wrap.onkeydown = event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectGalleryCard(card, true);
+    }
+  };
   return wrap;
 }
 
 function renderGallery(q) {
   const body = $("galBody");
   body.innerHTML = "";
-  const all = Object.values(catalog)
-    .filter(c => c.id > 0 && c.id < 9000 && FRAME_TYPES[c.type])
-    .filter(c => !q || c.name.toLowerCase().includes(q))
+  body.classList.toggle("compact", galCompact);
+  $("galCompact").setAttribute("aria-pressed", String(galCompact));
+  $("galCompact").textContent = galCompact ? "▤ Обычный вид" : "▦ Компактно";
+  $("galCost").value = galFilters.cost;
+  $("galType").value = galFilters.type;
+  $("galOwnedFilter").value = galFilters.owned;
+  const allCatalog = Object.values(catalog)
+    .filter(c => c.id > 0 && c.id < 9000 && FRAME_TYPES[c.type]);
+  const all = allCatalog.filter(c => galleryCardPasses(c, q))
     .sort((a, b) => (GAL_TYPE_ORDER[a.type] - GAL_TYPE_ORDER[b.type])
       || (a.cost - b.cost) || a.name.localeCompare(b.name));
   const own = all.filter(c => galOwned.has(c.id));
   const rest = all.filter(c => !galOwned.has(c.id));
+  const visible = own.concat(rest);
+  $("galResultCount").textContent = `${visible.length} из ${allCatalog.length} карт`;
+  if (!visible.some(c => c.id === galSelectedId)) galSelectedId = visible[0]?.id || null;
   const mkSection = (title, cards) => {
     if (!cards.length) return;
     const h = document.createElement("div");
@@ -1299,20 +2057,183 @@ function renderGallery(q) {
   };
   mkSection("Установлено у вас", own);
   mkSection(own.length ? "Остальные карты" : "Все карты", rest);
-  if (!own.length && !rest.length)
-    body.innerHTML = `<div class="gal-sec">Ничего не найдено по запросу «${q}»</div>`;
+  if (!visible.length) galText(body, "div", "gal-sec", q
+    ? `Ничего не найдено по запросу «${q}» и выбранным фильтрам`
+    : "Ничего не найдено по выбранным фильтрам");
+  renderGalleryPanel();
 }
 
 // ---------------------------------------------------------------- статистика лобби
-// Источник — игровой сервер (welcome + game_over по WS), а не локальная БД:
-// партии идут на сервере, локальная /api/stats всегда была пустой.
+// Источник — игровой сервер (welcome + game_over + profile по WS), не локальная БД.
+let lobbyProfileStats = null;
+let lobbyProfileRecord = null;
+let profileRequestPending = false;
+let profileUnsupported = false;
+const PROFILE_UNSUPPORTED_MESSAGE =
+  "Сервер не поддерживает подробный профиль. Доступны рейтинг, партии и победы.";
+
+function renderLobbyProfile() {
+  const box = $("lobbyProfileUser");
+  if (!box) return;
+  const playerId = session ? session.playerId : "—";
+  box.textContent = playerId;
+  $("lobbyProfileAvatar").textContent = playerId === "—" ? "D" : playerId[0].toUpperCase();
+  const stats = lobbyProfileStats;
+  const hasStats = Boolean(stats && Number.isFinite(Number(stats.games)));
+  const games = hasStats ? Math.max(0, Number(stats.games)) : 0;
+  const wins = hasStats ? Math.max(0, Number(stats.wins || 0)) : 0;
+  $("lobbyProfileRating").textContent = hasStats ? String(stats.rating) : "—";
+  $("lobbyProfileExperience").textContent = hasStats ? String(games) : "—";
+  $("lobbyProfileWins").textContent = hasStats ? String(wins) : "—";
+  $("lobbyProfileWinrate").textContent = hasStats ? `${games ? Math.round(100 * wins / games) : 0}%` : "—";
+  const record = lobbyProfileRecord;
+  $("lobbyProfileLosses").textContent = record && record.losses !== undefined
+    ? String(record.losses) : "—";
+  $("lobbyProfileDraws").textContent = record && record.draws !== undefined
+    ? String(record.draws) : "—";
+  $("lobbyProfileNote").textContent = !hasStats
+    ? "Статистика появится после подключения к игровому серверу."
+    : profileUnsupported ? PROFILE_UNSUPPORTED_MESSAGE
+    : record ? `Опыт — все рейтинговые партии. Сохранено результатов: ${record.games || 0}.`
+    : "Опыт — число рейтинговых партий. Загружаем подробные исходы…";
+  if (typeof renderProgressionLobby === "function") renderProgressionLobby();
+}
+
 function setLobbyStats(s) {
   if (!s) return;
+  lobbyProfileStats = { rating: s.rating, games: s.games, wins: s.wins };
   const el = $("lobbyStats");
-  if (!el) return;
-  const wr = s.games ? Math.round(100 * s.wins / s.games) : 0;
-  el.innerHTML = `рейтинг <b>${s.rating}</b> • партий <b>${s.games}</b> • ` +
-    `побед <b>${s.wins}</b> (${wr}%)`;
+  if (el) {
+    const wr = s.games ? Math.round(100 * s.wins / s.games) : 0;
+    el.innerHTML = `рейтинг <b>${s.rating}</b> • партий <b>${s.games}</b> • ` +
+      `побед <b>${s.wins}</b> (${wr}%)`;
+  }
+  renderLobbyProfile();
+}
+
+// ---------------------------------------------------------------- личный кабинет (P2)
+// Рейтинг и история приходят только из WS game server. Колода — свежий ответ
+// локального агента /api/deck, а не сохранённый в браузере список карт.
+let profileDeckRequest = 0;
+
+function profileText(parent, tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+async function renderProfileDeck() {
+  const seq = ++profileDeckRequest;
+  const hostId = selectedDeckHost;
+  const box = $("profileDeck");
+  box.textContent = "Загружаем данные колоды…";
+  $("btnProfileDeckEdit").disabled = true;
+  const data = await requestDeckData(hostId);
+  if (seq !== profileDeckRequest || $("profile").hidden) return;
+  box.innerHTML = "";
+  const host = deckHosts.find(item => item.id === hostId);
+  if (!data || !Array.isArray(data.deck)) {
+    profileText(box, "p", "profile-empty",
+      "Локальный агент не ответил: текущую колоду показать нельзя.");
+    return;
+  }
+  profileText(box, "strong", "profile-deck-name", host ? host.name : (hostId || "Вся машина"));
+  profileText(box, "span", "profile-deck-count", `${data.deck.length} карт в колоде`);
+  profileText(box, "span", "profile-deck-source",
+    `Источник: ${hostId || "все найденные инструменты"}`);
+  $("btnProfileDeckEdit").disabled = !host;
+}
+
+function profileMatchTime(timestamp) {
+  const date = new Date(Number(timestamp) * 1000);
+  if (!Number.isFinite(date.getTime())) return "Время не указано";
+  return date.toLocaleString("ru-RU", { day: "2-digit", month: "short",
+    hour: "2-digit", minute: "2-digit" });
+}
+
+function renderProfile(msg) {
+  const stats = msg.stats || {}, record = msg.record || {};
+  $("profileUser").textContent = msg.player_id;
+  $("profileRating").textContent = String(stats.rating ?? "—");
+  $("profileGames").textContent = String(stats.games ?? 0);
+  $("profileWins").textContent = String(record.wins ?? 0);
+  $("profileLosses").textContent = String(record.losses ?? 0);
+  $("profileDraws").textContent = String(record.draws ?? 0);
+  const earlier = Math.max(0, Number(stats.games || 0) - Number(record.games || 0));
+  $("profileRecordNote").textContent = earlier
+    ? `W/L/D — по ${record.games || 0} сохранённым результатам; ещё ${earlier} партий учтены только в общем рейтинге.`
+    : `W/L/D — по ${record.games || 0} сохранённым результатам матчей.`;
+
+  const list = $("profileMatches"), status = $("profileHistoryStatus");
+  list.innerHTML = "";
+  const matches = Array.isArray(msg.matches) ? msg.matches : [];
+  status.hidden = Boolean(matches.length);
+  status.textContent = matches.length ? "" : "Сохранённых матчей пока нет.";
+  const resultLabels = { win: "✓ Победа", loss: "✕ Поражение", draw: "＝ Ничья" };
+  matches.forEach(item => {
+    const result = resultLabels[item.result] ? item.result : "draw";
+    const row = document.createElement("li");
+    row.className = `profile-match profile-match-${result}`;
+    const main = profileText(row, "div", "profile-match-main", "");
+    profileText(main, "strong", "profile-match-result", resultLabels[result]);
+    profileText(main, "span", "profile-match-opponent",
+      `${item.mode === "bot" ? "Бот" : "PvP"} · ${item.opponent}`);
+    const meta = profileText(row, "div", "profile-match-meta", "");
+    profileText(meta, "time", "", profileMatchTime(item.finished_at));
+    profileText(meta, "span", "", `Матч #${item.match_id}`);
+    list.appendChild(row);
+  });
+}
+
+function requestProfile() {
+  if (!session || profileRequestPending) return;
+  if (profileUnsupported) {
+    if (!$("profile").hidden) {
+      $("profileHistoryStatus").hidden = false;
+      $("profileHistoryStatus").textContent = PROFILE_UNSUPPORTED_MESSAGE;
+    }
+    renderLobbyProfile();
+    return;
+  }
+  if (ws && ws.readyState === 1 && wsGreeted) {
+    profileRequestPending = true;
+    if (!$("profile").hidden) {
+      $("profileHistoryStatus").hidden = false;
+      $("profileHistoryStatus").textContent = "Запрашиваем историю у игрового сервера…";
+    }
+    if (typeof progressionCapable === "function" && progressionCapable("profile_v1"))
+      progressionSend("profile_get");
+    else send({ type: "profile" });
+  } else {
+    if (!$("profile").hidden) {
+      $("profileHistoryStatus").hidden = false;
+      $("profileHistoryStatus").textContent = "Подключаемся к игровому серверу…";
+    }
+    if (!ws || ws.readyState === 3) connect();
+  }
+}
+
+function openProfile() {
+  if (!session) { showAuth(); return; }
+  hideDetail();
+  $("lobby").hidden = true;
+  $("season").hidden = true;
+  $("profile").hidden = false;
+  $("profileUser").textContent = session.playerId;
+  $("profileMatches").innerHTML = "";
+  renderProfileDeck();
+  requestProfile();
+  if (typeof requestAchievements === "function") requestAchievements();
+  if (typeof requestHistory === "function" && !historyData.rows.length) requestHistory();
+}
+
+function closeProfile() {
+  profileDeckRequest++;
+  $("profile").hidden = true;
+  $("lobby").hidden = false;
+  if (typeof $("btnNavProfile").focus === "function") $("btnNavProfile").focus();
 }
 
 // ---------------------------------------------------------------- туториал

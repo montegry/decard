@@ -47,7 +47,8 @@ def main() -> None:
         logger.info("desktop_window_opening port=%d", port)
         webview.create_window(
             "Decard", f"http://127.0.0.1:{port}/",
-            width=1366, height=860, min_size=(960, 640))
+            width=1366, height=860, min_size=(960, 640),
+            maximized=True)
         webview.start()  # блокирует до закрытия окна
         logger.info("desktop_window_closed")
     except Exception:

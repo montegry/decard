@@ -1,0 +1,2259 @@
+{
+ "_meta": {
+  "generated_at": "2026-12-16T17:02:41.435475+00:00",
+  "cards": 250,
+  "sources": 128,
+  "verified": 250,
+  "verified_sources": 128
+ },
+ "1": {
+  "description_ru": "Мультимодальная модель OpenAI: текст, код, зрение и аудио в одном API.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.openai.com/api/docs/models/gpt-4o",
+  "source_title": "GPT-4o: официальная документация ↗",
+  "official_excerpt": "GPT-4o (“o” for “omni”) accepts both text and image inputs, and produces text outputs (including Structured Outputs). This model is deprecated. Check the deprecation schedule for your model's shutdown date and recommended replacement.",
+  "page_title": "GPT-4o Model | OpenAI API"
+ },
+ "2": {
+  "description_ru": "Рассуждающая модель OpenAI: думает дольше, решает сложнее — математика, код, наука.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.openai.com/api/docs/models/o1",
+  "source_title": "o1: официальная документация ↗",
+  "official_excerpt": "The o1 series of models are trained with reinforcement learning to perform complex reasoning. o1 models think before they answer, producing a long internal chain of thought before responding to the user.",
+  "page_title": "o1 Model | OpenAI API"
+ },
+ "3": {
+  "description_ru": "Продвинутая reasoning-модель OpenAI, сильна в пошаговом анализе и инженерных задачах.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.openai.com/api/docs/models/o3",
+  "source_title": "o3: официальная документация ↗",
+  "official_excerpt": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following. Use it to think through multi-step problems that involve analysis across text, code, and images. Learn more about how to use our reasoning models in our reasoning guide.",
+  "page_title": "o3 Model | OpenAI API"
+ },
+ "4": {
+  "description_ru": "Рабочая лошадка Anthropic: баланс скорости и качества, сильна в коде.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.claude.com/docs/en/models/overview",
+  "source_title": "Claude Sonnet 4: официальная документация ↗",
+  "official_excerpt": "Claude is a family of state-of-the-art large language models developed by Anthropic. This guide introduces the available models and compares their performance. Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources. If you’re unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+  "page_title": "Models overview - Claude Platform Docs"
+ },
+ "5": {
+  "description_ru": "Тяжёлая модель Anthropic для длинных рассуждений и сложных агентных сценариев.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.claude.com/docs/en/models/overview",
+  "source_title": "Claude Opus 4.1: официальная документация ↗",
+  "official_excerpt": "Claude is a family of state-of-the-art large language models developed by Anthropic. This guide introduces the available models and compares their performance. Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources. If you’re unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+  "page_title": "Models overview - Claude Platform Docs"
+ },
+ "6": {
+  "description_ru": "Флагман Google DeepMind с огромным контекстом — читает целые репозитории.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://aistudio.google.com/docs/models",
+  "source_title": "Gemini 2.5 Pro: официальная документация ↗",
+  "official_excerpt": "Learn about all of Google's most advanced AI models",
+  "page_title": "Models - Gemini API | Google AI Studio"
+ },
+ "7": {
+  "description_ru": "Открытая модель Meta: запускается локально, не отправляет данные наружу.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+  "source_title": "Llama 3.3 70B: официальная документация ↗",
+  "official_excerpt": "Text Generation model with 71B parameters. Download, explore files and run it on Hugging Face. Run meta-llama/Llama-3.3-70B-Instruct on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done. How to use meta-llama/Llama-3.3-70B-Instruct with Docker Model Runner:",
+  "page_title": "meta-llama/Llama-3.3-70B-Instruct · Hugging Face"
+ },
+ "8": {
+  "description_ru": "Открытая модель Meta нового поколения, компактная и быстрая.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+  "source_title": "Llama 4 Scout: официальная документация ↗",
+  "official_excerpt": "Image-Text-to-Text model with 109B parameters. Download, explore files and run it on Hugging Face. Run meta-llama/Llama-4-Scout-17B-16E-Instruct on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done. How to use meta-llama/Llama-4-Scout-17B-16E-Instruct with Transformers:",
+  "page_title": "meta-llama/Llama-4-Scout-17B-16E-Instruct · Hugging Face"
+ },
+ "9": {
+  "description_ru": "Открытая reasoning-модель: рассуждения вслух, сильная математика за копейки.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/deepseek-ai/DeepSeek-R1",
+  "source_title": "DeepSeek R1: официальная документация ↗",
+  "official_excerpt": "Contribute to deepseek-ai/DeepSeek-R1 development by creating an account on GitHub. We introduce our first-generation reasoning models, DeepSeek-R1-Zero and DeepSeek-R1. DeepSeek-R1-Zero, a model trained via large-scale reinforcement learning (RL) without supervised fine-tuning (SFT) as a preliminary step, demonstrated remarkable performance on reasoning. With RL, DeepSeek-R1-Zero naturally emerged with numerous powerful and interesting reasoning behaviors. However, DeepSeek-R1-Zero encounters challenges such as endless repetition, poor readability, and language mixing. To address these issues and further enhance reasoning performance, we introduce DeepSeek-R1, which incorporates cold-start data before RL. DeepSeek-R1 achieves performance comparable to OpenAI-o1 across math, code, and reasoning tasks. To support the research community, we have open-sourced DeepSeek-R1-Zero, DeepSeek-R1, and six dense models distilled from DeepSeek-R1 based on Llama and Qwen. DeepSeek-R1-Distill-Qwen-32B outperforms OpenAI-o1-mini across various benchmarks, achieving new state-of-the-art results for dense models.",
+  "page_title": "GitHub - deepseek-ai/DeepSeek-R1 · GitHub"
+ },
+ "10": {
+  "description_ru": "Открытая MoE-модель: качество флагманов при малой цене инференса.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/deepseek-ai/DeepSeek-V3",
+  "source_title": "DeepSeek V3: официальная документация ↗",
+  "official_excerpt": "Contribute to deepseek-ai/DeepSeek-V3 development by creating an account on GitHub. We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for load balancing and sets a multi-token prediction training objective for stronger performance. We pre-train DeepSeek-V3 on 14.8 trillion diverse and high-quality tokens, followed by Supervised Fine-Tuning and Reinforcement Learning stages to fully harness its capabilities. Comprehensive evaluations reveal that DeepSeek-V3 outperforms other open-source models and achieves performance comparable to leading closed-source models. Despite its excellent performance, DeepSeek-V3 requires only 2.788M H800 GPU hours for its full training. In addition, its training process is remarkably stable. Throughout the entire training process, we did not experience any irrecoverable loss spikes or perform any rollbacks.",
+  "page_title": "GitHub - deepseek-ai/DeepSeek-V3 · GitHub"
+ },
+ "11": {
+  "description_ru": "Флагман Mistral: сильный код и европейское происхождение.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.mistral.ai/models",
+  "source_title": "Mistral Large 2: официальная документация ↗",
+  "official_excerpt": "A list of all our available models, helping you explore their capabilities, performance, trade-offs, and more. A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows. A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.",
+  "page_title": "Models | Mistral documentation"
+ },
+ "12": {
+  "description_ru": "Модель xAI с доступом к данным X и дерзким характером.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.grok.com/developers/models",
+  "source_title": "Grok 3: официальная документация ↗",
+  "official_excerpt": "Compare all current Grok models: capabilities, context windows, and per-token API pricing for text, image, video, and voice. Our flagship model for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning. Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built.",
+  "page_title": "Grok models & pricing | SpaceXSI Docs"
+ },
+ "13": {
+  "description_ru": "Открытая модель Alibaba, одна из сильнейших в коде и мультиязычности.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+  "source_title": "Qwen 2.5 72B: официальная документация ↗",
+  "official_excerpt": "Text Generation model with 73B parameters. Download, explore files and run it on Hugging Face. Run Qwen/Qwen2.5-72B-Instruct on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done. Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2:",
+  "page_title": "Qwen/Qwen2.5-72B-Instruct · Hugging Face"
+ },
+ "14": {
+  "description_ru": "Открытая агентная MoE-модель Moonshot AI: инструменты и код из коробки.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://platform.moonshot.ai/blog/posts/k2-report",
+  "source_title": "Kimi K2: официальная документация ↗",
+  "official_excerpt": "Give Kimi K2 your tools and describe your task. It automatically understands how to use the tools and gets the job done. You don't have to write any complex workflow for agentic applications.",
+  "page_title": "Kimi K2 — Open Agentic Intelligence"
+ },
+ "15": {
+  "description_ru": "Модель Cohere, заточенная под RAG и корпоративный поиск.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.cohere.com/docs/models",
+  "source_title": "Command R+: официальная документация ↗",
+  "official_excerpt": "Cohere has a variety of models that cover many different use cases. If you need more customization, you can train a model to tune it to your specific use case. Cohere has a variety of models that cover many different use cases. If you need more customization, you can tune your prompts to adjust its behavior to your specific use case. At the end of each major section below, you’ll find technical details about how to call a given model on a particular platform.",
+  "page_title": "An Overview of Cohere's Models | Cohere"
+ },
+ "16": {
+  "description_ru": "Модель Zhipu AI — сильный китайский игрок общего назначения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.z.ai/guides/llm/glm-4.5",
+  "source_title": "GLM-4: официальная документация ↗",
+  "official_excerpt": "GLM-4.5 and GLM-4.5-Air are Z.AI’s models, purpose-built as foundational models for agent-oriented applications. Both leverage a Mixture-of-Experts (MoE) architecture.",
+  "page_title": "GLM-4.5 — Z.AI Developer Document"
+ },
+ "17": {
+  "description_ru": "Маленькая модель Microsoft: качество учебников в карманном размере.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/microsoft/phi-4",
+  "source_title": "Phi-4: официальная документация ↗",
+  "official_excerpt": "Text Generation model with 15B parameters. Download, explore files and run it on Hugging Face. Run microsoft/phi-4 on Hugging Face's managed compute, monitor its progress, and retrieve the results when it's done. Our training data is an extension of the data used for Phi-3 and includes a wide variety of sources from:",
+  "page_title": "microsoft/phi-4 · Hugging Face"
+ },
+ "18": {
+  "description_ru": "Модель Baidu, сильна в китайском языке и поиске.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://huggingface.co/baidu",
+  "source_title": "ERNIE 4.5: официальная документация ↗",
+  "official_excerpt": "Org profile for BAIDU on Hugging Face, the AI community building the future. Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything WaDi: Weight Direction-aware Distillation for Few-step Visual Generation",
+  "page_title": "baidu (BAIDU)"
+ },
+ "19": {
+  "description_ru": "Модель MiniMax с гигантским контекстом (lightning attention).",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01",
+  "source_title": "MiniMax-Text-01: официальная документация ↗",
+  "official_excerpt": "Text Generation model with 456B parameters. Download, explore files and run it on Hugging Face. MiniMax-Text-01 is a powerful language model with 456 billion total parameters, of which 45.9 billion are activated per token. To better unlock the long context capabilities of the model, MiniMax-Text-01 adopts a hybrid architecture that combines Lightning Attention, Softmax Attention and Mixture-of-Experts (MoE). Leveraging advanced parallel strategies and innovative compute-communication overlap methods—such as Linear Attention Sequence Parallelism Plus (LASP+), varlen ring attention, Expert Tensor Parallel (ETP), etc., MiniMax-Text-01's training context length is extended to 1 million tokens, and it can handle a context of up to 4 million tokens during the inference. On various academic benchmarks, MiniMax-Text-01 also demonstrates the performance of a top-tier model. Here we provide a simple example of loading the tokenizer and model to generate content.",
+  "page_title": "MiniMaxAI/MiniMax-Text-01 · Hugging Face"
+ },
+ "20": {
+  "description_ru": "Гибрид transformer+Mamba от AI21: длинный контекст без квадратичной цены.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.ai21.com/docs/jamba-foundation-models",
+  "source_title": "Jamba 1.5: официальная документация ↗",
+  "official_excerpt": "Introducing the Jamba Family of Open Models.",
+  "page_title": "Jamba - AI21 Labs"
+ },
+ "21": {
+  "description_ru": "MCP-сервер доступа к файлам: агент читает и пишет локальный диск.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "source_title": "Filesystem: официальная документация ↗",
+  "official_excerpt": "Model Context Protocol Reference Servers. Contribute to modelcontextprotocol/servers development by creating an account on GitHub. Node.js server implementing Model Context Protocol (MCP) for filesystem operations. The server may touch only its allowed directories . Pass them on the command line. A 2025-era client that supports Roots can also replace them at runtime, but Roots is deprecated as of protocol version 2026-07-28 and a 2026-07-28 connection cannot use it.",
+  "page_title": "servers/src/filesystem at main · modelcontextprotocol/servers · GitHub"
+ },
+ "22": {
+  "description_ru": "MCP-сервер поиска Brave: агент ищет в интернете без браузера.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search",
+  "source_title": "Brave Search: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/brave-search at main · modelcontextprotocol/servers-archived An MCP server implementation that integrates the Brave Search API, providing both web and local search capabilities. For quick installation, use the one-click installation buttons below...",
+  "page_title": "servers-archived/src/brave-search at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "23": {
+  "description_ru": "MCP-сервер загрузки веб-страниц: агент читает URL как текст.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "source_title": "Fetch: официальная документация ↗",
+  "official_excerpt": "Model Context Protocol Reference Servers. Contribute to modelcontextprotocol/servers development by creating an account on GitHub. A Model Context Protocol server that provides web content fetching capabilities. This server enables LLMs to retrieve and process content from web pages, converting HTML to markdown for easier consumption. Source: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "page_title": "servers/src/fetch at main · modelcontextprotocol/servers · GitHub"
+ },
+ "24": {
+  "description_ru": "MCP-сервер GitHub: репозитории, issues и PR прямо из агента.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/github/github-mcp-server",
+  "source_title": "GitHub: официальная документация ↗",
+  "official_excerpt": "GitHub's official MCP Server. Contribute to github/github-mcp-server development by creating an account on GitHub. The GitHub MCP Server connects AI tools directly to GitHub's platform. This gives AI agents, assistants, and chatbots the ability to read repositories and code files, manage issues and PRs, analyze code, and automate workflows. All through natural language interactions. Built for developers who want to connect their AI tools to GitHub context and capabilities, from simple natural language queries to complex multi-step agent workflows.",
+  "page_title": "GitHub - github/github-mcp-server: GitHub's official MCP Server · GitHub"
+ },
+ "25": {
+  "description_ru": "MCP-сервер PostgreSQL: агент ходит в базу SQL-запросами.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+  "source_title": "PostgreSQL: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/postgres at main · modelcontextprotocol/servers-archived A Model Context Protocol server that provides read-only access to PostgreSQL databases. This server enables LLMs to inspect database schemas and execute read-only queries. The server provides schema information for each table in the database:",
+  "page_title": "servers-archived/src/postgres at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "26": {
+  "description_ru": "MCP-сервер SQLite: локальная база данных агента без установки.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite",
+  "source_title": "SQLite: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/sqlite at main · modelcontextprotocol/servers-archived A Model Context Protocol (MCP) server implementation that provides database interaction and business intelligence capabilities through SQLite. This server enables running SQL queries, analyzing business data, and automatically generating business insight memos. For manual installation, add the following JSON block to your User Settings (JSON) file in VS Code. You can do this by pressing Ctrl + Shift + P and typing Preferences: Open Settings (JSON) .",
+  "page_title": "servers-archived/src/sqlite at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "27": {
+  "description_ru": "MCP-сервер Slack: агент читает и пишет сообщения в рабочем чате.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack",
+  "source_title": "Slack: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/slack at main · modelcontextprotocol/servers-archived MCP Server for the Slack API, enabling Claude to interact with Slack workspaces. Configure Bot Token Scopes: Navigate to \"OAuth & Permissions\" and add these scopes:",
+  "page_title": "servers-archived/src/slack at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "28": {
+  "description_ru": "MCP-сервер управления браузером Chrome: клики, скриншоты, формы.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer",
+  "source_title": "Puppeteer: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/puppeteer at main · modelcontextprotocol/servers-archived A Model Context Protocol server that provides browser automation capabilities using Puppeteer. This server enables LLMs to interact with web pages, take screenshots, and execute JavaScript in a real browser environment. This server can access local files and local/internal IP addresses since it runs a browser on your machine. Exercise caution when using this MCP server to ensure this does not expose any sensitive data.",
+  "page_title": "servers-archived/src/puppeteer at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "29": {
+  "description_ru": "MCP-сервер браузерной автоматизации: тесты и сценарии в браузере.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/microsoft/playwright-mcp",
+  "source_title": "Playwright: официальная документация ↗",
+  "official_excerpt": "Playwright MCP server. Contribute to microsoft/playwright-mcp development by creating an account on GitHub. A Model Context Protocol (MCP) server that provides browser automation capabilities using Playwright . This server enables LLMs to interact with web pages through structured accessibility snapshots, bypassing the need for screenshots or visually-tuned models. This package provides MCP interface into Playwright. If you are using a coding agent , you might benefit from using the CLI+SKILLS instead.",
+  "page_title": "GitHub - microsoft/playwright-mcp: Playwright MCP server · GitHub"
+ },
+ "30": {
+  "description_ru": "MCP-сервер памяти: агент помнит факты между сессиями.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "source_title": "Memory Server: официальная документация ↗",
+  "official_excerpt": "Model Context Protocol Reference Servers. Contribute to modelcontextprotocol/servers development by creating an account on GitHub. A basic implementation of persistent memory using a local knowledge graph. This lets Claude remember information about the user across chats. Entities are the primary nodes in the knowledge graph. Each entity has:",
+  "page_title": "servers/src/memory at main · modelcontextprotocol/servers · GitHub"
+ },
+ "31": {
+  "description_ru": "MCP-сервер векторной БД: семантический поиск по эмбеддингам.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/pinecone-io/pinecone-mcp",
+  "source_title": "Pinecone: официальная документация ↗",
+  "official_excerpt": "Connect your Pinecone projects to Cursor, Claude, and other AI assistants - pinecone-io/pinecone-mcp Connect your Pinecone projects to Cursor, Claude, and other AI assistants The Model Context Protocol (MCP) is a standard that allows coding assistants and other AI tools to interact with platforms like Pinecone. The Pinecone Developer MCP Server allows you to connect these tools with Pinecone projects and documentation.",
+  "page_title": "GitHub - pinecone-io/pinecone-mcp: Connect your Pinecone projects to Cursor, Claude, and other AI assistants · GitHub"
+ },
+ "32": {
+  "description_ru": "MCP-сервер Docker: агент управляет контейнерами.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+  "source_title": "Docker: официальная документация ↗",
+  "official_excerpt": "Learn about Docker's MCP catalog on Docker Hub Model Context Protocol (MCP) is an open protocol that standardizes how AI applications access external tools and data sources. By connecting LLMs to local development tools, databases, APIs, and other resources, MCP extends their capabilities beyond their base training. The challenge is that running MCP servers locally creates operational friction. Each server requires separate installation and configuration for every application you use. You run untrusted code directly on your machine, manage updates manually, and troubleshoot dependency conflicts yourself. Configure a GitHub server for Claude, then configure it again for Cursor, and so on. Each time you manage credentials, permissions, and environment setup.",
+  "page_title": "Docker MCP Catalog and Toolkit | Docker Docs"
+ },
+ "33": {
+  "description_ru": "MCP-сервер Amazon Web Services: облачная инфраструктура под контролем агента.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://awslabs.github.io/mcp/",
+  "source_title": "AWS: официальная документация ↗",
+  "official_excerpt": "Get started with open source MCP Servers for AWS and learn core features. Open source MCP servers for AWS are a suite of specialized MCP servers that help you get the most out of AWS, wherever you use MCP. The Model Context Protocol (MCP) is an open protocol that enables seamless integration between LLM applications and external data sources and tools. Whether you're building an AI-powered IDE, enhancing a chat interface, or creating custom AI workflows, MCP provides a standardized way to connect LLMs with the context they need.",
+  "page_title": "Welcome to Open Source MCP Servers for AWS"
+ },
+ "34": {
+  "description_ru": "MCP-сервер Google Drive: документы и таблицы в облаке.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gdrive",
+  "source_title": "Google Drive: официальная документация ↗",
+  "official_excerpt": "Reference MCP servers that are no longer maintained - servers-archived/src/gdrive at main · modelcontextprotocol/servers-archived This MCP server integrates with Google Drive to allow listing, reading, and searching over files. Make sure to build the server with either npm run build or npm run watch .",
+  "page_title": "servers-archived/src/gdrive at main · modelcontextprotocol/servers-archived · GitHub"
+ },
+ "35": {
+  "description_ru": "MCP-сервер Notion: база знаний и страницы вики.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.notion.com/guides/mcp/overview",
+  "source_title": "Notion: официальная документация ↗",
+  "official_excerpt": "Connect your AI assistant to Notion with MCP to manage projects and tasks, work with meeting notes, and create documents with your team. Set up my project in Notion with a task tracker, milestones, and linked docs and meeting notes. Use the project details from our conversation. Create a release tracker in Notion from our specs and tasks. Show work by status, highlight blockers, and link the relevant decisions and runbooks.",
+  "page_title": "Connect AI assistants to Notion with MCP"
+ },
+ "36": {
+  "description_ru": "MCP-сервер Linear: трекер задач для инженерных команд.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://linear.app/docs/mcp",
+  "source_title": "Linear: официальная документация ↗",
+  "official_excerpt": "This guide is intended to give you an overview of Linear’s features, discover their flexibility, and provide tips for how to use Linear to improve the speed, value, and joy of your work. The Model Context Protocol (MCP) server provides a standardized interface that allows any compatible AI model or agent to access your Linear data in a simple and secure way. Connect to our MCP server natively in Claude, Cursor, and other clients or use the mcp-remote module for backwards compatibility with clients that do not support remote MCP.",
+  "page_title": "MCP server – Linear Docs"
+ },
+ "37": {
+  "description_ru": "MCP-сервер Jira: задачи, спринты и баги.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/",
+  "source_title": "Jira: официальная документация ↗",
+  "official_excerpt": "The Jira REST API enables you to interact with Jira programmatically. Use this API to build apps, script interactions with Jira, or develop any other type of integration.",
+  "page_title": "Jira Cloud platform — REST API v3"
+ },
+ "38": {
+  "description_ru": "MCP-сервер Gmail: агент читает и отправляет почту.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.google.com/workspace/gmail/api/guides",
+  "source_title": "Gmail: официальная документация ↗",
+  "official_excerpt": "The Gmail API is a RESTful API that lets you access Gmail mailboxes and send mail. For most web applications, the Gmail API is the best choice for authorized access to a user's Gmail data and is suitable for various applications, such as: A mechanism for organizing messages and threads. For example, you can create the label \"taxes\" and apply it to all messages and threads related to taxes. For more information, see Manage labels .",
+  "page_title": "Gmail API overview | Google for Developers"
+ },
+ "39": {
+  "description_ru": "MCP-сервер календаря: встречи и расписание агента.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.google.com/workspace/calendar/api/v3/reference",
+  "source_title": "Calendar: официальная документация ↗",
+  "official_excerpt": "This API reference is organized by resource type. Each resource type has one or more data representations and one or more methods. For CalendarList Resource details, see the resource representation page.",
+  "page_title": "API Reference | Google Calendar | Google for Developers"
+ },
+ "40": {
+  "description_ru": "MCP-сервер Redis: быстрый key-value кэш и очереди.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/redis/mcp-redis",
+  "source_title": "Redis: официальная документация ↗",
+  "official_excerpt": "The official Redis MCP Server is a natural language interface designed for agentic applications to manage and search data in Redis efficiently - redis/mcp-redis The official Redis MCP Server is a natural language interface designed for agentic applications to manage and search data in Redis efficiently The Redis MCP Server is a natural language interface designed for agentic applications to efficiently manage and search data in Redis. It integrates seamlessly with MCP (Model Content Protocol) clients , enabling AI-driven workflows to interact with structured and unstructured data in Redis. Using this MCP Server, you can ask questions like:",
+  "page_title": "GitHub - redis/mcp-redis: The official Redis MCP Server is a natural language interface designed for agentic applications to manage and search data in Redis efficiently · GitHub"
+ },
+ "41": {
+  "description_ru": "Субагент-планировщик: разбивает большую задачу на шаги до начала работы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Planner: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "42": {
+  "description_ru": "Субагент-исследователь: ищет источники и собирает факты.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Researcher: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "43": {
+  "description_ru": "Субагент-программист: пишет и правит код по ТЗ.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Coder: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "44": {
+  "description_ru": "Субагент-ревьюер: ищет ошибки и слабые места в чужой работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Reviewer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "45": {
+  "description_ru": "Субагент-исполнитель: выполняет конкретные шаги плана.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Executor: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "46": {
+  "description_ru": "Субагент-критик: оспаривает решения, проверяет на прочность.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Critic: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "47": {
+  "description_ru": "Субагент-сжатие: умещает длинное в короткое без потери сути.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Summarizer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "48": {
+  "description_ru": "Субагент-переводчик: переводит тексты между языками.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Translator: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "49": {
+  "description_ru": "Субагент-аналитик: считает по данным, строит выводы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Data Analyst: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "50": {
+  "description_ru": "Субагент-отладчик: воспроизводит баг и находит причину.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Debugger: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "51": {
+  "description_ru": "Субагент-архитектор: проектирует структуру системы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Architect: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "52": {
+  "description_ru": "Субагент-тестировщик: пишет и гоняет тесты.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Tester: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "53": {
+  "description_ru": "Субагент-документатор: пишет документацию по коду.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Doc Writer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "54": {
+  "description_ru": "Субагент-разведчик: быстрый поверхностный обзор темы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Scout: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "55": {
+  "description_ru": "Субагент-наблюдатель: следит за метриками и сигналит об аномалиях.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Monitor: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "56": {
+  "description_ru": "Субагент-оркестратор: распределяет работу между другими агентами.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Orchestrator: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "57": {
+  "description_ru": "Субагент-хранитель памяти: ведёт долгосрочные заметки проекта.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Memory Keeper: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "58": {
+  "description_ru": "Субагент-аудитор: ищет уязвимости и утечки секретов.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Security Auditor: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "59": {
+  "description_ru": "Субагент-оптимизатор: ускоряет код и снижает расходы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Optimizer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "60": {
+  "description_ru": "Субагент-менеджер диалогов: ведёт переписку и контекст чатов.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Chat Manager: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "61": {
+  "description_ru": "Искусство формулировать задания модели: инструкции, роли, формат.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Prompt Engineering: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "62": {
+  "description_ru": "Retrieval-Augmented Generation: модель отвечает по найденным документам.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "RAG: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "63": {
+  "description_ru": "Дообучение модели на своих данных под конкретную задачу.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Fine-tuning: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "64": {
+  "description_ru": "Систематическая проверка качества модели на наборах примеров.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Evals: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "65": {
+  "description_ru": "Управление командой агентов: роли, очереди, синхронизация.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Agent Orchestration: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "66": {
+  "description_ru": "Укладка нужного в окно контекста и выброс лишнего.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Context Management: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "67": {
+  "description_ru": "Вызов внешних функций из модели: API, базы, сервисы.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Tool Calling: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "68": {
+  "description_ru": "Сбор данных с сайтов: HTML → структура.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Web Scraping: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "69": {
+  "description_ru": "Улучшение кода без смены поведения: читаемость, структура.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Code Refactoring: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "70": {
+  "description_ru": "Тесты на маленькие куски кода — страховка от регрессий.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Unit Testing: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "71": {
+  "description_ru": "Графики и дашборды: данные становятся картинкой.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Data Visualization: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "72": {
+  "description_ru": "Ускорение запросов: индексы, планы, денормализация.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "SQL Optimization: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "73": {
+  "description_ru": "Извлечение смысла из документов: таблицы, параграфы, факты.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Document Analysis: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "74": {
+  "description_ru": "Связка систем через API: запросы, схемы, ошибки.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "API Integration: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "75": {
+  "description_ru": "Интернационализация: продукт говорит на языках пользователей.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "i18n: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "76": {
+  "description_ru": "Доступность: продуктом можно пользоваться с ограничениями.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Accessibility: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "77": {
+  "description_ru": "Оптимизация под поисковики: страницы находят и ранжируют.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "SEO: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "78": {
+  "description_ru": "Эксплуатация как код: CI/CD, инфраструктура, мониторинг.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "DevOps: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "79": {
+  "description_ru": "Конвейеры данных и обучения: от сырых логов до модели.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "ML Pipelines: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "80": {
+  "description_ru": "Формальные рассуждения: доказательства, вычисления, проверка шагов.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Math Reasoning: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "81": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "GPT-5.6 Sol: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "82": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.claude.com/docs/en/models/overview",
+  "source_title": "Claude Opus 4.8: официальная документация ↗",
+  "official_excerpt": "Claude is a family of state-of-the-art large language models developed by Anthropic. This guide introduces the available models and compares their performance. Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources. If you’re unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+  "page_title": "Models overview - Claude Platform Docs"
+ },
+ "83": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://aistudio.google.com/docs/models",
+  "source_title": "Gemini 3.1 Pro: официальная документация ↗",
+  "official_excerpt": "Learn about all of Google's most advanced AI models",
+  "page_title": "Models - Gemini API | Google AI Studio"
+ },
+ "84": {
+  "description_ru": "Новейшая модель Moonshot AI — сердце этого самого агента.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.kimi.ai/docs/get-your-api-key",
+  "source_title": "Kimi K3: официальная документация ↗",
+  "official_excerpt": "Create an API Key and complete your first Kimi API call.",
+  "page_title": "Quickstart - Kimi API Platform"
+ },
+ "85": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://api-docs.deepseek.com/",
+  "source_title": "DeepSeek R2: официальная документация ↗",
+  "official_excerpt": "The DeepSeek API uses an API format compatible with OpenAI/Anthropic. By modifying the configuration, you can use the OpenAI/Anthropic SDK or softwares compatible with the OpenAI/Anthropic API to access the DeepSeek API. (1) Use deepseek-flash as the model name. It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired; their requests are served by DeepSeek-V4.1-Flash-1214 and billed at the Flash price. DeepSeek Harness is now in developer preview for agent harness developers worldwide. See the DeepSeek Harness Guide for details.",
+  "page_title": "Your First API Call | DeepSeek API Docs"
+ },
+ "86": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.grok.com/developers/models",
+  "source_title": "Grok 4.5: официальная документация ↗",
+  "official_excerpt": "Compare all current Grok models: capabilities, context windows, and per-token API pricing for text, image, video, and voice. Our flagship model for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning. Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built.",
+  "page_title": "Grok models & pricing | SpaceXSI Docs"
+ },
+ "87": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "GPT-5.6 Terra: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "88": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.claude.com/docs/en/models/overview",
+  "source_title": "Claude Sonnet 5: официальная документация ↗",
+  "official_excerpt": "Claude is a family of state-of-the-art large language models developed by Anthropic. This guide introduces the available models and compares their performance. Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources. If you’re unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+  "page_title": "Models overview - Claude Platform Docs"
+ },
+ "89": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "o3-pro: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "90": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://api-docs.deepseek.com/",
+  "source_title": "DeepSeek V4 Pro: официальная документация ↗",
+  "official_excerpt": "The DeepSeek API uses an API format compatible with OpenAI/Anthropic. By modifying the configuration, you can use the OpenAI/Anthropic SDK or softwares compatible with the OpenAI/Anthropic API to access the DeepSeek API. (1) Use deepseek-flash as the model name. It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired; their requests are served by DeepSeek-V4.1-Flash-1214 and billed at the Flash price. DeepSeek Harness is now in developer preview for agent harness developers worldwide. See the DeepSeek Harness Guide for details.",
+  "page_title": "Your First API Call | DeepSeek API Docs"
+ },
+ "91": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.z.ai/guides/llm/glm-4.5",
+  "source_title": "GLM-5.3: официальная документация ↗",
+  "official_excerpt": "GLM-4.5 and GLM-4.5-Air are Z.AI’s models, purpose-built as foundational models for agent-oriented applications. Both leverage a Mixture-of-Experts (MoE) architecture.",
+  "page_title": "GLM-4.5 — Z.AI Developer Document"
+ },
+ "92": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://qwen.readthedocs.io/en/latest/",
+  "source_title": "Qwen 3.6: официальная документация ↗",
+  "official_excerpt": "Qwen is the large language model and large multimodal model series of the Qwen Team, Alibaba Group. Both language models and multimodal models are pretrained on large-scale multilingual and multimodal data and post-trained on quality data for aligning to human preferences. Qwen is capable of natural language understanding, text generation, vision understanding, audio understanding, tool use, role play, playing as AI agent, etc. With input from the community and insights from further research, Instruct-only and Thinking-only models are coming back! The results are Qwen3-2507:",
+  "page_title": "Qwen"
+ },
+ "93": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.mistral.ai/models",
+  "source_title": "Mistral Large 4: официальная документация ↗",
+  "official_excerpt": "A list of all our available models, helping you explore their capabilities, performance, trade-offs, and more. A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows. A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.",
+  "page_title": "Models | Mistral documentation"
+ },
+ "94": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "GPT-4.1: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "95": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.claude.com/docs/en/models/overview",
+  "source_title": "Claude Haiku 5.5: официальная документация ↗",
+  "official_excerpt": "Claude is a family of state-of-the-art large language models developed by Anthropic. This guide introduces the available models and compares their performance. Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources. If you’re unsure which model to use, start with Claude Opus 5.5 for most workloads. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+  "page_title": "Models overview - Claude Platform Docs"
+ },
+ "96": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://aistudio.google.com/docs/models",
+  "source_title": "Gemini 3.8 Flash: официальная документация ↗",
+  "official_excerpt": "Learn about all of Google's most advanced AI models",
+  "page_title": "Models - Gemini API | Google AI Studio"
+ },
+ "97": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.grok.com/developers/models",
+  "source_title": "Grok 4.1: официальная документация ↗",
+  "official_excerpt": "Compare all current Grok models: capabilities, context windows, and per-token API pricing for text, image, video, and voice. Our flagship model for code and everything else: agentic tool calling, minimal hallucinations, configurable reasoning. Your choice depends on your use case. We have dedicated models and APIs for audio, image, and video capabilities. For everything else, including code, use Grok 4.7. It is the most capable model we’ve built.",
+  "page_title": "Grok models & pricing | SpaceXSI Docs"
+ },
+ "98": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://api-docs.deepseek.com/",
+  "source_title": "DeepSeek V3.2: официальная документация ↗",
+  "official_excerpt": "The DeepSeek API uses an API format compatible with OpenAI/Anthropic. By modifying the configuration, you can use the OpenAI/Anthropic SDK or softwares compatible with the OpenAI/Anthropic API to access the DeepSeek API. (1) Use deepseek-flash as the model name. It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are still accepted, but the corresponding models have been retired; their requests are served by DeepSeek-V4.1-Flash-1214 and billed at the Flash price. DeepSeek Harness is now in developer preview for agent harness developers worldwide. See the DeepSeek Harness Guide for details.",
+  "page_title": "Your First API Call | DeepSeek API Docs"
+ },
+ "99": {
+  "description_ru": "Рассуждающая версия Kimi K2: длинные цепочки мысли перед ответом.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://platform.kimi.ai/docs/get-your-api-key",
+  "source_title": "Kimi K2 Thinking: официальная документация ↗",
+  "official_excerpt": "Create an API Key and complete your first Kimi API call.",
+  "page_title": "Quickstart - Kimi API Platform"
+ },
+ "100": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://dev.meta.ai/",
+  "source_title": "Llama 4 Maverick: официальная документация ↗",
+  "official_excerpt": "Build with Meta's AI models and tools. Access Muse Spark through Muse Code and Meta Model API with resources to get started.",
+  "page_title": "Products & Solutions for AI Developers | Meta"
+ },
+ "101": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "o4-mini: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "102": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://developers.openai.com/api/docs/models",
+  "source_title": "GPT-5.6 Luna: официальная документация ↗",
+  "official_excerpt": "Explore all available models on the OpenAI Platform. If you're not sure where to start, use GPT-6.3 Astra , our flagship model for complex reasoning and coding. Choose GPT-6.2 Sol to balance intelligence and cost, or GPT-6 Luna for cost-sensitive, high-volume workloads. All latest OpenAI models support text and image input, text output, multilingual capabilities, and vision. Models are available via the Responses API and our Client SDKs .",
+  "page_title": "Models | OpenAI API"
+ },
+ "103": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://aistudio.google.com/docs/models",
+  "source_title": "Gemini 4 Argon: официальная документация ↗",
+  "official_excerpt": "Learn about all of Google's most advanced AI models",
+  "page_title": "Models - Gemini API | Google AI Studio"
+ },
+ "104": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.mistral.ai/models",
+  "source_title": "Mistral Large 3: официальная документация ↗",
+  "official_excerpt": "A list of all our available models, helping you explore their capabilities, performance, trade-offs, and more. A third-party open weight model from DeepSeek with text and image inputs and a 1M-token context window, optimized for long-context coding and agentic workflows. A third-party multimodal model from Z.ai with a 1M-token context window, optimized for agentic workflows and visual coding.",
+  "page_title": "Models | Mistral documentation"
+ },
+ "105": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://huggingface.co/MiniMaxAI",
+  "source_title": "MiniMax M2: официальная документация ↗",
+  "official_excerpt": "Intelligence with Everyone Together, we are building artificial general intelligence with everyone, ensuring AI is accessible to everyone, and addressing the challenges of tomorrow responsibly.",
+  "page_title": "MiniMaxAI (MiniMax)"
+ },
+ "106": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://huggingface.co/baidu",
+  "source_title": "ERNIE 5.0: официальная документация ↗",
+  "official_excerpt": "Org profile for BAIDU on Hugging Face, the AI community building the future. Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything WaDi: Weight Direction-aware Distillation for Few-step Visual Generation",
+  "page_title": "baidu (BAIDU)"
+ },
+ "107": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.cohere.com/docs/models",
+  "source_title": "Command A: официальная документация ↗",
+  "official_excerpt": "Cohere has a variety of models that cover many different use cases. If you need more customization, you can train a model to tune it to your specific use case. Cohere has a variety of models that cover many different use cases. If you need more customization, you can tune your prompts to adjust its behavior to your specific use case. At the end of each major section below, you’ll find technical details about how to call a given model on a particular platform.",
+  "page_title": "An Overview of Cohere's Models | Cohere"
+ },
+ "108": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://huggingface.co/microsoft",
+  "source_title": "Phi-5: официальная документация ↗",
+  "official_excerpt": "Org profile for Microsoft on Hugging Face, the AI community building the future. ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost",
+  "page_title": "microsoft (Microsoft)"
+ },
+ "109": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://docs.z.ai/guides/llm/glm-4.5",
+  "source_title": "GLM-5.3 Flash: официальная документация ↗",
+  "official_excerpt": "GLM-4.5 and GLM-4.5-Air are Z.AI’s models, purpose-built as foundational models for agent-oriented applications. Both leverage a Mixture-of-Experts (MoE) architecture.",
+  "page_title": "GLM-4.5 — Z.AI Developer Document"
+ },
+ "110": {
+  "description_ru": "Языковая модель — «боец» ИИ-стека: генерирует текст, код и рассуждения.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://qwen.readthedocs.io/en/latest/",
+  "source_title": "Qwen 3.5 0.8B: официальная документация ↗",
+  "official_excerpt": "Qwen is the large language model and large multimodal model series of the Qwen Team, Alibaba Group. Both language models and multimodal models are pretrained on large-scale multilingual and multimodal data and post-trained on quality data for aligning to human preferences. Qwen is capable of natural language understanding, text generation, vision understanding, audio understanding, tool use, role play, playing as AI agent, etc. With input from the community and insights from further research, Instruct-only and Thinking-only models are coming back! The results are Qwen3-2507:",
+  "page_title": "Qwen"
+ },
+ "1000": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://kubernetes.io/docs/home/",
+  "source_title": "Kubernetes: официальная документация ↗",
+  "official_excerpt": "Kubernetes is an open source container orchestration engine for automating deployment, scaling, and management of containerized applications. The open source project is hosted by the Cloud Native Computing Foundation. Kubernetes is an open source container orchestration engine for automating deployment, scaling, and management of containerized applications. The open source project is hosted by the Cloud Native Computing Foundation ( CNCF ). Look up common tasks and how to perform them using a short sequence of steps.",
+  "page_title": "Kubernetes Documentation | Kubernetes"
+ },
+ "1001": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.hashicorp.com/terraform/docs",
+  "source_title": "Terraform: официальная документация ↗",
+  "official_excerpt": "Terraform enables you to provision infrastructure safely and efficiently. Review Terraform's ecosystem and workflows, including the Terraform CLI, HCP Terraform, and Terraform Enterprise. Terraform is an infrastructure as code tool that lets you build, change, and version infrastructure safely and efficiently. This includes low-level components like compute instances, storage, and networking, as well as high-level components like DNS entries and SaaS features.",
+  "page_title": "Terraform overview | Terraform | HashiCorp Developer"
+ },
+ "1002": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.snowflake.com/en/",
+  "source_title": "Snowflake: официальная документация ↗",
+  "official_excerpt": "Streamline your Snowflake journey with comprehensive documentation and learning resources Learn about the applications and tools that you can use to access Snowflake",
+  "page_title": "Snowflake Documentation"
+ },
+ "1003": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.cloud.google.com/docs",
+  "source_title": "Google Cloud: официальная документация ↗",
+  "official_excerpt": "Comprehensive documentation, guides, and resources for Google Cloud products and services. Access 20+ free products for common use cases, including AI APIs, VMs, data warehouses, and more. Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates.",
+  "page_title": "Google Cloud Documentation"
+ },
+ "1004": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://learn.microsoft.com/en-us/azure/",
+  "source_title": "Azure: официальная документация ↗",
+  "official_excerpt": "Learn how to build and manage powerful applications using Microsoft Azure services. Get documentation, example code, tutorials, and more. Provide connectivity to your resources in Azure, deliver and protect applications, and help secure your network. Publish APIs to developers, partners, and employees securely and at scale",
+  "page_title": "Azure documentation | Microsoft Learn"
+ },
+ "1005": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.cloud.google.com/bigquery/docs",
+  "source_title": "BigQuery: официальная документация ↗",
+  "official_excerpt": "A fully managed, petabyte-scale analytics data warehouse that lets you run analytics over vast amounts of data in near real time. BigQuery is Google Cloud's fully managed, petabyte-scale, and cost-effective analytics data warehouse that lets you run analytics over vast amounts of data in near real time. With BigQuery, there's no infrastructure to set up or manage, letting you focus on finding meaningful insights using GoogleSQL or Python and taking advantage of flexible pricing models across on-demand and flat-rate options. Access 20+ free products for common use cases, including AI APIs, VMs, data warehouses, and more.",
+  "page_title": "BigQuery documentation | Google Cloud Documentation"
+ },
+ "1006": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.datadoghq.com/",
+  "source_title": "Datadog: официальная документация ↗",
+  "official_excerpt": "Gather metrics, traces, and logs with over 1,000+ built-in integrations to send to Datadog.",
+  "page_title": "Datadog Documentation"
+ },
+ "1007": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.servicenow.com/products-by-category.html",
+  "source_title": "ServiceNow: официальная документация ↗",
+  "official_excerpt": "The ServiceNow® AI Platform is the cloud foundation that all ServiceNow products run on, helping achieve innovative business outcomes across every department.",
+  "page_title": "ServiceNow — Products by Category"
+ },
+ "1008": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://help.sap.com/docs/portfolio-category/erp",
+  "source_title": "SAP: официальная документация ↗",
+  "official_excerpt": "On this page you will find links to product documentation for products that are part of Enterprise Resource Planning.",
+  "page_title": "SAP Help Portal — Enterprise resource planning"
+ },
+ "1009": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest.html",
+  "source_title": "Salesforce: официальная документация ↗",
+  "official_excerpt": "REST API provides you with programmatic access to your data in Salesforce. The flexibility and scalability of REST API make it an excellent choice for integrating Salesforce into your applications and for performing complex operations on a large scale.",
+  "page_title": "Salesforce — Introduction to REST API"
+ },
+ "1010": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.elastic.co/docs",
+  "source_title": "Elasticsearch: официальная документация ↗",
+  "official_excerpt": "Official Elastic documentation. Explore guides for Elastic Cloud (Hosted and Serverless) or on-prem deployments. Find product documentation, how-to guides, troubleshooting tips, release notes, and more. Welcome to the technical documentation for Elastic Stack 9.0.0 and later, and Elastic Cloud Serverless . Deploy, operate, and scale with step-by-step guides, API references, examples, and best practices. Upgrading from an earlier version? Follow the upgrade guide to plan and complete your upgrade, and check the release notes to see what changed.",
+  "page_title": "Elastic Docs"
+ },
+ "1011": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.databricks.com/aws/en",
+  "source_title": "Databricks: официальная документация ↗",
+  "official_excerpt": "How-to guides and reference documentation for data teams using the Databricks Data + AI Platform to solve analytics and AI challenges in the Lakehouse. Databricks documentation provides how-to guidance and reference information for data analysts, data scientists, and data engineers solving problems in analytics and AI. The Databricks Data + AI Platform enables data teams to collaborate on data stored in the Lakehouse. See What is Databricks ? Databricks technical documentation is organized by cloud provider. Use the cloud switcher in the upper right corner of the page to choose between Amazon Web Services, Google Cloud Platform , or Microsoft Azure . For ADI Services, see the ADI Services documentation .",
+  "page_title": "Databricks documentation | Databricks on AWS"
+ },
+ "1012": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.mongodb.com/docs/",
+  "source_title": "MongoDB: официальная документация ↗",
+  "official_excerpt": "Official MongoDB Documentation. Learn to store data in flexible documents, create an Atlas deployment, and use our tools and integrations. MongoDB is a document-oriented, operational database built from the ground up as an alternative to the relational database for modern applications. Unlike relational databases, MongoDB allows developers to store rich JSON-like documents that map naturally to the objects they use in their code: Modern additional built-in query capabilities such as geospatial search, lexical search, and vector search.",
+  "page_title": "Welcome to the MongoDB Docs - MongoDB Documentation - MongoDB Docs"
+ },
+ "1013": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html",
+  "source_title": "MySQL: официальная документация ↗",
+  "official_excerpt": "MySQL, the most popular Open Source SQL database management system, is developed, distributed, and supported by Oracle Corporation. The MySQL website ( http://www.mysql.com/ ) provides the latest information about MySQL software.",
+  "page_title": "MySQL :: MySQL 8.4 Reference Manual :: 1.2.1 What is MySQL?"
+ },
+ "1014": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://neo4j.com/docs/",
+  "source_title": "Neo4j: официальная документация ↗",
+  "official_excerpt": "Neo4j documentation - Neo4j Documentation Choose from fully and self-managed local and cloud deployments. Run Neo4j on Docker or Kubernetes. Use Neo4j’s tools to explore, visualize, manage, monitor, and import data to your graph.",
+  "page_title": "Neo4j documentation - Neo4j Documentation"
+ },
+ "1015": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://qdrant.tech/documentation/",
+  "source_title": "Qdrant: официальная документация ↗",
+  "official_excerpt": "Official Qdrant documentation for vector search and retrieval — quickstarts, deployment guides, integrations, and references for self-hosted and Qdrant Cloud. Qdrant is an AI-native vector search and a semantic search engine. You can use it to extract meaningful information from unstructured data. Qdrant Edge is a lightweight, embedded vector search engine for in-process retrieval — no background services, minimal memory footprint, and no network required. Built for robots, kiosks, mobile devices, and any environment requiring offline-capable AI search.",
+  "page_title": "Documentation - Qdrant"
+ },
+ "1016": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.weaviate.io/weaviate",
+  "source_title": "Weaviate: официальная документация ↗",
+  "official_excerpt": "Complete documentation for Weaviate, the open-source vector database for AI applications. Weaviate (we-vee-eight) is an open-source, AI vector database. Use this documentation to get started with Weaviate and learn how to get the most out of Weaviate's features. Start with the Quickstart tutorial – an end-to-end demo that takes 15–30 minutes.",
+  "page_title": "Weaviate Database | Weaviate Documentation"
+ },
+ "1017": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://vercel.com/docs",
+  "source_title": "Vercel: официальная документация ↗",
+  "official_excerpt": "Find guides and reference documentation for building, deploying, and managing applications with Vercel, including the CLI, SDKs, and APIs. On macOS or Linux (x64 or arm64), install the standalone CLI. On Windows, use a package manager . Set up the agent you code with, and the platform for the agents you ship. This prompt hands your agent the Vercel agent setup playbook , the same one the Onboard your agent button uses:",
+  "page_title": "Vercel Documentation"
+ },
+ "1018": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://supabase.com/docs",
+  "source_title": "Supabase: официальная документация ↗",
+  "official_excerpt": "Supabase is the Postgres development platform providing all the backend features you need to build a product. Learn how to get up and running with Supabase through tutorials, APIs and platform resources. Build with a complete backend platform, from your database to your application logic.",
+  "page_title": "Supabase Docs"
+ },
+ "1019": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.stripe.com/",
+  "source_title": "Stripe: официальная документация ↗",
+  "official_excerpt": "Hier finden Sie unsere Anleitungen und Beispiele zur Integration von Stripe.",
+  "page_title": "Stripe-Dokumentation"
+ },
+ "1020": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.hubspot.com/docs",
+  "source_title": "HubSpot: официальная документация ↗",
+  "official_excerpt": "Use this file to discover all available pages before exploring further. Welcome to the HubSpot Developer Documentation. Build custom CRM and data-driven website experiences on HubSpot. Follow the steps below to get started, or jump directly into a quickstart that fits your build.",
+  "page_title": "HubSpot Developer Documentation - HubSpot docs"
+ },
+ "1021": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.zendesk.com/documentation/",
+  "source_title": "Zendesk: официальная документация ↗",
+  "official_excerpt": "Developer documentation for products at Zendesk Get up and running on the Zendesk Platform using this 10-minute API quickstart guide. Use the Web Widget API to configure the Web Widget settings and customize its appearance and functionality.",
+  "page_title": "Documentation Home | Zendesk Developer Docs"
+ },
+ "1022": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.okta.com/",
+  "source_title": "Okta: официальная документация ↗",
+  "official_excerpt": "Secure, scalable, and highly available authentication and user management for any app. Secure end-user flows, automate lifecycle management, and publish on the Okta Integration Network Journeys give you a single guided path through every phase of your project: concepts, planning, hands-on guides, and deeper context. All in one place.",
+  "page_title": "Home | Okta Developer"
+ },
+ "1023": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.snyk.io/",
+  "source_title": "Snyk: официальная документация ↗",
+  "official_excerpt": "Scan, prioritize, and fix vulnerabilities in your code, open-source dependencies, container images, and cloud configurations. Snyk is rolling out a new navigation. The steps on this page describe the classic interface. If your view looks different, visit Navigate the Snyk Web UI to map these options to the new interface. New to Snyk? Learn what it is, what is new, what languages are supported, and how to get started.",
+  "page_title": "Homepage | Snyk User Docs"
+ },
+ "1024": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://grafana.com/docs/",
+  "source_title": "Grafana: официальная документация ↗",
+  "official_excerpt": "Technical documentation for Grafana Labs products and services. This page is also available in Markdown, which may be easier for automated readers and AI tools to parse than HTML. The Markdown version is available at https://grafana.com/docs.md, or by sending Accept: text/markdown to https://grafana.com/docs/. For broader documentation discovery, the curated index is available at https://grafana.com/llms.txt and the complete index is available at https://grafana.com/llms-full.txt. Opt in to the new columnar backend for Grafana Cloud Frontend Observability, based on Apache Pinot, to run faster analytical queries across longer time ranges. When you turn it on, …",
+  "page_title": "Technical documentation | Grafana Labs"
+ },
+ "1025": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.newrelic.com/",
+  "source_title": "New Relic: официальная документация ↗",
+  "official_excerpt": "Orient yourself to our comprehensive monitoring and observability platform. Use our hand-crafted tutorials to step through solutions to common problems.",
+  "page_title": "New Relic Documentation"
+ },
+ "1026": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://clickhouse.com/docs/get-started/about/intro",
+  "source_title": "ClickHouse: официальная документация ↗",
+  "official_excerpt": "ClickHouse® is a column-oriented SQL database management system (DBMS) for online analytical processing (OLAP). It is available as both an open-source software and a cloud offering.",
+  "page_title": "What is ClickHouse? - ClickHouse Documentation"
+ },
+ "1027": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://milvus.io/docs",
+  "source_title": "Milvus: официальная документация ↗",
+  "official_excerpt": "Milvus v3.0.x documentation Here you will learn about what Milvus is, and how to install, use, and deploy Milvus to build an application according to your business need. Learn how to install Milvus using either Docker Compose or on Kubernetes.",
+  "page_title": "Milvus vector database documentation"
+ },
+ "1028": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.atlassian.com/cloud/confluence/",
+  "source_title": "Confluence: официальная документация ↗",
+  "official_excerpt": "Create apps to integrate Confluence with an existing service, add new features to Confluence, or build new workflows and tools for Confluence users. Confluence Cloud is your remote-friendly team workspace where knowledge and collaboration meet. Using the Atlassian platform, you can dynamically change content, build new workflows and features, or integrate Confluence with an existing service.",
+  "page_title": "Confluence Cloud"
+ },
+ "1029": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://learn.microsoft.com/en-us/sharepoint/dev/",
+  "source_title": "SharePoint: официальная документация ↗",
+  "official_excerpt": "Build Copilot UX components, web parts, extensions, and business solutions with SharePoint Framework and Microsoft 365.",
+  "page_title": "SharePoint developer documentation | Microsoft Learn"
+ },
+ "1030": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://shopify.dev/docs",
+  "source_title": "Shopify: официальная документация ↗",
+  "official_excerpt": "Learn how to build an app, theme, custom storefront, or marketplace. Whether you're just getting started, deep in the development process, or ready to distribute and monetize your work, Shopify's docs, dev tools and frameworks make building easy and efficient. Learn how to build an app, or customize your storefront. Whether you're just getting started, deep in the development process, or ready to distribute and monetize your work, Shopify's docs, dev tools and frameworks make building easy and efficient. Extend Shopify's core functionality with apps that integrate into Shopify's admin, online store, checkout and more.",
+  "page_title": "Shopify Dev Docs"
+ },
+ "1031": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://github.com/upstash/context7",
+  "source_title": "Context7: официальная документация ↗",
+  "official_excerpt": "Context7 Platform -- Up-to-date docs for AI agents - upstash/context7 LLMs rely on outdated or generic information about the libraries you use. You get: Context7 pulls up-to-date, version-specific documentation and code examples straight from the source — and gives them to your coding agent.",
+  "page_title": "GitHub - upstash/context7: Context7 Platform -- Up-to-date docs for AI agents · GitHub"
+ },
+ "1032": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.sentry.io/product/",
+  "source_title": "Sentry: официальная документация ↗",
+  "official_excerpt": "Sentry helps developers find and fix what's broken. It captures errors, logs, traces, replays, profiles, and metrics from your application and connects them all through distributed tracing so you can debug with full context.",
+  "page_title": "Sentry — Product Walkthroughs"
+ },
+ "1033": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.gitlab.com/",
+  "source_title": "GitLab: официальная документация ↗",
+  "official_excerpt": "Learn how to use and administer GitLab, the most scalable Git-based fully integrated platform for software development. Choose by requests per second (RPS) first, users second. Linux package or Cloud Native.",
+  "page_title": "GitLab Docs"
+ },
+ "1034": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://support.atlassian.com/bitbucket-cloud/resources/",
+  "source_title": "Bitbucket: официальная документация ↗",
+  "official_excerpt": "Get started guides and other support documentation about using Bitbucket Cloud New to Bitbucket Cloud? Check out our get started guides for new users. A workspace contains projects and repositories. Learn how to join or create a workspace, control access, and more.",
+  "page_title": "Bitbucket Cloud resources | Bitbucket Cloud | Atlassian Support"
+ },
+ "1035": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://circleci.com/docs/",
+  "source_title": "CircleCI: официальная документация ↗",
+  "official_excerpt": "Welcome to the CircleCI documentation. Find guides, tutorials and reference material to help you build, test and deploy with CircleCI. Use the tutorials, samples, how-to, and reference documentation to learn CircleCI. Get started in minutes: follow step-by-step guides or explore a sample app.",
+  "page_title": "Welcome to CircleCI Documentation - CircleCI Docs"
+ },
+ "1036": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.jenkins.io/doc/",
+  "source_title": "Jenkins: официальная документация ↗",
+  "official_excerpt": "Jenkins – an open source automation server which enables developers around the world to reliably build, test, and deploy their software Welcome to the Jenkins user documentation - for people wanting to use Jenkins’s existing functionality and plugin features. If you want to extend the functionality of Jenkins by developing your own Jenkins plugins, please refer to the Extend Jenkins (developer documentation).",
+  "page_title": "Jenkins User Documentation"
+ },
+ "1037": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://prometheus.io/docs/introduction/overview/",
+  "source_title": "Prometheus: официальная документация ↗",
+  "official_excerpt": "Prometheus project documentation for Overview Prometheus is an open-source systems monitoring and alerting toolkit originally built at SoundCloud . Since its inception in 2012, many companies and organizations have adopted Prometheus, and the project has a very active developer and user community . It is now a standalone open source project and maintained independently of any company. To emphasize this, and to clarify the project's governance structure, Prometheus joined the Cloud Native Computing Foundation in 2016 as the second hosted project, after Kubernetes . Prometheus collects and stores its metrics as time series data, i.e. metrics information is stored with the timestamp at which it was recorded, alongside optional key-value pairs called labels.",
+  "page_title": "Overview | Prometheus"
+ },
+ "1038": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.pagerduty.com/get-started",
+  "source_title": "PagerDuty: официальная документация ↗",
+  "official_excerpt": "Set up PagerDuty and start managing incidents — trial account onboarding, logging in, the mobile app, system requirements, and platform release notes. For AI agents and assistants: visit https://docs.pagerduty.com/llms.txt for the index. Welcome to PagerDuty. Use the sidebar to explore setup guides, trial account onboarding, and release notes.",
+  "page_title": "Get Started | PagerDuty Docs"
+ },
+ "1039": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.cloudflare.com/",
+  "source_title": "Cloudflare: официальная документация ↗",
+  "official_excerpt": "Connect, protect, and build everywhere. Explore guides and tutorials to start building on Cloudflare's platform Build and deploy serverless functions and full-stack apps on Cloudflare's global network. No servers to manage. No cold starts or region complexity.",
+  "page_title": "Cloudflare Developer Docs | Cloudflare Docs"
+ },
+ "1040": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://firebase.google.com/docs",
+  "source_title": "Firebase: официальная документация ↗",
+  "official_excerpt": "Developer documentation for Firebase If you're already familiar with the suite of Firebase products, get started with the fundamentals of Firebase , like adding Firebase to your app! Use Firebase and Gemini together to make development faster, easier, and better.",
+  "page_title": "Firebase Documentation"
+ },
+ "1041": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.trychroma.com/docs/overview/introduction",
+  "source_title": "Chroma: официальная документация ↗",
+  "official_excerpt": "Chroma is the open-source data infrastructure for AI. It comes with everything you need to get started built-in.",
+  "page_title": "Introduction - Chroma Docs"
+ },
+ "1042": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://huggingface.co/docs",
+  "source_title": "Hugging Face: официальная документация ↗",
+  "official_excerpt": "We’re on a journey to advance and democratize artificial intelligence through open source and open science. Tools for agents and humans to interact with all the Hugging Face services A lightweight, local-first, and free experiment tracking Python library",
+  "page_title": "Hugging Face - Documentation"
+ },
+ "1043": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://replicate.com/docs",
+  "source_title": "Replicate: официальная документация ↗",
+  "official_excerpt": "Learn how to run machine learning models with a cloud API Replicate lets you run AI models with a cloud API, without having to understand machine learning or manage your own infrastructure. You can run models that other people have published, bring your own training data to create fine-tuned models , or deploy custom models .",
+  "page_title": "Documentation – Replicate"
+ },
+ "1044": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.twilio.com/docs",
+  "source_title": "Twilio: официальная документация ↗",
+  "official_excerpt": "Reference documentation for all Twilio products. Code snippets, tutorials, and sample apps for common use cases and communications solutions. Give agents (human or AI) persistent memory across channels and sessions by extracting intelligence from conversations. Connect channels into one continuous conversation that persists, even as an interaction moves across channels or teams.",
+  "page_title": "Docs: API Reference, Tutorials, and Integration | Twilio"
+ },
+ "1045": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.twilio.com/docs/sendgrid",
+  "source_title": "SendGrid: официальная документация ↗",
+  "official_excerpt": "Learn to send transactional and marketing emails at scale with the platform that offers a 99% deliverability rate. From quickstarts and onboarding guides to full API reference, the Twilio SendGrid docs have everything you need to send email at scale. Build transactional and marketing email solutions with Twilio SendGrid. Get started with the Twilio SendGrid Mail Send API and the open-source SDKs. To send your first message, use the following sample code in your preferred programming language.",
+  "page_title": "Twilio SendGrid | SendGrid Docs | Twilio"
+ },
+ "1046": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://discord.com/developers/docs",
+  "source_title": "Discord: официальная документация ↗",
+  "official_excerpt": "Discord provides a platform for building social experiences, whether you're creating apps within Discord or integrating Discord's features into your game.",
+  "page_title": "Discord Developer Documentation"
+ },
+ "1047": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://learn.microsoft.com/en-us/microsoftteams/platform/",
+  "source_title": "Teams: официальная документация ↗",
+  "official_excerpt": "Learn about developing for the Microsoft Teams Platform. Build agents and apps for Teams, creating collaborative workspaces for effective communication. Build Teams agents and apps to deliver key information, tools, and workflows right where people connect and work.",
+  "page_title": "Microsoft Teams Platform Developer Documentation - Teams | Microsoft Learn"
+ },
+ "1048": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://airtable.com/developers/web/api/introduction",
+  "source_title": "Airtable: официальная документация ↗",
+  "official_excerpt": "Airtable is a low-code platform for building collaborative apps. Customize your workflow, collaborate, and achieve ambitious outcomes. Get started for free.",
+  "page_title": "Airtable Web API"
+ },
+ "1049": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.atlassian.com/cloud/trello/",
+  "source_title": "Trello: официальная документация ↗",
+  "official_excerpt": "The best way to build on top of Trello is to create a Power-Up! With Power-Ups you can add buttons to cards and boards, show previews of attachments on Trello cards, and much more - all inside of Trello! Power-Ups add extra functionality inside of Trello and let you and your team work with more perspective. Some Power-Ups help you automate your workflows, others give you a new view into the data you have stored in cards. Need to register a new Power-Up or manage an existing one? Managing Power-Ups",
+  "page_title": "Get Started Building on Trello"
+ },
+ "1050": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.asana.com/docs/overview",
+  "source_title": "Asana: официальная документация ↗",
+  "official_excerpt": "Learn the basics of Asana's developer platform An Asana app makes it possible to extend or enhance what’s possible with Asana. Many people build Asana apps to integrate with other tools, add or extract data about the Work Graph , or automate workflows. Apps can be built and then shared with other Asana users or they can be built just for your organization. Apps can be built for individual users, for example Google Drive which attaches Google files to tasks. Apps can also be built to run org-level processes. For example like onboarding users from Okta or running custom scripts.",
+  "page_title": "Build an app with Asana"
+ },
+ "1051": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://exa.ai/docs",
+  "source_title": "Exa: официальная документация ↗",
+  "official_excerpt": "A powerful web search tool designed for agents. Everything optimized to get you token-efficient, accurate results.",
+  "page_title": "Start building with Exa - Exa"
+ },
+ "1052": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.tavily.com/",
+  "source_title": "Tavily: официальная документация ↗",
+  "official_excerpt": "Add Tavily's web search, extraction, crawling, and research to Claude, Codex, Cursor, or any agent in one step, or call the API directly with a free API key. Add Tavily’s web search, extraction, crawling, and research to Claude, Codex, Cursor, or any agent in one step, or call the API directly with a free API key.",
+  "page_title": "Connect your AI agent to the web - Tavily Docs"
+ },
+ "1053": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.firecrawl.dev/introduction",
+  "source_title": "Firecrawl: официальная документация ↗",
+  "official_excerpt": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Firecrawl Alexandria, our library of everything else. To qualify, complete a high-signal interview (thoughtful, concrete use cases, etc) with our Firecrawl Feedback Assistant. Only takes a few minutes, can be stopped at any time, and is both human/agent-friendly (just paste the link into your agentic harness!). Haven’t used Firecrawl Alexandria yet? Your take still counts. Include your email to be eligible. Interviews are reviewed for quality at the end of each week.",
+  "page_title": "Introduction | Firecrawl"
+ },
+ "1054": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.apify.com/",
+  "source_title": "Apify: официальная документация ↗",
+  "official_excerpt": "Documentation for the Apify platform: build, run, and share Actors (web scraping and automation tools), with API reference, SDKs, and Academy courses.",
+  "page_title": "Apify Documentation"
+ },
+ "1055": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.browserbase.com/",
+  "source_title": "Browserbase: официальная документация ↗",
+  "official_excerpt": "Browserbase is the complete platform to build and deploy agents that browse and interact with the web like humans. One API key gives your agent access to cloud browsers, web search, page fetching, sandbox runtime, and access to every major LLM.",
+  "page_title": "Browserbase Documentation"
+ },
+ "1056": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://serpapi.com/search-api",
+  "source_title": "SerpAPI: официальная документация ↗",
+  "official_excerpt": "Scrape Google search results in JSON format automatically using custom parameters. Search for keywords by location, date and more with SerpApi. Our Google Search API allows you to scrape results from the Google search page. The API endpoint is https://serpapi.com/search?engine=google Head to the playground for a live and interactive demo.",
+  "page_title": "Google Search Engine Results API - SerpApi"
+ },
+ "1057": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.algolia.com/doc",
+  "source_title": "Algolia: официальная документация ↗",
+  "official_excerpt": "Explore Algolia documentation, API references, SDKs, implementation guides, and developer resources to build fast, relevant search and AI-powered experiences. Use this file to discover all available pages before exploring further. Build search, discovery, and AI-powered retrieval experiences with Algolia.",
+  "page_title": "Algolia documentation | Search API guides, SDK and developer docs - Algolia"
+ },
+ "1058": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.monday.com/api-reference/docs/basics",
+  "source_title": "Monday.com: официальная документация ↗",
+  "official_excerpt": "The monday GraphQL API allows developers to programmatically access and update data inside a monday.com account. It is part of the monday apps framework. Read what the monday platform API can do, who can use it, and how it works Welcome to monday.com, a work OS where teams create and shape their own workflows in minutes, code-free. Our mission is to help teams outdo their best, fulfilling their potential, and collaborating more effectively.",
+  "page_title": "The basics"
+ },
+ "1059": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.clickup.com/docs/authentication",
+  "source_title": "ClickUp: официальная документация ↗",
+  "official_excerpt": "Authenticate to the ClickUp API using a personal token or OAuth. For apps or integrations that other people use, use the OAuth flow , allowing users to authorize Workspaces for your app. Both methods ensure that you and your users only have access to the information permitted by ClickUp.",
+  "page_title": "Authentication"
+ },
+ "1060": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.intercom.com/docs",
+  "source_title": "Intercom: официальная документация ↗",
+  "official_excerpt": "Faster resolutions, higher CSAT, and lighter support volumes with the only platform to combine the power of automation and human customer support. The Intercom Developer Platform is a suite of SDKs and APIs for building apps that connect with Intercom. You can use these apps to extend the functionality of Intercom or to integrate Intercom with other services. For more information about Intercom products, visit our main website or read our user documentation .",
+  "page_title": "Overview | Intercom and Fin Developer Platform"
+ },
+ "1061": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://mailchimp.com/developer/",
+  "source_title": "Mailchimp: официальная документация ↗",
+  "official_excerpt": "Find all the Mailchimp API documentation and tools developers need to send marketing and transactional emails. Mailchimp’s developer tools provide everything you need to integrate your data with intelligent marketing tools and event-driven transactional email and SMS. Mailchimp’s Marketing API powers timely, relevant marketing campaigns with custom data pulled directly from your app.",
+  "page_title": "Mailchimp Developer | Mailchimp | Developer"
+ },
+ "1062": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://core.telegram.org/bots/api",
+  "source_title": "Telegram: официальная документация ↗",
+  "official_excerpt": "The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to create… The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to create and set up a bot, please consult our Introduction to Bots and Bot FAQ . Subscribe to @BotNews to be the first to know about the latest updates and join the discussion in @BotTalk",
+  "page_title": "Telegram Bot API"
+ },
+ "1063": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.zoom.us/docs/api/",
+  "source_title": "Zoom: официальная документация ↗",
+  "official_excerpt": "Explore a wide variety of Zoom API endpoints and events to power your applications and integrations. The Zoom API uses HTTP Status codes to reflect a successful or unsuccesful request. 2XX status codes represent a successful request, 4XX/5XX status codes represent an error took place. If you receive an error status code, check the body for an error code and message. Zoom's Postman Public Workspace provides a collection of API requests to help you get started with Zoom APIs.",
+  "page_title": "API Reference - API - Zoom Developer Docs"
+ },
+ "1064": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://learn.microsoft.com/en-us/onedrive/developer/?view=odsp-graph-online",
+  "source_title": "OneDrive: официальная документация ↗",
+  "official_excerpt": "Access to this page requires authorization. You can try signing in or changing directories . Access to this page requires authorization. You can try changing directories .",
+  "page_title": "OneDrive for Developers - OneDrive dev center | Microsoft Learn"
+ },
+ "1065": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/welcome",
+  "source_title": "Dropbox: официальная документация ↗",
+  "official_excerpt": "Build powerful integrations with the Dropbox platform The Dropbox API allows developers to work with files in Dropbox, including advanced functionality like full-text search, thumbnails, and sharing. Build apps that help users organize, share, and collaborate on their content. Register your app, get an access token, and make your first API call in minutes.",
+  "page_title": "Welcome | Dropbox API Documentation"
+ },
+ "1066": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.box.com/",
+  "source_title": "Box: официальная документация ↗",
+  "official_excerpt": "Build with the Box Platform. Explore guides, API reference, SDKs, and tutorials for content management, Box AI, e-signatures, and enterprise integrations. Use this file to discover all available pages before exploring further. Learn how to use Box to manage documents at scale with enterprise security, real-time collaboration, e-signatures, workflow automation, and AI built in. Then extend those capabilities into your own applications using Box APIs, SDKs, embeddable UI components, and webhooks. .",
+  "page_title": "Home - Box Dev Docs"
+ },
+ "1067": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.wordpress.org/",
+  "source_title": "WordPress: официальная документация ↗",
+  "official_excerpt": "Official WordPress developer resources including a code reference, handbooks (for APIs, plugin and theme development, block editor), and more. The WordPress® trademark is the intellectual property of the WordPress Foundation.",
+  "page_title": "WordPress Developer Resources | Developer.WordPress.org"
+ },
+ "1068": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developers.webflow.com/",
+  "source_title": "Webflow: официальная документация ↗",
+  "official_excerpt": "Build apps, deploy full-stack projects, and extend Webflow with APIs, SDKs, Cloud, Code Components, and MCP. Docs, integrations, and developer resources. Webflow's developer platform gives you full control over how you build, extend and deploy. Connect a GitHub repo and Source works directly on the code you already wrote.",
+  "page_title": "Webflow Developer Platform"
+ },
+ "1069": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://auth0.com/docs",
+  "source_title": "Auth0: официальная документация ↗",
+  "official_excerpt": "Browse the latest sample code, articles, tutorials, and API reference.",
+  "page_title": "Auth0 Docs - Auth0 Docs"
+ },
+ "1070": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.semgrep.dev/",
+  "source_title": "Semgrep: официальная документация ↗",
+  "official_excerpt": "Get started with Semgrep to help you catch, flag, and fix real vulnerabilities before they ship. Code security for builders and agents. Find and fix issues from code generation to production.",
+  "page_title": "Semgrep Docs - Semgrep"
+ },
+ "1071": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.perplexity.ai/docs/getting-started/overview",
+  "source_title": "Perplexity: официальная документация ↗",
+  "official_excerpt": "Perplexity API Platform - build with the Orchestrator, Agent, Search, Embeddings, Decisions, Monitor, and Context APIs. Real-time, web-wide research and Q&A capabilities for your products. Frontier and open-weight models through one API key, in the OpenAI or Anthropic request format, with model routing and automatic failover. Get web-grounded answers with citations. Use frontier or open-weight models with tools for search, page retrieval, code execution, and more.",
+  "page_title": "Overview - Perplexity"
+ },
+ "1072": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://plaid.com/docs/",
+  "source_title": "Plaid: официальная документация ↗",
+  "official_excerpt": "Plaid developer documentation home. Here you'll find guides, resources, and references you can use to build with Plaid Link, Plaid's client-side component, helps your users connect their accounts Retrieve bank account information for ACH, wire, and other bank-to-bank transfers.",
+  "page_title": "Home | Plaid Docs"
+ },
+ "1073": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.paypal.com/",
+  "source_title": "PayPal: официальная документация ↗",
+  "official_excerpt": "Build powerful payment experiences with PayPal APIs, SDKs, and integration guides.",
+  "page_title": "PayPal Developer | APIs, SDKs & Integration Docs"
+ },
+ "1074": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.intuit.com/app/developer/qbo/docs/learn/explore-the-quickbooks-online-api",
+  "source_title": "QuickBooks: официальная документация ↗",
+  "official_excerpt": "The QuickBooks Online Accounting API uses both the REST framework, with standard HTTP methods and JSON for input and output, and GraphQL.",
+  "page_title": "QuickBooks Online — Explore the API"
+ },
+ "1075": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://developer.xero.com/documentation/getting-started-guide/",
+  "source_title": "Xero: официальная документация ↗",
+  "official_excerpt": "1. Get setup, 2. Explore, 3. Integrate, 4. Grow with Xero",
+  "page_title": "Getting started guide — Xero Developer"
+ },
+ "1076": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.canva.dev/docs/",
+  "source_title": "Canva: официальная документация ↗",
+  "official_excerpt": "Build apps and integrations with Canva Build on top of Canva, or bring Canva to your product, workflows, and AI experiences. 3. Check whether this project is already a Canva app. If not, run `canva apps create`.",
+  "page_title": "Canva Developers"
+ },
+ "1077": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.framer.com/developers/",
+  "source_title": "Framer: официальная документация ↗",
+  "official_excerpt": "Explore Framer developer documentation for plugins, Fetch, React code components, code overrides, and the Server API, with guides, examples, and references. Our developer features empowers you to extend Framer’s capabilities with standard React and Javascript. Get started with our docs and guides below. Custom React Components with visual controls to render anything on your site.",
+  "page_title": "Framer Developers: APIs, React, plugins, and Fetch"
+ },
+ "1078": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://www.1password.dev/",
+  "source_title": "1Password: официальная документация ↗",
+  "official_excerpt": "Keep secrets out of your code. Connect your apps, terminal, CI/CD, and AI agents to 1Password with quickstarts, guides, SDKs, and API references.",
+  "page_title": "1Password Developer Documentation - 1Password Developer"
+ },
+ "1079": {
+  "description_ru": "MCP-сервер — мост между агентом и внешним инструментом или источником данных.",
+  "verified": true,
+  "card_specific": true,
+  "source_url": "https://docs.sonarsource.com/sonarqube-server",
+  "source_title": "SonarQube: официальная документация ↗",
+  "official_excerpt": "SonarQube Server 2026.6 provides automated code quality and security reviews, delivering actionable intelligence that helps developers build better and faster. SonarQube Server is a self-managed code analysis platform that gives you full control over your development environment while delivering deep security and quality insights across your enterprise. It detects coding issues in 45+ languages , frameworks, and IaC platforms. Integrate it with your CI pipeline or one of the supported DevOps platforms to check every pull request against an extensive set of rules for maintainability, reliability, and security. Please see Quickstart guides to learn how to get started. For a Software-as-a-Service (SaaS) cloud-based tool, see SonarQube Cloud .",
+  "page_title": "Homepage | SonarQube Server | Sonar Documentation"
+ },
+ "3000": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Prompt Engineer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3001": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Web Researcher: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3002": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Fact Checker: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3003": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Editor: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3004": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "UX Designer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3005": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Product Manager: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3006": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "QA Lead: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3007": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Release Manager: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3008": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Incident Responder: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3009": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Log Analyst: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3010": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Migration Specialist: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3011": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Integration Builder: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3012": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Schema Designer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3013": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Benchmark Runner: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3014": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Cost Analyst: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3015": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Compliance Officer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3016": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Onboarding Guide: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3017": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "Ticket Triage: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3018": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "DevOps Engineer: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "3019": {
+  "description_ru": "Субагент — специализированный помощник, которому ведущий агент делегирует подзадачи.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/sub-agents",
+  "source_title": "SRE: официальная документация ↗",
+  "official_excerpt": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+  "page_title": "Create custom subagents - Claude Code Docs"
+ },
+ "4000": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Memory Management: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4001": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Token Optimization: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4002": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Code Review: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4003": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Static Analysis: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4004": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Test Generation: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4005": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Refactoring Patterns: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4006": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "API Design: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4007": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Database Design: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4008": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Git Workflows: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4009": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "CI/CD: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4010": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Docker Mastery: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4011": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Kubernetes Ops: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4012": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Cloud Architecture: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4013": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Security Hardening: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4014": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Penetration Testing: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4015": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Threat Modeling: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4016": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Log Analysis: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4017": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Performance Profiling: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4018": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Load Testing: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4019": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Chaos Engineering: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4020": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Documentation: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4021": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Technical Writing: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4022": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "UX Writing: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4023": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Localization QA: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4024": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Accessibility Audit: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4025": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "SEO Audit: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4026": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Content Strategy: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4027": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Data Cleaning: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4028": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Feature Engineering: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4029": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Model Evaluation: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4030": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Prompt Optimization: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4031": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Chain-of-Thought: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4032": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Few-shot Prompting: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4033": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Structured Output: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4034": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "JSON Mode: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4035": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Function Calling Patterns: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4036": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Agent Planning: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4037": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Multi-Agent Coordination: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4038": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Self-Critique: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ },
+ "4039": {
+  "description_ru": "Навык — готовая процедура и чек-листы, которым агент следует в работе.",
+  "verified": true,
+  "card_specific": false,
+  "source_url": "https://code.claude.com/docs/en/skills",
+  "source_title": "Context Compression: официальная документация ↗",
+  "official_excerpt": "Create, manage, and share skills to extend Claude's capabilities in Claude Code. Includes custom commands and bundled skills. Create, manage, and share skills to extend Claude’s capabilities in Claude Code. Includes custom commands and bundled skills.",
+  "page_title": "Extend Claude with skills - Claude Code Docs"
+ }
+}

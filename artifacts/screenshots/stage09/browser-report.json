@@ -1,0 +1,535 @@
+{
+  "url": "http://127.0.0.1:7189/client/?ws=8875",
+  "screenshots": [
+    "lobby-1440.png",
+    "lobby-390.png",
+    "profile-1440.png",
+    "profile-390.png",
+    "promotion-1440.png",
+    "promotion-390.png",
+    "loss-1440.png",
+    "loss-390.png",
+    "empty-leaderboard-1440.png",
+    "empty-leaderboard-390.png",
+    "inventory-empty-1440.png",
+    "inventory-empty-390.png"
+  ],
+  "layouts": [
+    {
+      "name": "lobby-1440",
+      "width": 1440,
+      "height": 1500,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "lobby-390",
+      "width": 390,
+      "height": 1100,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "overflowing": [
+        {
+          "id": "",
+          "cls": "",
+          "left": 389,
+          "right": 392
+        },
+        {
+          "id": "",
+          "cls": "",
+          "left": 431,
+          "right": 434
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        },
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "profile-1440",
+      "width": 1440,
+      "height": 1300,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": {
+        "clientWidth": 1043,
+        "scrollWidth": 1043
+      },
+      "ratingPoints": [
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "name": "profile-390",
+      "width": 390,
+      "height": 1100,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": {
+        "clientWidth": 353,
+        "scrollWidth": 353
+      },
+      "ratingPoints": [
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        },
+        {
+          "width": 22,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "name": "promotion-1440",
+      "width": 1440,
+      "height": 1100,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "overflowing": [
+        {
+          "id": "",
+          "cls": "",
+          "left": 1446,
+          "right": 1449
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 804.5,
+          "bottom": 848.5,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 804.5,
+          "bottom": 848.5,
+          "visible": true
+        }
+      ],
+      "resultCard": {
+        "clientWidth": 678,
+        "scrollWidth": 678
+      },
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "promotion-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "overflowing": [
+        {
+          "id": "",
+          "cls": "",
+          "left": 400,
+          "right": 403
+        },
+        {
+          "id": "",
+          "cls": "",
+          "left": 440,
+          "right": 443
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 669,
+          "bottom": 713,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 669,
+          "bottom": 713,
+          "visible": true
+        }
+      ],
+      "resultCard": {
+        "clientWidth": 364,
+        "scrollWidth": 364
+      },
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "loss-1440",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "overflowing": [
+        {
+          "id": "",
+          "cls": "",
+          "left": 1438,
+          "right": 1441
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 644.5,
+          "bottom": 688.5,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 644.5,
+          "bottom": 688.5,
+          "visible": true
+        }
+      ],
+      "resultCard": {
+        "clientWidth": 678,
+        "scrollWidth": 678
+      },
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "loss-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "overflowing": [
+        {
+          "id": "",
+          "cls": "",
+          "left": 390,
+          "right": 393
+        },
+        {
+          "id": "",
+          "cls": "",
+          "left": 432,
+          "right": 435
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 517,
+          "bottom": 561,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 569,
+          "bottom": 613,
+          "visible": true
+        }
+      ],
+      "resultCard": {
+        "clientWidth": 364,
+        "scrollWidth": 364
+      },
+      "profileTabs": null,
+      "ratingPoints": [
+        {
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "empty-leaderboard-1440",
+      "width": 1440,
+      "height": 1250,
+      "scrollWidth": 1425,
+      "bodyWidth": 1425,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": null,
+      "ratingPoints": []
+    },
+    {
+      "name": "empty-leaderboard-390",
+      "width": 390,
+      "height": 1000,
+      "scrollWidth": 375,
+      "bodyWidth": 375,
+      "overflowing": [
+        {
+          "id": "audioPlayer",
+          "cls": "audio-player",
+          "left": -7,
+          "right": 383
+        }
+      ],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": null,
+      "ratingPoints": []
+    },
+    {
+      "name": "inventory-empty-1440",
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": {
+        "clientWidth": 1043,
+        "scrollWidth": 1043
+      },
+      "ratingPoints": []
+    },
+    {
+      "name": "inventory-empty-390",
+      "width": 390,
+      "height": 1100,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "overflowing": [],
+      "resultActions": [
+        {
+          "id": "btnAgain",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        },
+        {
+          "id": "btnLobby",
+          "top": 0,
+          "bottom": 0,
+          "visible": true
+        }
+      ],
+      "resultCard": null,
+      "profileTabs": {
+        "clientWidth": 353,
+        "scrollWidth": 353
+      },
+      "ratingPoints": []
+    }
+  ],
+  "checks": {
+    "lobby": {
+      "elo": "1016",
+      "level": "Уровень 2",
+      "xp": "120 / 125 XP",
+      "wins": "1",
+      "draws": "4"
+    },
+    "promotion": {
+      "title": "Победа",
+      "lines": "1090 → 1106 · +16 EloНовая лига · Золото+60 XP+30 очков сезонаНаграда · Поток (рамка аватара)Награда · Первый запуск арены (значок)Награда · Контакт (значок)Награда · Дуэлянт (значок)Награда · Дуэлянт (титул)Награда · Калибровка (значок)Награда · Золотая сборка (значок)",
+      "equipVisible": true,
+      "seasonAfter": 710
+    },
+    "equipment_before_restart": "void_ascension_frame_flow",
+    "loss": {
+      "title": "Поражение",
+      "lines": "1000 → 984 · -16 Elo+25 XP+10 очков сезонаБлижайшая цель · «Искра» через 90 очковНаграда · Первый запуск арены (значок)Награда · Калибровка (значок)",
+      "seasonAfter": 10
+    },
+    "empty_inventory": {
+      "items": 4,
+      "allDefault": true,
+      "message": "Полученных наград пока нет. Можно использовать стандартное оформление."
+    },
+    "layout_errors": []
+  },
+  "runtime_exceptions": []
+}

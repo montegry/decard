@@ -27,9 +27,12 @@ from server.app import Server  # noqa: E402
 
 class VsBotTest(unittest.TestCase):
     def test_full_game_vs_bot(self):
-        asyncio.run(self._scenario())
+        asyncio.run(self._scenario("basic"))
 
-    async def _scenario(self):
+    def test_full_game_vs_normal_bot(self):
+        asyncio.run(self._scenario("normal"))
+
+    async def _scenario(self, difficulty):
         with tempfile.TemporaryDirectory() as tmp:
             server = Server(Catalog.load(ROOT / "data" / "card_catalog.json"),
                             db_path=Path(tmp) / "t.db", audit_dir=tmp, seed=11,
@@ -46,10 +49,11 @@ class VsBotTest(unittest.TestCase):
 
                         await send({"type": "hello", "player_id": "hero", "token": "t"})
                         self.assertEqual((await recv())["type"], "welcome")
-                        await send({"type": "play_bot"})
+                        await send({"type": "play_bot", "bot_difficulty": difficulty})
                         mf = await recv()
                         self.assertEqual(mf["type"], "match_found")
                         self.assertEqual(mf["opponent"]["player_id"], "bot")
+                        self.assertEqual(mf["opponent"]["difficulty"], difficulty)
                         state = await recv()
                         self.assertEqual(state["type"], "state")
 

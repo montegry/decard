@@ -18,9 +18,10 @@ DIST = ROOT / "dist"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 CLIENT_DIRS = ("client", "data", "game_core", "scanner")
-CLIENT_FILES = ("client_agent.py", "client_diagnostics.py", "log_support.py",
-                "VERSION", "AGENTS.md")
-SERVER_DIRS = ("server", "game_core", "simulator", "data")
+CLIENT_FILES = ("client_agent.py", "client_diagnostics.py", "client_update.py",
+                "log_support.py", "VERSION", "AGENTS.md")
+SERVER_DIRS = ("server", "client", "game_core", "simulator", "data", "scanner",
+               "install/server/vendor")
 SERVER_FILES = ("VERSION", "log_support.py", "collect_server_diagnostics.py")
 
 
@@ -70,16 +71,20 @@ def read(rel: str) -> str:
 
 def main() -> None:
     DIST.mkdir(exist_ok=True)
+    lan_guide = read("install/LAN.md")
     build_zip(DIST / f"decard-client-windows-{VERSION}.zip",
               CLIENT_DIRS, CLIENT_FILES,
               {"install.ps1": read("install/windows/install.ps1"),
                "uninstall.ps1": read("install/windows/uninstall.ps1"),
+               "LAN.md": lan_guide,
                "README.txt":
                    "Decard: powershell -ExecutionPolicy Bypass "
-                   "-File install.ps1\r\n"})
+                   "-File install.ps1\r\n"
+                   "Установка в локальной сети: LAN.md\r\n"})
     build_tgz(DIST / f"decard-client-linux-{VERSION}.tar.gz",
               CLIENT_DIRS, CLIENT_FILES,
-              {"install.sh": read("install/linux/install.sh")},
+              {"install.sh": read("install/linux/install.sh"),
+               "LAN.md": lan_guide},
               "decard")
     build_tgz(DIST / f"decard-server-{VERSION}.tar.gz",
               SERVER_DIRS, SERVER_FILES,
@@ -87,6 +92,7 @@ def main() -> None:
                "decard.service": read("install/server/decard.service"),
                "requirements-server.txt":
                    read("install/server/requirements-server.txt"),
+               "LAN.md": lan_guide,
                "README.md": read("install/server/README.md")},
               "decard-server")
 

@@ -39,7 +39,7 @@ for d in client data game_core scanner; do
   cp -r "$SRC_DIR/$d" "$APP_DIR/"
 done
 cp "$SRC_DIR/client_agent.py" "$SRC_DIR/client_diagnostics.py" \
-   "$SRC_DIR/log_support.py" "$SRC_DIR/VERSION" "$APP_DIR/"
+   "$SRC_DIR/client_update.py" "$SRC_DIR/log_support.py" "$SRC_DIR/VERSION" "$APP_DIR/"
 
 # --- лаунчер ---
 cat > "$APP_DIR/decard.sh" <<EOF

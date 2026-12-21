@@ -60,18 +60,37 @@ def validate_batch(batch: dict, db: CatalogDB) -> list[str]:
 
 
 def import_batch(batch_path: str | Path, db: CatalogDB) -> dict:
+    """Импорт одной транзакцией; экспорт заменяется атомарно."""
+    import os
+    import tempfile
+
     batch = json.loads(Path(batch_path).read_text(encoding="utf-8"))
     errors = validate_batch(batch, db)
     if errors:
         raise ValueError("батч отклонён:\n  " + "\n  ".join(errors))
-    for c in batch["cards"]:
-        db.add_card(c)
-    if batch.get("target_version"):
-        db.set_catalog_version(batch["target_version"])
-    doc = db.export_catalog()
-    CATALOG_PATH.write_text(
-        json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
-    return doc
+    tmp_path = None
+    try:
+        with db._conn:
+            for c in batch["cards"]:
+                db.add_card(c, commit=False)
+            if batch.get("target_version"):
+                db.set_catalog_version(batch["target_version"], commit=False)
+            doc = db.export_catalog()
+            CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp_name = tempfile.mkstemp(
+                prefix=f".{CATALOG_PATH.name}.", suffix=".tmp",
+                dir=CATALOG_PATH.parent)
+            tmp_path = Path(tmp_name)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(doc, f, ensure_ascii=False, indent=1)
+                f.flush()
+                os.fsync(f.fileno())
+        os.replace(tmp_path, CATALOG_PATH)
+        tmp_path = None
+        return doc
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
 
 
 def main() -> int:

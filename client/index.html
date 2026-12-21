@@ -2,81 +2,273 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Decard — клиент</title>
-<link rel="stylesheet" href="style.css?v=31">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decard — AI Card Arena</title>
+<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="visual.css?v=9">
+<link rel="stylesheet" href="progression.css?v=1">
 </head>
 <body>
 
 <section id="auth">
-  <img id="authLogo" alt="Decard">
-  <form id="authForm" class="auth-panel">
-    <div class="auth-tabs" role="tablist">
-      <button id="authLoginTab" type="button" class="auth-tab active">Вход</button>
-      <button id="authRegisterTab" type="button" class="auth-tab">Регистрация</button>
+  <div class="visual-sky" aria-hidden="true"></div>
+  <div class="auth-layout">
+    <div class="auth-intro">
+      <div class="brand-lockup"><img id="authLogo" alt=""><span>DECARD</span></div>
+      <div class="kicker"><i></i> AI CARD ARENA <b></b> ONLINE</div>
+      <h1>Твои инструменты.<br><span>Твоя арена.</span></h1>
+      <p>Собери колоду из реального AI-окружения<br>и отправь её в бой.</p>
     </div>
-    <h1 id="authTitle">С возвращением</h1>
-    <label>Логин
-      <input id="authLogin" name="username" autocomplete="username"
-             minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+"
-             placeholder="player" required autofocus>
-    </label>
-    <label>Пароль
-      <input id="authPassword" name="password" type="password"
-             autocomplete="current-password" minlength="6" maxlength="128"
-             placeholder="••••••••" required>
-    </label>
-    <button id="authSubmit" class="btn-primary" type="submit">Войти</button>
-    <div id="authMsg" role="status"></div>
-    <div class="auth-note">Логин: 3–24 латинских символа, цифры, _ . -<br>
-      Пароль: от 6 символов</div>
-    <button id="btnAuthDiagnostics" class="diagnostics-btn" type="button">
-      Собрать логи для разработчика</button>
-  </form>
+    <form id="authForm" class="auth-panel">
+      <div class="auth-tabs" role="tablist">
+        <button id="authLoginTab" type="button" class="auth-tab active">Вход</button>
+        <button id="authRegisterTab" type="button" class="auth-tab">Регистрация</button>
+      </div>
+      <h2 id="authTitle">С возвращением</h2>
+      <label>Логин
+        <input id="authLogin" name="username" autocomplete="username"
+               minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]+"
+               placeholder="player" required autofocus>
+      </label>
+      <label>Пароль
+        <input id="authPassword" name="password" type="password"
+               autocomplete="current-password" minlength="6" maxlength="128"
+               placeholder="••••••••" required>
+      </label>
+      <button id="authSubmit" class="btn-primary" type="submit">Войти</button>
+      <div id="authMsg" role="status"></div>
+      <div class="auth-note">Логин: 3–24 латинских символа, цифры, _ . -<br>
+        Пароль: от 6 символов</div>
+      <button id="btnAuthDiagnostics" class="diagnostics-btn" type="button">
+        Собрать логи для разработчика</button>
+    </form>
+  </div>
 </section>
 
 <section id="lobby" hidden>
-  <img id="lobbyLogo" alt="Decard">
-  <div class="lobby-panel">
-    <div class="account-row">
-      <span>Игрок: <b id="lobbyUser"></b></span>
-      <button id="btnLogout" class="btn-ghost small" title="Выйти из аккаунта">↪</button>
+  <header class="app-header">
+    <div class="app-head">
+      <div class="brand-lockup"><img id="lobbyLogo" alt=""><span>DECARD</span></div>
+      <nav class="app-nav" aria-label="Основная навигация">
+        <button id="btnNavArena" class="active" type="button">⚔ Арена</button>
+        <button id="btnGallery" type="button">▦ Коллекция</button>
+        <button id="btnDeckEditor" type="button">▤ Колода</button>
+        <button id="btnNavProfile" type="button">◉ Профиль</button>
+      </nav>
+      <div class="app-tools">
+        <button id="btnFeedback" class="header-icon" type="button" title="Настройки"
+                aria-label="Настройки">✦</button>
+        <div class="profile">
+          <span class="profile-avatar" aria-hidden="true">D</span>
+          <div><b id="lobbyUser"></b><small>ИГРОК</small></div>
+          <button id="btnLogout" class="header-icon" type="button" title="Выйти из аккаунта"
+                  aria-label="Выйти из аккаунта">↪</button>
+        </div>
+      </div>
     </div>
-    <label class="server-label">Сервер
-      <select id="serverSelect">
-        <option value="">Локальный (этот компьютер)</option>
-        <option value="186.246.61.123:8765">Альфа-сервер</option>
-        <option value="custom">Свой сервер…</option>
-      </select>
-    </label>
-    <input id="serverAddr" class="server-custom" placeholder="host:port"
-           title="host:port игрового сервера" hidden>
-    <div class="deck-heading">
-      <span>Колода агента</span>
-      <button id="btnRescan" class="btn-ghost small"
-              title="Пересканировать инструменты этого компьютера">⟳</button>
-    </div>
-    <div id="deckChoices" aria-label="Выбор колоды"></div>
-    <div id="deckHint">Один клик — выбрать · двойной клик — изменить колоду</div>
-    <button id="btnBot" class="btn-primary">Играть против бота</button>
-    <button id="btnQueue">В очередь (PvP)</button>
-    <button id="btnGallery">Галерея карт</button>
-    <button id="btnResume" hidden>Продолжить партию</button>
-    <div id="lobbyMsg"></div>
-    <div id="lobbyStats" class="room-stats">—</div>
-    <button id="btnDiagnostics" class="diagnostics-btn" type="button">
-      Собрать логи для разработчика</button>
+  </header>
+  <div class="lobby-scroll">
+    <section class="arena-hero">
+      <div class="visual-sky" aria-hidden="true"></div>
+      <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-content">
+        <div id="lobbySeasonKicker" class="kicker"><i></i> СЕЗОН <b></b> ЗАГРУЗКА…</div>
+        <h1>Боевая <span>арена</span></h1>
+        <p>Преврати AI-инструменты в мощные карты.<br>Собери колоду и докажи своё превосходство.</p>
+        <div class="hero-actions">
+          <button id="btnQueue" class="btn-primary" type="button">В очередь · PvP</button>
+          <button id="btnBot" class="btn-primary" type="button">⚔ Играть против бота</button>
+          <button id="btnRules" class="btn-secondary" type="button">▣ Как играть</button>
+          <button id="btnLobbySeason" class="btn-secondary" type="button">◈ Сезон</button>
+        </div>
+        <div id="queueModeInfo" class="queue-mode-info">Рейтинговый PvP · Elo изменяется · тренировки с ботом: до 5 наград в сутки</div>
+      </div>
+    </section>
+
+    <main class="lobby-content">
+      <section class="arena-setup" aria-labelledby="setupTitle">
+        <div class="section-heading">
+          <h2 id="setupTitle"><i></i>Подготовка к бою</h2>
+        </div>
+        <div class="arena-setup-grid">
+          <div class="lobby-panel">
+            <label class="server-label">Сервер
+              <select id="serverSelect">
+                <option value="">Локальный (этот компьютер)</option>
+                <option value="186.246.61.123:8765">Альфа-сервер</option>
+                <option value="custom">Свой сервер…</option>
+              </select>
+            </label>
+            <input id="serverAddr" class="server-custom" placeholder="host:port"
+                   title="host:port игрового сервера" hidden>
+            <label class="server-label bot-difficulty">Сложность бота
+              <select id="botDifficulty">
+                <option value="basic">Базовый</option>
+                <option value="normal">Обычный</option>
+              </select>
+            </label>
+            <div class="deck-heading">
+              <span>Колода агента</span>
+              <button id="btnRescan" class="header-icon" type="button"
+                      title="Пересканировать инструменты этого компьютера"
+                      aria-label="Пересканировать инструменты">⟳</button>
+            </div>
+            <div id="deckChoices" aria-label="Выбор колоды"></div>
+            <div id="deckHint">Один клик — выбрать · двойной клик — изменить колоду</div>
+            <button id="btnResume" class="btn-primary" hidden>Продолжить партию</button>
+            <div id="lobbyMsg" role="status"></div>
+            <div id="lobbyStats" class="room-stats" hidden>—</div>
+            <button id="btnDiagnostics" class="diagnostics-btn" type="button">
+              Собрать логи для разработчика</button>
+          </div>
+          <aside id="lobbyProfileCard" class="lobby-profile" aria-labelledby="lobbyProfileTitle" role="button" tabindex="0" title="Открыть личный кабинет">
+            <div class="lobby-profile-title">
+              <span id="lobbyProfileAvatar" class="profile-avatar" aria-hidden="true">D</span>
+              <div><span class="lobby-profile-kicker">Профиль игрока</span>
+                <h3 id="lobbyProfileTitle"><span id="lobbyProfileUser">—</span></h3></div>
+            </div>
+            <div class="lobby-profile-rating"><span id="lobbyProfileLeague">Рейтинг</span>
+              <strong id="lobbyProfileRating">—</strong></div>
+            <div class="lobby-level"><span id="lobbyProfileLevel">Уровень —</span><span id="lobbyProfileXp">XP загружается…</span></div>
+            <div class="xp-track"><span id="lobbyXpFill"></span></div>
+            <dl class="lobby-profile-stats">
+              <div><dt>Опыт, партии</dt><dd id="lobbyProfileExperience">—</dd></div>
+              <div><dt>Победы</dt><dd id="lobbyProfileWins">—</dd></div>
+              <div><dt>Поражения</dt><dd id="lobbyProfileLosses">—</dd></div>
+              <div><dt>Ничьи</dt><dd id="lobbyProfileDraws">—</dd></div>
+              <div><dt>Винрейт</dt><dd id="lobbyProfileWinrate">—</dd></div>
+            </dl>
+            <p id="lobbyProfileNote">Статистика появится после подключения к игровому серверу.</p>
+            <button id="btnLobbyProfile" class="btn-secondary" type="button">Личный кабинет →</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="featured" aria-labelledby="featuredTitle">
+        <div class="section-heading">
+          <h2 id="featuredTitle"><i></i>Найденные карты</h2>
+          <button id="btnFeaturedGallery" class="text-link" type="button">Вся коллекция →</button>
+        </div>
+        <div id="featuredCards" class="featured-grid"></div>
+      </section>
+    </main>
   </div>
-  <button id="btnRules" class="btn-ghost" title="Правила игры">?</button>
   <div id="conn" class="badge">offline</div>
 </section>
 
-<section id="deckEditor" hidden aria-label="Редактор колоды">
+<section id="profile" class="app-page" hidden aria-labelledby="profileTitle">
+  <div class="gal-head profile-head">
+    <div class="page-brand">DECARD <span>// PLAYER PROFILE</span></div>
+    <h2 id="profileTitle">Личный кабинет</h2>
+    <span id="profileUser" class="profile-title-user"></span>
+    <button id="btnProfileSeason" class="btn-secondary" type="button">Сезон</button>
+    <button id="btnProfileRefresh" class="btn-secondary" type="button">Обновить</button>
+    <button id="btnProfileClose" class="btn-secondary" type="button">← Арена</button>
+  </div>
+  <main class="profile-scroll">
+    <section class="profile-summary" aria-label="Статистика игрока">
+      <div class="profile-stat profile-rating"><span id="profileRatingLabel">Рейтинг</span><strong id="profileRating">—</strong><small id="profileLeague">Лига не определена</small></div>
+      <div class="profile-stat"><span>Уровень</span><strong id="profileLevel">—</strong><small id="profileXp">—</small></div>
+      <div class="profile-stat"><span>Победы</span><strong id="profileWins">—</strong></div>
+      <div class="profile-stat"><span>Поражения</span><strong id="profileLosses">—</strong></div>
+      <div class="profile-stat"><span>Ничьи</span><strong id="profileDraws">—</strong></div>
+      <div class="profile-stat"><span>Всего в рейтинге</span><strong id="profileGames">—</strong></div>
+    </section>
+    <div class="xp-track" aria-label="Прогресс уровня"><span id="profileXpFill"></span></div>
+    <p id="profileRecordNote" class="profile-record-note">W/L/D — по сохранённым результатам матчей.</p>
+    <nav class="profile-tabs" role="tablist" aria-label="Разделы профиля">
+      <button id="profileTabOverview" class="active" type="button" role="tab" aria-selected="true" data-profile-tab="overview">Обзор</button>
+      <button id="profileTabAchievements" type="button" role="tab" aria-selected="false" data-profile-tab="achievements">Достижения</button>
+      <button id="profileTabInventory" type="button" role="tab" aria-selected="false" data-profile-tab="inventory">Оформление</button>
+      <button id="profileTabHistory" type="button" role="tab" aria-selected="false" data-profile-tab="history">История</button>
+    </nav>
+
+    <section id="profilePanelOverview" class="profile-tab-panel" role="tabpanel">
+      <div class="profile-columns">
+        <section class="profile-block profile-current-deck" aria-labelledby="profileDeckTitle">
+          <div class="profile-block-head"><h3 id="profileDeckTitle">Текущая колода</h3></div>
+          <div id="profileDeck" class="profile-deck">Загружаем данные колоды…</div>
+          <button id="btnProfileDeckEdit" class="btn-secondary" type="button">Открыть редактор</button>
+          <p class="profile-source">Название и число карт — из ответа локального агента `/api/deck`.</p>
+        </section>
+        <section class="profile-block" aria-labelledby="profilePinsTitle">
+          <div class="profile-block-head"><h3 id="profilePinsTitle">Закреплённые цели</h3><span>до трёх</span></div>
+          <div id="profilePins" class="profile-pins">Выберите цели во вкладке «Достижения».</div>
+        </section>
+      </div>
+      <section class="profile-block rating-history-block" aria-labelledby="ratingChartTitle">
+        <div class="profile-block-head"><h3 id="ratingChartTitle">Последние 20 рейтинговых игр</h3><span>наведите или выберите точку</span></div>
+        <div id="ratingChart" class="rating-chart" role="img" aria-label="График рейтинга пока пуст"></div>
+        <ol id="ratingChartText" class="sr-only"></ol>
+      </section>
+      <section class="profile-block profile-history" aria-labelledby="profileHistoryTitle">
+        <div class="profile-block-head"><h3 id="profileHistoryTitle">Последние матчи</h3><span>серверная история</span></div>
+        <div id="profileHistoryStatus" role="status">Запрашиваем историю у игрового сервера…</div>
+        <ol id="profileMatches" class="profile-matches"></ol>
+      </section>
+    </section>
+
+    <section id="profilePanelAchievements" class="profile-tab-panel" role="tabpanel" hidden>
+      <div class="profile-filters">
+        <label>Категория <select id="achievementGroup"><option value="all">Все</option><option value="practice">Практика</option><option value="arena">Арена</option><option value="rank">Ранг</option></select></label>
+        <label>Состояние <select id="achievementState"><option value="all">Все</option><option value="open">Открытые</option><option value="locked">В процессе</option></select></label>
+      </div>
+      <div id="achievementGrid" class="achievement-grid"></div>
+    </section>
+
+    <section id="profilePanelInventory" class="profile-tab-panel" role="tabpanel" hidden>
+      <p class="profile-source">Косметика не влияет на силу карт или рейтинг. Выбор сохраняется на сервере.</p>
+      <div id="inventoryGrid" class="inventory-grid"></div>
+    </section>
+
+    <section id="profilePanelHistory" class="profile-tab-panel" role="tabpanel" hidden>
+      <div id="historyList" class="history-list"></div>
+      <button id="btnHistoryMore" class="btn-secondary" type="button" hidden>Загрузить ещё</button>
+    </section>
+  </main>
+</section>
+
+<section id="season" class="app-page" hidden aria-labelledby="seasonTitle">
+  <div class="gal-head profile-head">
+    <div class="page-brand">DECARD <span>// SEASON</span></div>
+    <h2 id="seasonTitle">Сезон</h2>
+    <span id="seasonTimer" class="profile-title-user"></span>
+    <button id="btnSeasonClose" class="btn-secondary" type="button">← Арена</button>
+  </div>
+  <main class="profile-scroll season-scroll">
+    <section class="season-summary profile-block">
+      <div><span class="lobby-profile-kicker">Текущий сезон</span><h3 id="seasonName">—</h3><p id="seasonDates">—</p></div>
+      <div class="season-points"><span>Очки сезона</span><strong id="seasonPoints">0</strong><small id="seasonNextReward">—</small></div>
+    </section>
+    <section class="profile-block"><div class="profile-block-head"><h3>Бесплатная шкала</h3><span>очки не тратятся</span></div><div id="seasonTrack" class="season-track"></div></section>
+    <div class="season-columns">
+      <section class="profile-block"><div class="profile-block-head"><h3>Задания</h3><span>дни и недели по UTC</span></div><div id="seasonQuests" class="quest-list"></div><p id="seasonBotRewards" class="profile-source"></p></section>
+      <section class="profile-block"><div class="profile-block-head"><h3>Лиги и награды</h3></div><div id="seasonLeagues" class="league-list"></div><p id="seasonMedalRule" class="profile-source"></p></section>
+    </div>
+    <section class="profile-block leaderboard-block" aria-labelledby="leaderboardTitle">
+      <div class="profile-block-head"><h3 id="leaderboardTitle">Таблица лидеров</h3><span>только реальные квалифицированные игроки</span></div>
+      <div class="profile-filters leaderboard-filters">
+        <label>Лига <select id="leaderboardLeague"><option value="">Все лиги</option></select></label>
+        <label>Поиск <input id="leaderboardQuery" type="search" maxlength="80" placeholder="Публичный псевдоним"></label>
+        <button id="btnLeaderboardSearch" class="btn-secondary" type="button">Найти</button>
+      </div>
+      <div id="leaderboardOwn" class="leaderboard-own"></div>
+      <div class="leaderboard-table-wrap"><table class="leaderboard-table"><thead><tr><th>Место</th><th>Игрок</th><th>Лига</th><th>Elo</th><th>Партии</th><th>Винрейт</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
+      <p id="leaderboardStatus" role="status">Загружаем таблицу…</p>
+      <button id="btnLeaderboardMore" class="btn-secondary" type="button" hidden>Ещё игроки</button>
+      <p class="profile-source">При равном отображаемом Elo место определяют точный Elo, победы, более раннее достижение рейтинга и стабильный публичный ID. Ничьи входят в винрейт.</p>
+    </section>
+  </main>
+</section>
+
+<section id="deckEditor" class="app-page" hidden aria-label="Редактор колоды">
   <div class="gal-head">
+    <div class="page-brand">DECARD <span>// DECK BUILDER</span></div>
     <h2 id="deckEditorTitle">Колода</h2>
     <span id="deckEditorCount" class="deck-editor-count">30/30</span>
     <input id="deckEditSearch" type="search" placeholder="Поиск по картам…"
            aria-label="Поиск по картам колоды">
-    <button id="btnDeckEditorClose" class="btn-ghost">Готово</button>
+    <button id="btnDeckEditorClose" class="btn-secondary" type="button">Готово</button>
   </div>
   <div class="deck-editor-note">Убранная карта заменяется другой доступной,
     чтобы в колоде оставалось 30 карт. Убранные карты можно вернуть.</div>
@@ -85,20 +277,21 @@
 
 <div id="rules" hidden>
   <div class="rules-card tutorial">
-    <button id="btnRulesClose" class="btn-ghost small tut-close"
-            title="Закрыть">✕</button>
+    <button id="btnRulesClose" class="header-icon tut-close" type="button"
+            title="Закрыть" aria-label="Закрыть">✕</button>
     <h2 id="tutTitle">Как играть</h2>
     <div id="tutArt" class="tut-art"></div>
     <div id="tutText" class="tut-text"></div>
     <div id="tutDots" class="tut-dots"></div>
     <div class="tut-nav">
-      <button id="tutPrev">← Назад</button>
-      <button id="tutNext" class="btn-primary">Далее →</button>
+      <button id="tutPrev" class="btn-secondary" type="button">← Назад</button>
+      <button id="tutNext" class="btn-primary" type="button">Далее →</button>
     </div>
   </div>
 </div>
 
 <section id="table" hidden>
+  <div class="battle-label" aria-hidden="true"><b>DECARD</b><span>LIVE MATCH</span></div>
   <div id="oppBar" class="bar">
     <img id="oppAvatar" class="avatar" alt="оппонент">
     <div class="bar-info">
@@ -113,16 +306,30 @@
       <div class="deck-wrap"><img class="deck-img" data-ico="deckback" alt="колода"><span id="oppDeck" class="deck-count"></span></div>
     </div>
   </div>
-  <div id="oppBoard" class="board"></div>
+  <div id="oppBoard" class="board" aria-label="Стол оппонента"></div>
 
   <div id="midBar">
     <span id="turnInfo"></span>
-    <button id="btnEndPlay">Атаковать</button>
-    <button id="btnEndTurn" class="btn-primary">Конец хода</button>
-    <button id="btnRules2" class="btn-ghost small" title="Правила игры">?</button>
+    <button id="btnEndPlay" class="btn-secondary" type="button">Атаковать</button>
+    <button id="btnEndTurn" class="btn-primary" type="button">Конец хода →</button>
+    <button id="btnRules2" class="header-icon" type="button" title="Правила игры"
+            aria-label="Правила игры">?</button>
+    <button id="btnAudio" class="header-icon" type="button" title="Музыкальный плеер"
+            aria-label="Музыкальный плеер" aria-expanded="false">♫</button>
+    <button id="btnFeedback2" class="header-icon" type="button" title="Настройки"
+            aria-label="Настройки">✦</button>
   </div>
 
-  <div id="myBoard" class="board"></div>
+  <details id="matchLog" class="match-log">
+    <summary>
+      <span class="match-log-title">Журнал</span>
+      <span id="matchLogLatest" role="status" aria-live="polite" aria-atomic="true">События появятся после действий</span>
+      <span class="match-log-count">(<span id="matchLogCount">0</span>)</span>
+    </summary>
+    <ol id="matchLogEntries"></ol>
+  </details>
+
+  <div id="myBoard" class="board" aria-label="Ваш стол"></div>
   <div id="myBar" class="bar">
     <img id="myAvatar" class="avatar" alt="вы">
     <div class="bar-info">
@@ -136,30 +343,175 @@
       <div class="deck-wrap"><img class="deck-img" data-ico="deckback" alt="колода"><span id="myDeck" class="deck-count"></span></div>
     </div>
   </div>
-  <div id="myHand" class="hand"></div>
-  <div id="hint"></div>
+  <div id="myHand" class="hand" aria-label="Ваша рука"></div>
+  <div id="hint" role="status"></div>
 </section>
 
-<section id="gallery" hidden>
+<section id="gallery" class="app-page" hidden>
   <div class="gal-head">
+    <div class="page-brand">DECARD <span>// COLLECTION</span></div>
     <h2>Галерея карт</h2>
     <input id="galSearch" type="search" placeholder="Поиск по имени карты…"
-           autocomplete="off">
-    <button id="btnGalleryClose" class="btn-ghost" title="Закрыть">✕</button>
+           autocomplete="off" aria-label="Поиск по имени карты">
+    <button id="btnGalleryClose" class="header-icon" type="button" title="Закрыть"
+            aria-label="Закрыть галерею">✕</button>
   </div>
-  <div id="galBody"></div>
+  <div class="gal-filters" role="group" aria-label="Фильтры коллекции">
+    <label>Мана
+      <select id="galCost">
+        <option value="all">Любая</option>
+        <option value="0">0</option><option value="1">1</option>
+        <option value="2">2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option>
+        <option value="6">6</option><option value="7">7</option>
+        <option value="8">8</option><option value="9">9</option>
+        <option value="10plus">10+</option>
+      </select>
+    </label>
+    <label>Класс
+      <select id="galType">
+        <option value="all">Все классы</option>
+        <option value="model">Модель</option>
+        <option value="mcp">MCP</option>
+        <option value="subagent">Субагент</option>
+        <option value="skill">Навык</option>
+      </select>
+    </label>
+    <label>Владение
+      <select id="galOwnedFilter">
+        <option value="all">Все карты</option>
+        <option value="owned">Установленные</option>
+        <option value="missing">Не установленные</option>
+      </select>
+    </label>
+    <button id="galCompact" class="btn-secondary" type="button"
+            aria-pressed="false" title="Переключить компактный вид">▦ Компактно</button>
+    <button id="galFiltersReset" class="text-link" type="button">Сбросить</button>
+    <span id="galResultCount" class="gal-result-count" role="status">0 карт</span>
+  </div>
+  <div id="galWorkspace">
+    <div id="galBody"></div>
+    <aside id="galPanel" aria-label="Подробности карты">
+      <button id="btnGalPanelClose" class="header-icon" type="button"
+              title="Закрыть подробности" aria-label="Закрыть подробности">✕</button>
+      <div id="galPanelContent">
+        <p class="gal-panel-empty">Выберите карту, чтобы увидеть её арт,
+          характеристики и описание инструмента.</p>
+      </div>
+    </aside>
+  </div>
 </section>
+
+<aside id="audioPlayer" class="audio-player" aria-label="Музыкальный плеер" hidden>
+  <div class="audio-main">
+    <button id="audioPrev" class="audio-icon" type="button" title="Предыдущий трек"
+            aria-label="Предыдущий трек">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-9 7 9 7z"/></svg>
+    </button>
+    <button id="audioPlay" class="audio-icon audio-play" type="button" title="Воспроизвести"
+            aria-label="Воспроизвести">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button id="audioPause" class="audio-icon audio-pause" type="button" title="Пауза"
+            aria-label="Пауза" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button id="audioNext" class="audio-icon" type="button" title="Следующий трек"
+            aria-label="Следующий трек">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l9 7-9 7z"/></svg>
+    </button>
+    <div class="audio-track">
+      <strong id="audioTrackTitle">Плейлист пуст</strong>
+      <div class="audio-track-meta"><span id="audioTrackStatus">Пауза</span><time id="audioTime"></time></div>
+      <div class="audio-progress" aria-hidden="true"><span id="audioProgressFill"></span></div>
+    </div>
+    <button id="audioSettings" class="audio-icon" type="button" title="Настройки звука"
+            aria-label="Настройки звука">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>
+    </button>
+  </div>
+  <div id="audioError" class="audio-error" role="status" hidden></div>
+</aside>
 
 <div id="cardDetail" hidden></div>
 
-<div id="overlay" hidden>
-  <img id="overlayBanner" alt="" draggable="false">
-  <div id="overlayMsg"></div>
-  <button id="btnLobby" class="btn-primary">В лобби</button>
+<div id="feedbackSettings" hidden role="dialog" aria-modal="true"
+     aria-labelledby="feedbackTitle">
+  <div class="feedback-card">
+    <h2 id="feedbackTitle">Настройки</h2>
+    <section class="settings-section" aria-labelledby="audioSettingsTitle">
+      <h3 id="audioSettingsTitle">Звук и музыка</h3>
+      <label><input id="audioEnabled" type="checkbox"> Включить звук</label>
+      <label class="settings-field">Источник фона
+        <select id="audioSource">
+          <option value="local">Локальный плейлист</option>
+          <option value="radio">Радио</option>
+          <option value="none">Без фона</option>
+        </select>
+      </label>
+      <label><input id="audioAllowRadio" type="checkbox"> Разрешить сетевое радио</label>
+      <label class="settings-field">Радиостанция
+        <select id="audioRadioStation"></select>
+      </label>
+      <label class="audio-slider">Музыка <output id="audioMusicValue" for="audioMusicVolume">20%</output>
+        <input id="audioMusicVolume" type="range" min="0" max="100" step="1" value="20">
+      </label>
+      <label class="audio-slider">Игровые звуки <output id="audioSfxValue" for="audioSfxVolume">70%</output>
+        <input id="audioSfxVolume" type="range" min="0" max="100" step="1" value="70">
+      </label>
+      <label class="audio-slider">Звуки интерфейса <output id="audioUiValue" for="audioUiVolume">50%</output>
+        <input id="audioUiVolume" type="range" min="0" max="100" step="1" value="50">
+      </label>
+      <button id="btnAudioTest" class="settings-test" type="button">Проверить звук интерфейса</button>
+      <p>Начало матча, победа и поражение временно приглушают фон до 20%.
+        Радио работает только после вашего разрешения и не заменяется локальным
+        треком при ошибке.</p>
+    </section>
+    <section class="settings-section" aria-labelledby="visualSettingsTitle">
+      <h3 id="visualSettingsTitle">Визуальные эффекты</h3>
+      <label><input id="reduceMotion" type="checkbox"> Уменьшить движение</label>
+      <label><input id="reduceFlash" type="checkbox"> Уменьшить вспышки</label>
+      <label><input id="reduceShake" type="checkbox"> Уменьшить тряску</label>
+      <p>При уменьшении движения события обозначаются короткими статичными
+        подписями и рамками. Игровой ввод не блокируется.</p>
+    </section>
+    <section class="settings-section" aria-labelledby="updateSettingsTitle">
+      <h3 id="updateSettingsTitle">Обновление</h3>
+      <p id="updateCurrent">Проверка версии — только по вашему запросу.</p>
+      <div class="update-actions">
+        <button id="btnCheckUpdate" class="settings-test" type="button">Проверить обновление</button>
+        <button id="btnInstallUpdate" class="settings-test" type="button" hidden>Установить обновление</button>
+        <a id="updateRelease" class="settings-test" href="https://github.com/montegry/decard/releases"
+           target="_blank" rel="noopener noreferrer" hidden>Открыть релиз на GitHub</a>
+      </div>
+      <p id="updateStatus" role="status" aria-live="polite">Загрузка начинается только после нажатия кнопки.</p>
+    </section>
+    <button id="btnFeedbackClose" class="btn-primary" type="button">Готово</button>
+  </div>
+</div>
+
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlayMsg">
+  <div class="result-card">
+    <img id="overlayBanner" alt="" draggable="false">
+    <div id="overlayMsg" role="status">Результат уточняется</div>
+    <div id="resultProgression" class="result-progression" aria-live="polite"></div>
+    <div id="resultDetails" class="result-details" hidden></div>
+    <div class="result-actions">
+      <button id="btnResultSkip" class="btn-secondary" type="button">Показать всё</button>
+      <button id="btnResultDetails" class="btn-secondary" type="button">Подробнее</button>
+      <button id="btnResultEquip" class="btn-secondary" type="button" hidden>Надеть рамку</button>
+      <button id="btnAgain" class="btn-primary" type="button">Ещё бой</button>
+      <button id="btnLobby" class="btn-primary" type="button">В лобби</button>
+    </div>
+  </div>
 </div>
 
 <script src="assets/manifest.js?v=31"></script>
-<script src="anim.js?v=31"></script>
-<script src="client.js?v=31"></script>
+<script src="assets/audio/manifest.js?v=2"></script>
+<script src="anim.js?v=35"></script>
+<script src="audio.js?v=1"></script>
+<script src="journal.js?v=1"></script>
+<script src="progression.js?v=1"></script>
+<script src="client.js?v=43"></script>
 </body>
 </html>

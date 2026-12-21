@@ -105,3 +105,43 @@ def bot_take_turn(match: Match, seat: int) -> int:
             break
     try_intent({"kind": "end_turn"})
     return applied
+
+
+BOT_DIFFICULTIES = ("basic", "normal")
+BOT_DIFFICULTY_LABELS = {
+    "basic": "Бот · базовый",
+    "normal": "Бот · обычный",
+}
+
+
+def _normal_policy(match: Match, seat: int):
+    """Новый RNG бота на каждый Intent: состояние восстанавливается из seq.
+
+    Это не RNG движка. Одинаковые snapshot и seq дают тот же bot_seed после
+    rejoin/restart, поэтому отдельный snapshot генератора бота не требуется.
+    """
+    from simulator.normal_bot import NormalBot
+
+    eng = match.engine
+    bot_seed = (
+        eng.state.seed * 1_000_003 + seat * 1_009 + match.seq
+    ) % (2**63)
+    return NormalBot(
+        match.catalog, seed=bot_seed, board_limit=eng.board_limit,
+        hand_limit=eng.hand_limit, retaliation=eng.retaliation,
+    )
+
+
+def normal_take_turn(match: Match, seat: int) -> int:
+    """Полный ход обычного бота только через авторитетный apply_intent."""
+    applied = 0
+    if match.over or match.engine.state.active_player != seat:
+        return 0
+    while not match.over and match.engine.state.active_player == seat:
+        if applied >= 500:
+            raise RuntimeError("обычный бот не завершил ход за 500 Intent")
+        policy = _normal_policy(match, seat)
+        action = policy.choose_intent(match.view(seat))
+        match.apply_intent(seat, action, match.seq)
+        applied += 1
+    return applied

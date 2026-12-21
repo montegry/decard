@@ -17,6 +17,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -29,6 +30,30 @@ GENERIC_PATH = ROOT / "data" / "generic_cards.json"
 DECK_SIZE = 30
 MAX_COPIES = 2            # классика ККИ: не более 2 копий карты
 FILL_CURVE = (2, 2, 3, 3, 3, 4, 4, 5, 5, 6)  # мана-кривая добора
+
+
+def deck_source_fingerprint(collection: list[dict], profile: str = "all",
+                            catalog_version: str = "") -> str:
+    """Стабильный отпечаток источника предпросмотра, не игрового состояния.
+
+    Пути origins не входят: перенос конфига без изменения инструментов не должен
+    менять колоду. Порядок сканирования также не влияет на результат.
+    """
+    tools = sorted((str(entry.get("kind", "")),
+                    str(entry.get("source_id", "")),
+                    type(entry.get("card_id")).__name__,
+                    str(entry.get("card_id", "")))
+                   for entry in collection)
+    document = {"profile": profile or "all",
+                "catalog_version": str(catalog_version), "tools": tools}
+    encoded = json.dumps(document, ensure_ascii=False,
+                         separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def stable_deck_rng(fingerprint: str) -> random.Random:
+    """Локальный RNG добивки предпросмотра; RNG матча сюда не передаётся."""
+    return random.Random(int(fingerprint[:16], 16))
 
 
 # ---------------------------------------------------------------- каталог

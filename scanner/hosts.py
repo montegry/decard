@@ -125,14 +125,15 @@ def detect_hosts(home: Path | None = None
     return {hid: fn(home) for hid, fn in _DETECTORS.items()}
 
 
-def scan_host(host_id: str, home: Path | None = None) -> list[dict]:
-    """Коллекция одного хоста (живое сканирование, без кэша):
-    нормализованные записи [{kind, source_id, card_id, ...}].
-    Пустой список — хост не найден или инструментов нет."""
+def scan_host(host_id: str, home: Path | None = None, *,
+              roots: dict[str, list[Path]] | None = None,
+              normalizer=None) -> list[dict]:
+    """Коллекция хоста; уже найденные roots не требуют повторного discovery."""
     from .normalize import Normalizer
     from .parsers import scan_environment
 
-    roots = _DETECTORS[host_id](home)
+    roots = _DETECTORS[host_id](home) if roots is None else roots
     if roots is None:
         return []
-    return Normalizer().map_all(scan_environment(roots))
+    normalizer = normalizer or Normalizer()
+    return normalizer.map_all(scan_environment(roots))

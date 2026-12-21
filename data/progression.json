@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "rules_version": "1.0.0",
+  "feature_flag": "DECARD_PROGRESSION",
+  "default_enabled": false,
+  "rating": { "start": 1000, "k": 32, "calibration_games": 5 },
+  "matchmaking": {
+    "initial_window": 100,
+    "window_step": 50,
+    "window_max": 400,
+    "tick_seconds": 2,
+    "disconnect_grace_seconds": 90,
+    "repeat_window_hours": 24,
+    "repeat_pair_limit": 3,
+    "season_close_grace_seconds": 1800
+  },
+  "leagues": [
+    { "id": "bronze", "name": "Бронза", "min_rating": 0, "icon": "segment", "reward_id": "void_ascension_frame_bronze" },
+    { "id": "silver", "name": "Серебро", "min_rating": 900, "icon": "double_segment", "reward_id": "void_ascension_frame_silver" },
+    { "id": "gold", "name": "Золото", "min_rating": 1100, "icon": "triple_segment", "reward_id": "void_ascension_frame_gold" },
+    { "id": "platinum", "name": "Платина", "min_rating": 1300, "icon": "crystal", "reward_id": "void_ascension_frame_platinum" },
+    { "id": "diamond", "name": "Алмаз", "min_rating": 1500, "icon": "double_crystal", "reward_id": "void_ascension_frame_diamond" },
+    { "id": "architect", "name": "Архитектор", "min_rating": 1700, "icon": "node_crown", "reward_id": "void_ascension_frame_architect" }
+  ],
+  "levels": {
+    "max_level": 50,
+    "base_xp": 100,
+    "step_xp": 25,
+    "cap_xp": 500,
+    "rewards": [
+      { "level": 2, "reward_id": "badge_first_launch" },
+      { "level": 5, "reward_id": "back_grid" },
+      { "level": 10, "reward_id": "frame_azure" },
+      { "level": 15, "reward_id": "title_engineer" },
+      { "level": 20, "reward_id": "back_contour" },
+      { "level": 25, "reward_id": "frame_pulsar" },
+      { "level": 30, "reward_id": "badge_synthesis" },
+      { "level": 40, "reward_id": "back_quasar" },
+      { "level": 50, "reward_id": "title_world_creator" }
+    ]
+  },
+  "payouts": {
+    "rated_pvp": {
+      "win": { "xp": 60, "season_points": 30 },
+      "draw": { "xp": 40, "season_points": 20 },
+      "loss": { "xp": 25, "season_points": 10 }
+    },
+    "casual_pvp": {
+      "win": { "xp": 35, "season_points": 15 },
+      "draw": { "xp": 25, "season_points": 10 },
+      "loss": { "xp": 15, "season_points": 5 }
+    },
+    "server_bot": {
+      "win": { "xp": 20, "season_points": 5 },
+      "draw": { "xp": 15, "season_points": 5 },
+      "loss": { "xp": 10, "season_points": 5 }
+    },
+    "private": {
+      "win": { "xp": 0, "season_points": 0 },
+      "draw": { "xp": 0, "season_points": 0 },
+      "loss": { "xp": 0, "season_points": 0 }
+    },
+    "local": {
+      "win": { "xp": 0, "season_points": 0 },
+      "draw": { "xp": 0, "season_points": 0 },
+      "loss": { "xp": 0, "season_points": 0 }
+    },
+    "test": {
+      "win": { "xp": 0, "season_points": 0 },
+      "draw": { "xp": 0, "season_points": 0 },
+      "loss": { "xp": 0, "season_points": 0 }
+    }
+  },
+  "bot_daily_reward_limit": 5,
+  "seasons": [
+    {
+      "id": "void_ascension",
+      "name": "Пробуждение пустоты / Void Ascension",
+      "start_at": "2026-12-21T00:00:00Z",
+      "end_at": "2027-02-15T00:00:00Z",
+      "rewards": [
+        { "points": 100, "reward_id": "void_ascension_badge_spark" },
+        { "points": 250, "reward_id": "void_ascension_title_operator" },
+        { "points": 450, "reward_id": "void_ascension_back_orbit" },
+        { "points": 700, "reward_id": "void_ascension_frame_flow" },
+        { "points": 1000, "reward_id": "void_ascension_badge_nebula" },
+        { "points": 1350, "reward_id": "void_ascension_back_eclipse" },
+        { "points": 1750, "reward_id": "void_ascension_title_guide" },
+        { "points": 2200, "reward_id": "void_ascension_frame_horizon" }
+      ],
+      "medals": [
+        { "place": 1, "reward_id": "void_ascension_medal_first" },
+        { "place": 2, "reward_id": "void_ascension_medal_second" },
+        { "place": 3, "reward_id": "void_ascension_medal_third" }
+      ],
+      "medal_min_players": 30
+    }
+  ],
+  "quests": [
+    { "id": "daily_practice_two", "period": "day", "condition": "practice_matches", "target": 2, "season_points": 15 },
+    { "id": "daily_play_eight", "period": "day", "condition": "cards_played", "target": 8, "season_points": 15 },
+    { "id": "weekly_arena_eight", "period": "week", "condition": "arena_matches", "target": 8, "season_points": 80 },
+    { "id": "weekly_four_types", "period": "week", "condition": "cards_each_type", "target": 5, "season_points": 60 },
+    { "id": "weekly_arena_three_wins", "period": "week", "condition": "arena_wins", "target": 3, "season_points": 60 }
+  ],
+  "achievements": [
+    { "id": "A01", "group": "practice", "name": "Первый запуск арены", "description": "Завершить 1 бой практики", "condition": "practice_matches", "target": 1, "version": 1, "reward_id": "achievement_a01" },
+    { "id": "A02", "group": "practice", "name": "Контакт", "description": "Победить 1 раз в практике", "condition": "practice_wins", "target": 1, "version": 1, "reward_id": "achievement_a02" },
+    { "id": "A03", "group": "rank", "name": "Дуэлянт", "description": "Победить 1 раз в ранге", "condition": "rated_wins", "target": 1, "version": 1, "reward_id": "achievement_a03", "bonus_reward_id": "title_duelist" },
+    { "id": "A04", "group": "arena", "name": "На связи", "description": "Завершить 10 боёв арены", "condition": "arena_matches", "target": 10, "version": 1, "reward_id": "achievement_a04" },
+    { "id": "A05", "group": "arena", "name": "Ветеран", "description": "Завершить 100 боёв арены", "condition": "arena_matches", "target": 100, "version": 1, "reward_id": "achievement_a05", "bonus_reward_id": "frame_veteran" },
+    { "id": "A06", "group": "arena", "name": "Сотня побед", "description": "Выиграть 100 боёв арены", "condition": "arena_wins", "target": 100, "version": 1, "reward_id": "achievement_a06", "bonus_reward_id": "title_strategist" },
+    { "id": "B01", "group": "arena", "name": "На грани", "description": "Победить на арене с 1 HP героя", "condition": "win_at_one_hp", "target": 1, "version": 1, "reward_id": "achievement_b01" },
+    { "id": "B02", "group": "arena", "name": "Возвращение", "description": "Вернуться из 1–5 HP при 15+ HP противника и победить", "condition": "comeback_win", "target": 1, "version": 1, "reward_id": "achievement_b02", "bonus_reward_id": "back_reversal" },
+    { "id": "B03", "group": "arena", "name": "Точный расчёт", "description": "Победить последним ударом ровно в остаток HP", "condition": "exact_lethal_win", "target": 1, "version": 1, "reward_id": "achievement_b03" },
+    { "id": "B04", "group": "arena", "name": "Чистый код", "description": "Победить без фактической потери HP героя", "condition": "flawless_win", "target": 1, "version": 1, "reward_id": "achievement_b04" },
+    { "id": "B05", "group": "practice", "name": "Комбинация", "description": "Разыграть 3 карты за один собственный ход", "condition": "best_turn_plays", "target": 3, "version": 1, "reward_id": "achievement_b05" },
+    { "id": "B06", "group": "practice", "name": "Каскад", "description": "Уничтожить 3 разных существа за один ход", "condition": "best_turn_kills", "target": 3, "version": 1, "reward_id": "achievement_b06" },
+    { "id": "C01", "group": "practice", "name": "Модель загружена", "description": "Разыграть 25 карт model", "condition": "cards_model", "target": 25, "version": 1, "reward_id": "achievement_c01" },
+    { "id": "C02", "group": "practice", "name": "Подключение", "description": "Разыграть 25 карт mcp", "condition": "cards_mcp", "target": 25, "version": 1, "reward_id": "achievement_c02" },
+    { "id": "C03", "group": "practice", "name": "Мастер навыков", "description": "Разыграть 25 карт skill", "condition": "cards_skill", "target": 25, "version": 1, "reward_id": "achievement_c03" },
+    { "id": "C04", "group": "practice", "name": "Делегирование", "description": "Разыграть 25 карт subagent", "condition": "cards_subagent", "target": 25, "version": 1, "reward_id": "achievement_c04" },
+    { "id": "C05", "group": "practice", "name": "Полный стек", "description": "Разыграть все четыре типа карт за один бой", "condition": "best_match_type_mask", "target": 15, "version": 1, "reward_id": "achievement_c05", "bonus_reward_id": "back_stack" },
+    { "id": "C06", "group": "practice", "name": "Исследователь", "description": "Разыграть 50 различных ID карт", "condition": "unique_cards", "target": 50, "version": 1, "reward_id": "achievement_c06", "bonus_reward_id": "title_researcher" },
+    { "id": "D01", "group": "rank", "name": "Калибровка", "description": "Завершить калибровку хотя бы в одном сезоне", "condition": "calibrations", "target": 1, "version": 1, "reward_id": "achievement_d01" },
+    { "id": "D02", "group": "rank", "name": "В потоке", "description": "Выиграть 3 рейтинговых боя подряд за сезон", "condition": "best_rated_streak", "target": 3, "version": 1, "reward_id": "achievement_d02" },
+    { "id": "D03", "group": "rank", "name": "Разгон", "description": "Выиграть 5 рейтинговых боя подряд за сезон", "condition": "best_rated_streak", "target": 5, "version": 1, "reward_id": "achievement_d03", "bonus_reward_id": "frame_momentum" },
+    { "id": "D04", "group": "rank", "name": "Выше прогнозов", "description": "Победить соперника с исходным Elo на 150+ выше", "condition": "underdog_wins", "target": 1, "version": 1, "reward_id": "achievement_d04" },
+    { "id": "D05", "group": "rank", "name": "Золотая сборка", "description": "Достичь Золота или выше после калибровки", "condition": "gold_or_above", "target": 1, "version": 1, "reward_id": "achievement_d05" },
+    { "id": "D06", "group": "rank", "name": "Архитектор", "description": "Достичь лиги Архитектор после калибровки", "condition": "architect_league", "target": 1, "version": 1, "reward_id": "achievement_d06", "bonus_reward_id": "title_architect" }
+  ],
+  "rewards": {
+    "title_default": { "slot": "title", "name": "Новичок", "preview": "title" },
+    "frame_default": { "slot": "avatar_frame", "name": "Базовая рамка", "preview": "frame" },
+    "back_default": { "slot": "card_back", "name": "Базовая рубашка", "preview": "back" },
+    "badge_default": { "slot": "badge", "name": "Без значка", "preview": "badge" },
+    "badge_first_launch": { "slot": "badge", "name": "Первый запуск", "preview": "badge" },
+    "back_grid": { "slot": "card_back", "name": "Сетка", "preview": "back" },
+    "frame_azure": { "slot": "avatar_frame", "name": "Лазурь", "preview": "frame" },
+    "title_engineer": { "slot": "title", "name": "Инженер", "preview": "title" },
+    "back_contour": { "slot": "card_back", "name": "Контур", "preview": "back" },
+    "frame_pulsar": { "slot": "avatar_frame", "name": "Пульсар", "preview": "frame" },
+    "badge_synthesis": { "slot": "badge", "name": "Синтез", "preview": "badge" },
+    "back_quasar": { "slot": "card_back", "name": "Квазар", "preview": "back" },
+    "title_world_creator": { "slot": "title", "name": "Создатель миров", "preview": "title" },
+    "title_duelist": { "slot": "title", "name": "Дуэлянт", "preview": "title" },
+    "frame_veteran": { "slot": "avatar_frame", "name": "Ветеран", "preview": "frame" },
+    "title_strategist": { "slot": "title", "name": "Стратег", "preview": "title" },
+    "back_reversal": { "slot": "card_back", "name": "Реверс", "preview": "back" },
+    "back_stack": { "slot": "card_back", "name": "Стек", "preview": "back" },
+    "title_researcher": { "slot": "title", "name": "Исследователь", "preview": "title" },
+    "frame_momentum": { "slot": "avatar_frame", "name": "Разгон", "preview": "frame" },
+    "title_architect": { "slot": "title", "name": "Архитектор", "preview": "title" },
+    "achievement_a01": { "slot": "badge", "name": "Первый запуск арены", "preview": "badge" },
+    "achievement_a02": { "slot": "badge", "name": "Контакт", "preview": "badge" },
+    "achievement_a03": { "slot": "badge", "name": "Дуэлянт", "preview": "badge" },
+    "achievement_a04": { "slot": "badge", "name": "На связи", "preview": "badge" },
+    "achievement_a05": { "slot": "badge", "name": "Ветеран", "preview": "badge" },
+    "achievement_a06": { "slot": "badge", "name": "Сотня побед", "preview": "badge" },
+    "achievement_b01": { "slot": "badge", "name": "На грани", "preview": "badge" },
+    "achievement_b02": { "slot": "badge", "name": "Возвращение", "preview": "badge" },
+    "achievement_b03": { "slot": "badge", "name": "Точный расчёт", "preview": "badge" },
+    "achievement_b04": { "slot": "badge", "name": "Чистый код", "preview": "badge" },
+    "achievement_b05": { "slot": "badge", "name": "Комбинация", "preview": "badge" },
+    "achievement_b06": { "slot": "badge", "name": "Каскад", "preview": "badge" },
+    "achievement_c01": { "slot": "badge", "name": "Модель загружена", "preview": "badge" },
+    "achievement_c02": { "slot": "badge", "name": "Подключение", "preview": "badge" },
+    "achievement_c03": { "slot": "badge", "name": "Мастер навыков", "preview": "badge" },
+    "achievement_c04": { "slot": "badge", "name": "Делегирование", "preview": "badge" },
+    "achievement_c05": { "slot": "badge", "name": "Полный стек", "preview": "badge" },
+    "achievement_c06": { "slot": "badge", "name": "Исследователь", "preview": "badge" },
+    "achievement_d01": { "slot": "badge", "name": "Калибровка", "preview": "badge" },
+    "achievement_d02": { "slot": "badge", "name": "В потоке", "preview": "badge" },
+    "achievement_d03": { "slot": "badge", "name": "Разгон", "preview": "badge" },
+    "achievement_d04": { "slot": "badge", "name": "Выше прогнозов", "preview": "badge" },
+    "achievement_d05": { "slot": "badge", "name": "Золотая сборка", "preview": "badge" },
+    "achievement_d06": { "slot": "badge", "name": "Архитектор", "preview": "badge" },
+    "void_ascension_badge_spark": { "slot": "badge", "name": "Искра", "preview": "badge" },
+    "void_ascension_title_operator": { "slot": "title", "name": "Оператор пустоты", "preview": "title" },
+    "void_ascension_back_orbit": { "slot": "card_back", "name": "Орбита", "preview": "back" },
+    "void_ascension_frame_flow": { "slot": "avatar_frame", "name": "Поток", "preview": "frame" },
+    "void_ascension_badge_nebula": { "slot": "badge", "name": "Туманность", "preview": "badge" },
+    "void_ascension_back_eclipse": { "slot": "card_back", "name": "Затмение", "preview": "back" },
+    "void_ascension_title_guide": { "slot": "title", "name": "Проводник", "preview": "title" },
+    "void_ascension_frame_horizon": { "slot": "avatar_frame", "name": "Горизонт событий", "preview": "frame" },
+    "void_ascension_frame_bronze": { "slot": "avatar_frame", "name": "Рамка Бронзы", "preview": "frame" },
+    "void_ascension_frame_silver": { "slot": "avatar_frame", "name": "Рамка Серебра", "preview": "frame" },
+    "void_ascension_frame_gold": { "slot": "avatar_frame", "name": "Рамка Золота", "preview": "frame" },
+    "void_ascension_frame_platinum": { "slot": "avatar_frame", "name": "Рамка Платины", "preview": "frame" },
+    "void_ascension_frame_diamond": { "slot": "avatar_frame", "name": "Рамка Алмаза", "preview": "frame" },
+    "void_ascension_frame_architect": { "slot": "avatar_frame", "name": "Рамка Архитектора", "preview": "frame" },
+    "void_ascension_medal_first": { "slot": "badge", "name": "Медаль чемпиона сезона", "preview": "medal" },
+    "void_ascension_medal_second": { "slot": "badge", "name": "Серебряная медаль сезона", "preview": "medal" },
+    "void_ascension_medal_third": { "slot": "badge", "name": "Бронзовая медаль сезона", "preview": "medal" }
+  }
+}

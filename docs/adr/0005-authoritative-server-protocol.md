@@ -27,8 +27,10 @@
 | `hello` | `player_id`, `token` | идентификация; token — секрет пересоединения |
 | `queue_join` | — | встать в очередь матчмейкинга |
 | `queue_leave` | — | покинуть очередь |
-| `intent` | `match_id`, `seq_expected`, `action` | игровое действие |
+| `play_bot` | `deck?`, `bot_difficulty?` | создать матч против бота; уровень `basic` (по умолчанию) или `normal`, неизвестный уровень отклоняется `bad_bot_difficulty` |
+| `intent` | `match_id`, `seq_expected`, `action`, `intent_id?` | игровое действие |
 | `rejoin` | `match_id`, `last_seq` | переподключение к матчу |
+| `profile` | — | собственный профиль текущей сессии |
 | `ping` | — | keepalive |
 
 `action` — одно из:
@@ -42,24 +44,39 @@
 
 | type | поля | смысл |
 |---|---|---|
-| `welcome` | `player_id`, `rating` | сессия установлена |
+| `welcome` | `player_id`, `rating`, `active_matches` | сессия установлена; для активной игры с ботом `active_matches[].opponent_label` содержит уровень |
 | `queued` | `position` | в очереди |
-| `match_found` | `match_id`, `seat`, `opponent` (имя+рейтинг) | матч создан |
-| `state` | `seq`, `view` | санитизированное состояние (полное) |
+| `match_found` | `match_id`, `seat`, `opponent` (имя+рейтинг; для бота также `difficulty` и `label`) | матч создан |
+| `state` | `seq`, `view`, `duplicate?`, `events?` | санитизированное состояние (полное); `events` — только новые публичные метаданные для визуальных откликов |
 | `event` | `seq`, `kind`, `payload` | атомарное изменение (компактная дельта) |
+| `profile` | `player_id`, `stats`, `record`, `matches` | рейтинг, сохранённые W/L/D и до восьми последних матчей текущего игрока |
 | `intent_rejected` | `seq_expected`, `code`, `message` | отказ, состояние не изменилось |
 | `game_over` | `winner_seat | null`, `reason`, `new_ratings` | конец матча |
 | `error` | `code`, `message` | протокольная ошибка (не игровая) |
 
-Коды отказов: `not_your_turn`, `rule_violation`, `bad_target`,
-`stale_seq`, `not_in_match`, `match_over`.
+Запрос `profile` не принимает `player_id`: сервер использует только идентификатор
+авторитетной WS-сессии, поэтому подмена поля не даёт доступа к чужому профилю.
+`stats` содержит `rating`, `games`, `wins` из `players`; `record` — `games`, `wins`,
+`losses`, `draws` только по durable `match_results`. Элементы `matches` содержат
+`match_id`, `opponent`, `mode`, `result`, `finished_at`; внутренний `response`
+результата матча в профиль не попадает.
 
-### seq и гонки
+Коды отказов: `not_your_turn`, `rule_violation`, `bad_target`, `bad_action`,
+`stale_seq`, `not_in_match`, `match_over`, `intent_conflict`.
+
+### seq, intent_id и гонки
 
 У матча единый счётчик `seq`. В `intent.seq_expected` клиент указывает
-последний известный ему `seq`; расхождение → `intent_rejected(stale_seq)` +
-свежий `state`. Это делает повторную доставку Intent безопасной
-(идемпотентность по seq) и защищает от двойного хода.
+последний известный ему `seq`; расхождение → `intent_rejected(stale_seq)`.
+Это защищает от двойного хода, но само по себе не возвращает результат Intent,
+чей ответ был потерян.
+
+Для этого добавлен необязательный `intent_id` (1–128 видимых ASCII-символов),
+уникальный в пределах места игрока. Повтор принятого `(seat, intent_id,
+seq_expected, action)` возвращает актуальный `state` с `duplicate: true`, не
+создаёт событие, не сохраняет матч повторно и не начисляет результат повторно.
+Тот же `intent_id` с другим запросом отклоняется как `intent_conflict` без
+изменения состояния. Клиенты без `intent_id` сохраняют прежнюю защиту по `seq`.
 
 ## 3. Санитизация состояния
 
@@ -69,14 +86,40 @@
 - всё остальное (стол, HP, мана, чей ход) — открыто.
 Сервер никогда не сериализует чужую руку в сторону клиента (в т.ч. в `event`).
 
+### Публичные метаданные визуальных откликов
+
+Incremental `state` может содержать `events` — публичные записи только о новых
+`play_card` и `attack`: `{seq, actor, kind}`, плюс `card_id` для розыгрыша либо
+`attacker_id` и публичный `target` для атаки. В них нет `engine_log`, карт добора,
+чужой руки или колоды. Цель заклинания клиент восстанавливает из разницы двух
+санитизированных view.
+
+Первый state после создания матча, `rejoin`, `duplicate` и повтор с неинкрементальным
+`seq` обрабатываются как snapshot и не запускают анимации. После restore курсор
+визуальных событий начинается с текущего `seq`: старая история не отправляется как
+новая. Эти метаданные ephemeral: они не входят в GameState, snapshot, event_log и
+replay-хеш и не меняют результат применённого Intent.
+
 ## 4. Журнал событий, снапшоты, реконнект
 
-- На матч ведётся `event_log: [(seq, kind, payload, view_a, view_b)]` в памяти
-  + зеркало в аудит-файл (NDJSON, `data/audit/match_<id>.ndjson`).
-- `rejoin(last_seq)`: если `last_seq >= первого доступного seq` — шлём
-  недостающие `event`; иначе (или если событий > 200) — полный `state`.
-- Таймаут броска: 90 секунд без коннекта → техническое поражение
-  (настраивается; в хаос-тестах отключён).
+- На матч ведётся `event_log` записей `{seq, kind, payload}` в памяти + зеркало
+  в аудит-файл (NDJSON, `data/audit/match_<id>.ndjson`).
+- `rejoin(last_seq)` возвращает полный санитизированный `state`; `last_seq`
+  фиксируется в аудите. Если активен бот, после rejoin возобновляется ровно
+  один серверный цикл его хода.
+- Незавершённый матч сохраняется в `data/matches/match_<id>.json` в формате
+  snapshot v2. Запись: temp file → `flush`/`fsync` → прежний primary в
+  `.json.bak` → atomic replace → directory fsync там, где ОС поддерживает.
+- Выбор политики бота сохраняется отдельно в `data/matches/match_<id>.bot.json`:
+  `{"bot_difficulty": "basic"|"normal"}`. Sidecar не входит в snapshot и не
+  влияет на replay-хеш. Матч без sidecar восстанавливается как `basic`; после
+  завершения sidecar удаляется. Seed `normal` выводится из seed матча, seat и
+  seq, поэтому RNG бота отдельно не сериализуется и RNG движка не расходуется.
+- При загрузке сервер пробует primary, затем backup, включая случай, когда
+  остался только backup. В ошибку загрузки попадают только имя файла и класс
+  ошибки, без содержимого снапшота, игроков, токенов, действий и RNG.
+- Клиентский `snapshot` не является сообщением протокола и получает `bad_type`:
+  авторитетное состояние существует только на сервере.
 
 ## 5. Матчмейкинг и рейтинг
 
@@ -110,5 +153,78 @@ Engine по тем же Intent даёт то же состояние — seed м
 ## 8. Что сознательно НЕ входит в W4
 
 - TLS/аутентификация по паролю (token достаточен для локальной игры);
-- персистентность матчей в БД (матч живёт в памяти, аудит на диске);
+- персистентность матчей в БД (для рестарта используются файловые snapshot v2,
+  в рабочей памяти остаётся авторитетный `Match`);
 - наблюдатели, чат, паузы. Отдельные ADR по мере надобности.
+
+
+## 9. Прогрессия и личный кабинет (2026-12)
+
+Старые `hello`, `match_found`, `game_over`, `new_ratings`, `stats` и запрос `profile`
+сохранены. Неизвестные поля игнорируются. `welcome.capabilities` сообщает
+`profile_v1`; при включённом `DECARD_PROGRESSION=1` добавляется `progression_v1`.
+Клиент может прислать свой список `hello.capabilities`, но это не меняет права и не
+включает серверный флаг. Все новые ответы повторяют опциональный ASCII `request_id`
+(1–128 видимых символов): клиент отбрасывает ответ с чужим или устаревшим ID.
+
+| Запрос | Ответ | Содержимое |
+|---|---|---|
+| `profile_get` | `profile` | прежние `stats/record/matches`, уровень и XP, сезонный Elo/лига/пик/калибровка, статистика режимов, экипировка и три закреплённые цели |
+| `season_get` | `season` | `server_time`, UTC-даты и состояние сезона, шкала, следующий предмет, задания, лиги и остаток награждаемых бот-боёв |
+| `leaderboard_get` | `leaderboard` | `season_id?`, `league?`, `query?`, `cursor=0`, `limit<=50`; строки, следующий cursor, собственное место и соседи |
+| `achievements_get` | `achievements` | версия каталога, 24 условия, прогресс, цель и `opened_at`, pins |
+| `achievement_pin` / `achievement_unpin` | `achievement_pin_updated` | ID достижения и слот 0–2 / только слот для снятия |
+| `inventory_get` | `inventory` | только предметы владельца и экипировка |
+| `equip_item` | `inventory` | `slot`, `item_id`; `item_id: null` возвращает стандартный предмет |
+| `history_get` | `history` | `cursor=0`, `limit=20` (до 50); итоги, причина, публичный соперник и раздельные личные начисления |
+| `notifications_get` | `notifications` | непрочитанные результаты и сезонные события с постраничной загрузкой |
+| `notifications_ack` | `notifications_ack` | `notification_ids`: 1–100 существующих собственных ID; повтор безопасен |
+
+Запросы не принимают получателя награды: переданный клиентом `player_id` игнорируется,
+а владелец определяется из `Server.sessions[ws]`. В публичной таблице и истории используются
+только `public_id/public_name`; логины, токены, колоды, пути и конфигурации не сериализуются.
+`game_over.progression` содержит только личный результат адресата, стабильный
+`calculation_id = result:<match_id>:<player_id>`, значения до/после, XP, сезонные очки,
+разбивку базовых выплат и бонусов, задания, достижения и предметы. Тот же объект хранится
+в `participant_results.response` и доступен повторно через историю и уведомление
+`match:<match_id>`; чтение не выполняет начислений.
+
+При обрыве после матча клиент показывает «Результат уточняется», после восстановления
+запрашивает `notifications_get` и/или `history_get`, а не вычисляет победу или баланс локально.
+`notifications_ack` меняет только `acked_at`: предмет остаётся в инвентаре, уведомление
+исчезает из непрочитанных. Автономный HTML не получает сетевой рейтинг и обязан обозначать
+локальный профиль; сервер никогда не наполняет таблицу вымышленными именами.
+
+Ошибки используют прежнее `{"type":"error","code","message"}` и повторяют `request_id`:
+`unknown_season`, `unknown_league`, `bad_cursor`, `bad_limit`, `bad_query`,
+`unknown_achievement`, `bad_pin_slot`, `unknown_slot`, `wrong_slot`, `not_owned`,
+`bad_notification_ids`, `unknown_notification`, `bad_request_id`.
+
+### Проверенные сериализованные примеры
+
+Запрос и ответ установления сессии (дополнительные поля старого клиента сохраняются):
+
+```json
+{"type":"hello","player_id":"old","token":"t","capabilities":["progression_v1"],"unknown":{"x":1}}
+{"type":"welcome","player_id":"old","rating":1000.0,"games":0,"wins":0,"active_matches":[],"capabilities":["profile_v1","progression_v1"]}
+```
+
+Пустая страница таблицы — реальный ответ временной БД из `test_profile_protocol.py`:
+
+```json
+{"type":"leaderboard_get","season_id":"void_ascension","cursor":0,"limit":50,"query":"нет такого"}
+{"type":"leaderboard","season_id":"void_ascension","rows":[],"next_cursor":null,"total":0,"own":null,"neighbors":[],"tie_rule":"exact_elo_desc,wins_desc,rating_changed_at_asc,public_id_asc"}
+```
+
+Подтверждение пропущенного итога и ошибка несуществующего сезона:
+
+```json
+{"type":"notifications_ack","notification_ids":["match:missed"],"request_id":"a1"}
+{"type":"notifications_ack","acked":["match:missed"],"request_id":"a1"}
+{"type":"season_get","season_id":"missing","request_id":"s2"}
+{"type":"error","code":"unknown_season","message":"неизвестный сезон: missing","request_id":"s2"}
+```
+
+Проверки: `server/tests/test_profile_protocol.py` (старая/новая hello, изоляция двух
+`game_over`, повторный пропущенный итог, пустые и неверные страницы, владение предметами,
+три pins, request_id) и прежний `test_ws_integration.py` (полный бой старого клиента).
