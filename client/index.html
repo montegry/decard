@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decard — AI Card Arena</title>
+<link rel="icon" href="assets/ui/UI-003.webp" type="image/webp">
 <link rel="stylesheet" href="style.css?v=37">
-<link rel="stylesheet" href="visual.css?v=9">
+<link rel="stylesheet" href="visual.css?v=10">
 <link rel="stylesheet" href="progression.css?v=2">
 </head>
 <body>
@@ -35,6 +36,21 @@
                autocomplete="current-password" minlength="6" maxlength="128"
                placeholder="••••••••" required>
       </label>
+      <label for="authServerSelect">Игровой сервер
+        <select id="authServerSelect" name="server">
+          <option value="">Локальный (этот компьютер)</option>
+          <option value="186.246.61.123:8765">Альфа-сервер</option>
+          <option value="custom">Свой сервер…</option>
+        </select>
+      </label>
+      <label id="authServerAddrLabel" for="authServerAddr" hidden>Адрес сервера
+        <input id="authServerAddr" name="server_address" type="text"
+               autocomplete="off" inputmode="url" spellcheck="false" maxlength="300"
+               placeholder="192.168.1.50:8765">
+      </label>
+      <div id="authServerHint" class="auth-server-hint">
+        Для своего сервера укажите host:port, ws:// или wss:// адрес.
+      </div>
       <button id="authSubmit" class="btn-primary" type="submit">Войти</button>
       <div id="authMsg" role="status"></div>
       <div class="auth-note">Логин: 3–24 латинских символа, цифры, _ . -<br>
@@ -93,15 +109,6 @@
         </div>
         <div class="arena-setup-grid">
           <div class="lobby-panel">
-            <label class="server-label">Сервер
-              <select id="serverSelect">
-                <option value="">Локальный (этот компьютер)</option>
-                <option value="186.246.61.123:8765">Альфа-сервер</option>
-                <option value="custom">Свой сервер…</option>
-              </select>
-            </label>
-            <input id="serverAddr" class="server-custom" placeholder="host:port"
-                   title="host:port игрового сервера" hidden>
             <label class="server-label bot-difficulty">Сложность бота
               <select id="botDifficulty">
                 <option value="basic">Базовый</option>
@@ -513,6 +520,6 @@
 <script src="audio.js?v=1"></script>
 <script src="journal.js?v=1"></script>
 <script src="progression.js?v=1"></script>
-<script src="client.js?v=44"></script>
+<script src="client.js?v=45"></script>
 </body>
 </html>

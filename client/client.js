@@ -60,7 +60,7 @@ console.error = (...args) => {
 // Хост: localhost → всегда IPv4 127.0.0.1 (резолв ::1 непредсказуем).
 const _wsParam = new URLSearchParams(location.search).get("ws");
 if (_wsParam) localStorage.setItem("agentcards_ws", _wsParam);
-// Удалённый игровой сервер (альфа v1.0): ?server=host:port или поле в лобби.
+// Удалённый игровой сервер: ?server=host:port или поле на экране входа.
 // Пусто — локальный режим с автоподбором порта.
 const _srvParam = new URLSearchParams(location.search).get("server");
 if (_srvParam) localStorage.setItem("agentcards_server", _srvParam);
@@ -1011,6 +1011,91 @@ let pendingGameMessage = null;
 let deckHosts = [];
 let selectedDeckHost = localStorage.getItem("agentcards_deck_host") || "";
 
+const AUTH_SERVER_ALPHA = "186.246.61.123:8765";
+
+function normalizeServerAddress(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  if (/\s/.test(raw)) throw new Error("Адрес сервера не должен содержать пробелы");
+  const candidate = /^[a-z][a-z\d+.-]*:\/\//i.test(raw) ? raw : `ws://${raw}`;
+  let parsed;
+  try { parsed = new URL(candidate); }
+  catch (error) {
+    throw new Error("Неверный адрес. Пример: 192.168.1.50:8765");
+  }
+  if (!["ws:", "wss:"].includes(parsed.protocol))
+    throw new Error("Используйте host:port, ws:// или wss:// адрес");
+  if (!parsed.hostname || parsed.username || parsed.password
+      || parsed.search || parsed.hash)
+    throw new Error("Адрес должен содержать только сервер и необязательный путь WS");
+  const pathname = parsed.pathname === "/" ? "" : parsed.pathname.replace(/\/+$/, "");
+  return `${parsed.protocol}//${parsed.host}${pathname}`;
+}
+
+function syncAuthServerFields() {
+  const custom = $("authServerSelect").value === "custom";
+  $("authServerAddrLabel").hidden = !custom;
+  $("authServerAddr").required = custom;
+  const selected = $("authServerSelect").value;
+  $("authServerHint").textContent = custom
+    ? "Введите host:port, ws:// или wss:// адрес своего сервера."
+    : (selected ? `Подключение к альфа-серверу: ${AUTH_SERVER_ALPHA}.`
+      : "Локальный сервер: автоподбор порта 8765–8768.");
+}
+
+function initAuthServerControls() {
+  const stored = localStorage.getItem("agentcards_server") || "";
+  $("authServerSelect").value = !stored ? ""
+    : (stored === AUTH_SERVER_ALPHA ? stored : "custom");
+  $("authServerAddr").value = $("authServerSelect").value === "custom" ? stored : "";
+  syncAuthServerFields();
+  $("authServerSelect").onchange = () => {
+    syncAuthServerFields();
+    $("authMsg").textContent = "";
+    if ($("authServerSelect").value === "custom") $("authServerAddr").focus();
+  };
+}
+
+function readAuthServerSelection() {
+  const selected = $("authServerSelect").value;
+  if (selected !== "custom") return selected;
+  if (!$("authServerAddr").value.trim())
+    throw new Error("Укажите адрес сервера, например 192.168.1.50:8765");
+  return normalizeServerAddress($("authServerAddr").value);
+}
+
+function submitAuth(event) {
+  event.preventDefault();
+  if (authBusy) return;
+  let nextServer;
+  try { nextServer = readAuthServerSelection(); }
+  catch (error) {
+    $("authMsg").textContent = error.message;
+    if ($("authServerSelect").value === "custom") $("authServerAddr").focus();
+    return;
+  }
+  const previousServer = localStorage.getItem("agentcards_server") || "";
+  if (nextServer) localStorage.setItem("agentcards_server", nextServer);
+  else localStorage.removeItem("agentcards_server");
+  if ($("authServerSelect").value === "custom")
+    $("authServerAddr").value = nextServer;
+  wsPortIndex = 0;
+  if (previousServer !== nextServer && ws) {
+    const old = ws;
+    ws = null;
+    try { old.close(); } catch (error) {}
+  }
+  const login = $("authLogin").value.trim();
+  const password = $("authPassword").value;
+  authCredentials = { login, password };
+  pendingAuth = { type: authMode, login, password };
+  authBusy = true;
+  $("authSubmit").disabled = true;
+  $("authMsg").textContent = authMode === "login" ? "Входим…" : "Создаём аккаунт…";
+  if (ws && ws.readyState === 1) send(pendingAuth);
+  else connect();
+}
+
 function setAuthMode(mode) {
   authMode = mode;
   const login = mode === "login";
@@ -1057,6 +1142,16 @@ function showLobby(refreshDecks = false) {
 }
 
 // ---------------------------------------------------------------- подключение
+function failManualAuth(target) {
+  if (!pendingAuth) return false;
+  pendingAuth = null;
+  authBusy = false;
+  $("authSubmit").disabled = false;
+  $("authMsg").textContent =
+    `Сервер недоступен: ${target}. Проверьте адрес, порт и запуск сервера.`;
+  return true;
+}
+
 function connect() {
   clearTimeout(reconnectTimer);
   if (!session && !pendingAuth) return;
@@ -1070,7 +1165,7 @@ function connect() {
   try { socket = new WebSocket(target); }
   catch (error) {
     clientLog("error", "websocket", `Не удалось открыть ${safeTarget}`, error);
-    reconnectTimer = setTimeout(connect, 3000);
+    if (!failManualAuth(safeTarget)) reconnectTimer = setTimeout(connect, 3000);
     return;
   }
   ws = socket;
@@ -1098,8 +1193,13 @@ function connect() {
       `Соединение закрыто: ${safeTarget}; code=${event.code}; reason=${cleanLogText(event.reason, 300)}`);
     $("conn").textContent = "offline"; $("conn").classList.remove("on");
     setQueueUI(false);
+    let nextLocalCandidate = false;
     if (!wsGreeted && !localStorage.getItem("agentcards_server")
-        && wsPortIndex < WS_CANDIDATES.length - 1) wsPortIndex++;
+        && wsPortIndex < WS_CANDIDATES.length - 1) {
+      wsPortIndex++;
+      nextLocalCandidate = true;
+    }
+    if (!wsGreeted && !nextLocalCandidate) failManualAuth(safeTarget);
     if (session || pendingAuth)
       reconnectTimer = setTimeout(connect, 1200);  // авто-реконнект (ADR-0005)
   };
@@ -1727,20 +1827,8 @@ async function init() {
   $("authRegisterTab").onclick = () => setAuthMode("register");
   $("btnDiagnostics").onclick = collectDiagnostics;
   $("btnAuthDiagnostics").onclick = collectDiagnostics;
-  $("authForm").onsubmit = (e) => {
-    e.preventDefault();
-    if (authBusy) return;
-    const login = $("authLogin").value.trim();
-    const password = $("authPassword").value;
-    authCredentials = { login, password };
-    pendingAuth = { type: authMode, login, password };
-    authBusy = true;
-    $("authSubmit").disabled = true;
-    $("authMsg").textContent = authMode === "login"
-      ? "Входим…" : "Создаём аккаунт…";
-    if (ws && ws.readyState === 1) send(pendingAuth);
-    else connect();
-  };
+  initAuthServerControls();
+  $("authForm").onsubmit = submitAuth;
   $("btnLogout").onclick = () => {
     if (session) send({ type: "logout", token: session.token });
     const old = ws;
@@ -1751,30 +1839,6 @@ async function init() {
     match = null;
     showAuth("Вы вышли из аккаунта");
   };
-
-  const srv = $("serverAddr"), srvSelect = $("serverSelect");
-  const storedServer = localStorage.getItem("agentcards_server") || "";
-  srvSelect.value = !storedServer ? "" :
-    (storedServer === "186.246.61.123:8765" ? storedServer : "custom");
-  srv.hidden = srvSelect.value !== "custom";
-  srv.value = srvSelect.value === "custom" ? storedServer : "";
-  const applyServer = (value) => {
-    if (value) localStorage.setItem("agentcards_server", value);
-    else localStorage.removeItem("agentcards_server");
-    wsPortIndex = 0;
-    $("lobbyMsg").textContent = "подключаемся к серверу…";
-    try { if (ws) ws.close(); } catch (e) {}
-    if (session || pendingAuth) connect();
-  };
-  srvSelect.onchange = () => {
-    srv.hidden = srvSelect.value !== "custom";
-    if (srvSelect.value === "custom") { srv.focus(); return; }
-    applyServer(srvSelect.value);
-  };
-  srv.addEventListener("change", () => {
-    const value = srv.value.trim();
-    if (value) applyServer(value);
-  });
 
   $("btnRescan").onclick = async () => {
     $("btnRescan").disabled = true;

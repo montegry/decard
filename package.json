@@ -1,7 +1,7 @@
 {
   "name": "decard",
   "private": true,
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Decard — карточная игра из реального окружения агента",
   "scripts": {
     "dev": "python dev_server.py"

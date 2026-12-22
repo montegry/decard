@@ -35,7 +35,7 @@ if ($foundHosts.Count) {
 
 # --- адрес игрового сервера ---
 if (-not $ServerAddr) {
-    $ServerAddr = Read-Host "Адрес игрового сервера host:port (Enter — указать позже в лобби)"
+    $ServerAddr = Read-Host "Адрес игрового сервера host:port (Enter — указать на экране входа)"
 }
 
 # --- Python 3.11+ ---
@@ -110,5 +110,5 @@ $lnk.Save()
 Write-Host ""
 Write-Host "Готово! Ярлык 'Decard' на рабочем столе." -ForegroundColor Green
 if ($ServerAddr) { Write-Host "Игровой сервер: $ServerAddr" }
-Write-Host "Колоду любого обнаруженного агента и сервер можно сменить в лобби."
+Write-Host "Колоду можно сменить в лобби, сервер — на экране входа после выхода из аккаунта."
 Write-Host "Удаление: uninstall.ps1"

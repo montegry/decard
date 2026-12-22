@@ -9,7 +9,7 @@
   * /api/stats      — статистика игрока (если есть локальная БД).
 
 Игрового WS здесь НЕТ: клиент подключается к удалённому авторитетному
-серверу (адрес задаётся в лобби или --server) и шлёт ему свою колоду;
+серверу (адрес задаётся на экране входа или через --server) и шлёт ему свою колоду;
 сервер перепроверяет её (server/deckcheck.py).
 
 Запуск: python client_agent.py [--port 7100] [--server host:8765]
@@ -333,7 +333,7 @@ def start_server(host: str = "127.0.0.1", port: int = 7100,
     logger = setup_client_logging(DATA_DIR)
     State.server_addr = server_addr
     logger.info("client_starting host=%s port=%d server=%s",
-                host, port, server_addr or "выбирается в лобби")
+                host, port, server_addr or "выбирается на экране входа")
     base_catalog = Catalog.load(ROOT / "data" / "card_catalog.json")
     State.catalog = catalog_with_generics(base_catalog)
     (DATA_DIR / "db").mkdir(parents=True, exist_ok=True)
@@ -369,7 +369,7 @@ def start_server(host: str = "127.0.0.1", port: int = 7100,
     handler = functools.partial(Handler, directory=str(ROOT))
     httpd = ThreadingHTTPServer((host, port), handler)
     logger.info("client_listening url=http://%s:%d/ server=%s",
-                host, port, server_addr or "выбирается в лобби")
+                host, port, server_addr or "выбирается на экране входа")
     return httpd, port
 
 
@@ -379,7 +379,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=7100)
     ap.add_argument("--server", default="",
                     help="адрес игрового сервера host:port "
-                         "(пусто — выбирается в лобби)")
+                         "(пусто — выбирается на экране входа)")
     ap.add_argument("--no-scan", action="store_true",
                     help="не сканировать окружение при старте (только кэш)")
     ap.add_argument("--diagnostics", action="store_true",
