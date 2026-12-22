@@ -125,6 +125,13 @@ async def browser_run(ws_port: int, http_port: int) -> dict:
             await cdp.navigate(url)
             await cdp.wait("document.getElementById('authServerSelect') && !document.getElementById('auth').hidden")
             await cdp.wait("typeof submitAuth === 'function' && authForm.onsubmit === submitAuth")
+            report["checks"]["auth_boosty_link"] = await cdp.evaluate("""(() => {
+              const a = document.getElementById('btnAuthBoosty');
+              return Boolean(a && a.href === 'https://boosty.to/decardai?share=author_onboarding_link' &&
+                a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer') &&
+                a.getBoundingClientRect().height >= 44);
+            })()""")
+            assert report["checks"]["auth_boosty_link"]
 
             # Неверная схема отклоняется до создания сетевого подключения.
             await cdp.evaluate(f"""(() => {{
@@ -147,6 +154,16 @@ async def browser_run(ws_port: int, http_port: int) -> dict:
             assert report["checks"]["registered_on_entered_server"] == f"ws://127.0.0.1:{ws_port}"
             report["checks"]["server_controls_removed_from_lobby"] = await cdp.evaluate(
                 "!document.getElementById('serverSelect') && !document.getElementById('serverAddr')")
+            report["checks"]["lobby_boosty_link"] = await cdp.evaluate("""(() => {
+              const a = document.getElementById('btnLobbyBoosty');
+              return Boolean(a && a.href === 'https://boosty.to/decardai?share=author_onboarding_link' &&
+                a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer') &&
+                a.getBoundingClientRect().height >= 44 && !a.closest('.hero-actions'));
+            })()""")
+            assert report["checks"]["lobby_boosty_link"]
+            await cdp.capture(OUTPUT / "boosty-lobby-1440.png")
+            report["screenshots"].append("boosty-lobby-1440.png")
+            report["layouts"].append(await cdp.layout("boosty-lobby-1440"))
 
             # Выход возвращает форму с сохранённым адресом; две ключевые ширины.
             await cdp.evaluate("btnLogout.click(); true")
@@ -160,7 +177,7 @@ async def browser_run(ws_port: int, http_port: int) -> dict:
             report["screenshots"].append("auth-custom-390.png")
             report["layouts"].append(await cdp.layout("auth-custom-390"))
             report["checks"]["mobile_targets"] = await cdp.evaluate("""(() => {
-              const ids = ['authServerSelect', 'authServerAddr', 'authSubmit'];
+              const ids = ['authServerSelect', 'authServerAddr', 'authSubmit', 'btnAuthBoosty'];
               return ids.map(id => ({id, height:authServerSelect.ownerDocument.getElementById(id)
                 .getBoundingClientRect().height}));
             })()""")
@@ -179,6 +196,13 @@ async def browser_run(ws_port: int, http_port: int) -> dict:
             }})()""")
             await cdp.wait(f"session && session.playerId === {json.dumps(PLAYER)} && !lobby.hidden")
             report["checks"]["login_after_reload"] = True
+            await cdp.viewport(390, 844)
+            report["checks"]["mobile_lobby_boosty_height"] = await cdp.evaluate(
+                "btnLobbyBoosty.getBoundingClientRect().height")
+            assert report["checks"]["mobile_lobby_boosty_height"] >= 44
+            await cdp.capture(OUTPUT / "boosty-lobby-390.png")
+            report["screenshots"].append("boosty-lobby-390.png")
+            report["layouts"].append(await cdp.layout("boosty-lobby-390"))
 
             layout_errors = []
             for layout in report["layouts"]:

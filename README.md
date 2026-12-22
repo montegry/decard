@@ -2,7 +2,7 @@
 
 **Decard — коллекционная карточная игра, в которой колода собирается из реального AI-окружения игрока.** Установленные модели, MCP-серверы, субагенты и навыки становятся картами. Можно играть против бота или другого игрока, изучать каталог инструментов и настраивать колоду отдельно для каждого обнаруженного агента.
 
-Версия **1.0.9** — альфа-сборка Decard с обновлённым интерфейсом, автономным Windows-клиентом, звуками и улучшенной читаемостью боевого стола.
+Версия **1.0.10** — альфа-сборка Decard с обновлённым интерфейсом, автономным Windows-клиентом, звуками и улучшенной читаемостью боевого стола.
 
 ![Игровой стол Decard](docs/screenshots/03-game-table.png)
 
@@ -64,7 +64,7 @@ Presentation-слой находится в `client/visual.css`; разметк�
 
 ### Windows 10/11
 
-1. Скачайте `Decard-Setup-1.0.9.exe` из релиза.
+1. Скачайте `Decard-Setup-1.0.10.exe` из релиза.
 2. Запустите установщик. Права администратора не требуются.
 3. После установки откройте **Decard** через ярлык на рабочем столе или в меню «Пуск».
 4. На экране входа или регистрации выберите сервер, затем войдите в аккаунт. Колода выбирается уже в лобби.
@@ -78,7 +78,7 @@ Presentation-слой находится в `client/visual.css`; разметк�
 Требуется Python 3.10+.
 
 ```bash
-tar xzf decard-client-linux-1.0.9.tar.gz
+tar xzf decard-client-linux-1.0.10.tar.gz
 cd decard
 bash install.sh
 ~/.local/share/decard/decard.sh
@@ -126,7 +126,7 @@ python client_agent.py --port 7100 --server 127.0.0.1:8765
 уже включены в серверный архив: интернет во время установки не нужен.
 
 ```bash
-sudo tar -xzf decard-server-1.0.9.tar.gz
+sudo tar -xzf decard-server-1.0.10.tar.gz
 sudo chown -R "$USER:$(id -gn)" decard-server
 cd decard-server
 sudo bash install.sh
@@ -208,7 +208,7 @@ build\venv-win\Scripts\python.exe -m PyInstaller --noconfirm --clean --distpath 
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" install\windows\setup.iss
 ```
 
-Если Inno Setup 7 установлен в пользовательский каталог, путь к `ISCC.exe` может отличаться. Результат сборки: `dist_app/Decard/Decard.exe` и `dist/Decard-Setup-1.0.9.exe`. В выпуск 1.0.9 входят актуальные Windows EXE и кроссплатформенные архивы.
+Если Inno Setup 7 установлен в пользовательский каталог, путь к `ISCC.exe` может отличаться. Результат сборки: `dist_app/Decard/Decard.exe` и `dist/Decard-Setup-1.0.10.exe`. В выпуск 1.0.10 входят актуальные Windows EXE и кроссплатформенные архивы.
 
 ### Кроссплатформенные архивы
 
@@ -218,9 +218,9 @@ python install/build_release.py
 
 Создаются:
 
-- `decard-client-windows-1.0.9.zip` — альтернативный браузерный клиент с PowerShell-установщиком;
-- `decard-client-linux-1.0.9.tar.gz`;
-- `decard-server-1.0.9.tar.gz`.
+- `decard-client-windows-1.0.10.zip` — альтернативный браузерный клиент с PowerShell-установщиком;
+- `decard-client-linux-1.0.10.tar.gz`;
+- `decard-server-1.0.10.tar.gz`.
 
 ## Проверки
 
@@ -264,7 +264,7 @@ dev_server.py    совместный локальный запуск клиен
 
 ## Ограничения альфы
 
-- Это тестовая версия 1.0.9, а не заявление о production-готовности.
+- Это тестовая версия 1.0.10, а не заявление о production-готовности.
 - Для открытого интернет-сервера обязательны HTTPS/TLS-терминация и `wss://`.
 - Windows-установщик не подписан код-signing-сертификатом; SmartScreen может показать предупреждение.
 - Linux-клиент пока открывается в браузере.

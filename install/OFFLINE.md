@@ -1,4 +1,4 @@
-# Decard 1.0.9 — автономное развёртывание
+# Decard 1.0.10 — автономное развёртывание
 
 Этот комплект предназначен для установки сервера и клиентов **без доступа к интернету,
 GitHub и PyPI**. Перенесите ZIP на целевые машины через USB или локальную сеть,
@@ -7,10 +7,10 @@ GitHub и PyPI**. Перенесите ZIP на целевые машины че
 ## 1. Состав
 
 ```text
-packages/Decard-Setup-1.0.9.exe             автономный клиент Windows 10/11
-packages/decard-client-windows-1.0.9.zip    альтернативный клиент Windows
-packages/decard-client-linux-1.0.9.tar.gz   клиент Linux
-packages/decard-server-1.0.9.tar.gz         сервер Linux + все Python wheels
+packages/Decard-Setup-1.0.10.exe             автономный клиент Windows 10/11
+packages/decard-client-windows-1.0.10.zip    альтернативный клиент Windows
+packages/decard-client-linux-1.0.10.tar.gz   клиент Linux
+packages/decard-server-1.0.10.tar.gz         сервер Linux + все Python wheels
 SHA256SUMS.txt                              контрольные суммы пакетов
 MANIFEST.json                               машиночитаемый состав комплекта
 verify.ps1 / verify.sh                      проверка пакетов
@@ -55,8 +55,8 @@ docs/RELEASE_NOTES.md                       изменения и проверк
 Распакуйте ZIP через «Извлечь всё» либо PowerShell:
 
 ```powershell
-Expand-Archive .\decard-offline-kit-1.0.9.zip .\decard-offline
-cd .\decard-offline\decard-offline-1.0.9
+Expand-Archive .\decard-offline-kit-1.0.10.zip .\decard-offline
+cd .\decard-offline\decard-offline-1.0.10
 powershell -ExecutionPolicy Bypass -File .\verify.ps1
 ```
 
@@ -69,9 +69,9 @@ powershell -ExecutionPolicy Bypass -File .\verify.ps1
 
 ```bash
 mkdir -p "$HOME/decard-offline"
-python3 -m zipfile -e "$HOME/decard-offline-kit-1.0.9.zip" \
+python3 -m zipfile -e "$HOME/decard-offline-kit-1.0.10.zip" \
   "$HOME/decard-offline"
-cd "$HOME/decard-offline/decard-offline-1.0.9"
+cd "$HOME/decard-offline/decard-offline-1.0.10"
 bash verify.sh
 ```
 
@@ -84,7 +84,7 @@ bash verify.sh
 
 ```bash
 mkdir -p "$HOME/decard-server-install"
-tar -xzf packages/decard-server-1.0.9.tar.gz \
+tar -xzf packages/decard-server-1.0.10.tar.gz \
   -C "$HOME/decard-server-install"
 cd "$HOME/decard-server-install/decard-server"
 sudo bash install.sh 8765
@@ -167,7 +167,7 @@ systemctl show decard -p Environment --no-pager
 
 ### Рекомендуемый EXE
 
-1. Скопируйте `packages/Decard-Setup-1.0.9.exe` на компьютер игрока.
+1. Скопируйте `packages/Decard-Setup-1.0.10.exe` на компьютер игрока.
 2. Запустите установщик; права администратора не требуются.
 3. Откройте Decard через ярлык.
 4. На экране входа или регистрации выберите **«Свой сервер…»** и укажите `<IP-сервера>:8765`.
@@ -175,7 +175,7 @@ systemctl show decard -p Environment --no-pager
 Тихая установка в профиль текущего пользователя:
 
 ```powershell
-.\packages\Decard-Setup-1.0.9.exe /VERYSILENT /CURRENTUSER
+.\packages\Decard-Setup-1.0.10.exe /VERYSILENT /CURRENTUSER
 ```
 
 Windows SmartScreen может предупредить о неизвестном издателе: установщик не подписан.
@@ -186,7 +186,7 @@ Windows SmartScreen может предупредить о неизвестно�
 Требуется Python 3.11+:
 
 ```powershell
-Expand-Archive .\packages\decard-client-windows-1.0.9.zip .\client-win
+Expand-Archive .\packages\decard-client-windows-1.0.10.zip .\client-win
 cd .\client-win\decard
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -ServerAddr "192.168.1.50:8765"
 ```
@@ -197,7 +197,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -ServerAddr "192.168.1.50
 
 ```bash
 mkdir -p "$HOME/decard-client-install"
-tar -xzf packages/decard-client-linux-1.0.9.tar.gz \
+tar -xzf packages/decard-client-linux-1.0.10.tar.gz \
   -C "$HOME/decard-client-install"
 cd "$HOME/decard-client-install/decard"
 bash install.sh

@@ -1,4 +1,4 @@
-# Decard — установка в локальной сети (сервер 1.0.9)
+# Decard — установка в локальной сети (сервер 1.0.10)
 
 Один компьютер с Linux становится игровым сервером, остальные игроки подключаются
 с Windows или Linux по адресу этого компьютера. Для PvP нужны разные аккаунты.
@@ -11,7 +11,7 @@
 быть установлены заранее средствами ОС.
 
 ```bash
-sudo tar -xzf decard-server-1.0.9.tar.gz
+sudo tar -xzf decard-server-1.0.10.tar.gz
 sudo chown -R "$USER:$(id -gn)" decard-server
 cd decard-server
 sudo bash install.sh 8765
@@ -37,7 +37,7 @@ hostname -I
 
 ### Установщик с отдельным окном
 
-1. Запустите `Decard-Setup-1.0.9.exe`; права администратора не требуются.
+1. Запустите `Decard-Setup-1.0.10.exe`; права администратора не требуются.
 2. На экране входа или регистрации выберите **«Свой сервер…»**.
 3. Укажите `<IP-сервера>:8765`, например `192.168.1.50:8765`, затем войдите или зарегистрируйтесь.
 
@@ -60,7 +60,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -ServerAddr "192.168.1.50
 Требуется Python 3.10+.
 
 ```bash
-tar xzf decard-client-linux-1.0.9.tar.gz
+tar xzf decard-client-linux-1.0.10.tar.gz
 cd decard
 bash install.sh
 ~/.local/share/decard/decard.sh
@@ -75,7 +75,7 @@ bash install.sh
 3. Нажмите **«В очередь (PvP)»** на обоих клиентах.
 4. Дождитесь подтверждения очереди и общего `match_found`.
 
-Если колода отклонена, проверьте, что на сервере установлена именно версия 1.0.9,
+Если колода отклонена, проверьте, что на сервере установлена именно версия 1.0.10,
 и соберите диагностику по разделу ниже. Пароль передавать не нужно.
 
 ## 5. Обновление прежнего сервера
@@ -84,7 +84,7 @@ bash install.sh
 установщик:
 
 ```bash
-sudo cp -a /opt/decard/db /opt/decard/db-backup-before-1.0.9
+sudo cp -a /opt/decard/db /opt/decard/db-backup-before-1.0.10
 cd /путь/к/decard-server
 sudo bash install.sh 8765
 sudo systemctl restart decard

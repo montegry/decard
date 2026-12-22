@@ -149,6 +149,10 @@ def main() -> None:
         assert 'id="authServerSelect"' in html and 'id="authServerAddr"' in html
         assert 'id="serverSelect"' not in html and 'id="serverAddr"' not in html
         checks["auth_screen_server_selector"] = True
+        boosty_url = "https://boosty.to/decardai?share=author_onboarding_link"
+        assert 'id="btnAuthBoosty"' in html and 'id="btnLobbyBoosty"' in html
+        assert html.count(boosty_url) == 2
+        checks["installed_client_boosty_links"] = True
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/hosts", timeout=5) as response:
             hosts = json.load(response)
         assert isinstance(hosts, list)
@@ -169,7 +173,7 @@ def main() -> None:
             "command_outputs": command_outputs,
             "limitations": [
                 "Файловая установка Linux-клиента проверена в изолированном HOME на текущей Windows-машине.",
-                "Реальный systemd-запуск серверного пакета версии 1.0.9 в этой приёмке не выполнялся.",
+                f"Реальный systemd-запуск серверного пакета версии {VERSION} в этой приёмке не выполнялся.",
                 "Windows EXE собран и проверен по содержимому; полная установка и запуск из внешнего ZIP не повторялись.",
             ],
         }
